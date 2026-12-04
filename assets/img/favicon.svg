@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b2b4c"/>
+  <path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8" stroke="#ffc61a" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="13" y="13" width="38" height="38" rx="5" fill="#0b2b4c" stroke="#ffc61a" stroke-width="3.4"/>
+  <text x="32" y="41" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-weight="800" font-size="22" fill="#eef4f9">OC</text>
+</svg>

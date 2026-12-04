@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Scripts de shell sempre com LF, senão o bash falha em clones no Windows
+*.sh text eol=lf

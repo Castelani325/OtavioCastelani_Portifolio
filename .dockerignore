@@ -1,0 +1,5 @@
+# O contexto de build leva só o site pronto e a configuração do nginx.
+# _privado/ (documentos pessoais e confidenciais) nunca entra na imagem.
+*
+!dist/
+!deploy/nginx.conf

@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Otávio Castelani — I'm a problem solver at heart</title>
+  <meta name="description" content="Full-stack software engineer and problem solver. Seven years keeping Black Hawks flying in the Brazilian Air Force, then software for a factory floor and products of my own.">
+  <meta name="author" content="Otávio Castelani">
+  <meta name="theme-color" content="#0b2b4c">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- __SITE_URL__ é trocado pelo endereço real em scripts/publicar.mjs. -->
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Otávio Castelani">
+  <meta property="og:title" content="Otávio Castelani — I'm a problem solver at heart">
+  <meta property="og:description" content="Full-stack engineer. Seven years on Black Hawks in the Brazilian Air Force, now building software.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Blueprint-style card: Otávio Castelani — I'm a problem solver at heart.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Otávio Castelani — I'm a problem solver at heart">
+  <meta name="twitter:description" content="Full-stack engineer. Seven years on Black Hawks. Products shipped and measured.">
+  <meta name="twitter:image" content="__SITE_URL__/assets/img/og-image.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="assets/js/i18n-pt.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Otávio Castelani",
+    "jobTitle": "Full-Stack Software Engineer",
+    "email": "mailto:otavio.castelani@gmail.com",
+    "url": "__SITE_URL__/",
+    "sameAs": ["https://www.linkedin.com/in/otaviocastelani", "https://github.com/Castelani325"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "FUCAPI" },
+    "knowsLanguage": ["pt", "en", "de"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Pictogramas próprios (traço), sem logotipos de terceiros -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="b-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="b-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="p-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="p-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+    <symbol id="p-approx" viewBox="0 0 24 24"><path d="M4 9.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0M4 15.5c2.7-2.4 5.3-2.4 8 0s5.3 2.4 8 0"/></symbol>
+    <symbol id="p-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+    <symbol id="p-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="p-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+    <symbol id="p-doc" viewBox="0 0 24 24"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M14 3.5V7h3.5M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="p-gap" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 16.8v.2"/></symbol>
+    <symbol id="p-plane" viewBox="0 0 24 24"><path d="M21 12l-7-2.5L9.5 3h-2l2 6.5L5 11 3 8.5H1.8l1 3.5-1 3.5H3l2-2.5 4.5 1.5-2 6.5h2L14 14.5z"/></symbol>
+    <symbol id="p-gpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+    <symbol id="p-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></symbol>
+    <symbol id="p-helmet" viewBox="0 0 24 24"><path d="M4 15.5a8 8 0 0 1 16 0"/><path d="M2.5 15.5h19v3h-19z"/><path d="M12 7.5v4M8.5 9l1 2.5M15.5 9l-1 2.5"/></symbol>
+    <symbol id="p-pen" viewBox="0 0 24 24"><path d="M3.5 20c2.2-1.2 3.2-3 5-3s1.8 2 3.6 2 2.7-1.8 4.4-1.8"/><path d="M14 4.5l3.5 3.5-8 8H6v-3.5z"/></symbol>
+    <symbol id="p-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8-7 9.5-4.1-1.5-7-5.2-7-9.5V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></symbol>
+    <symbol id="p-barcode" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/></symbol>
+    <symbol id="p-invoice" viewBox="0 0 24 24"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/></symbol>
+    <symbol id="p-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h3.8l3.2 3.4v2.6h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="p-bin" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="p-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.6"/></symbol>
+    <symbol id="p-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17M6.5 20.5v-9M11 20.5v-6M15.5 20.5v-3.5M5 8l4.5-3 4.5 1.5 6-3"/></symbol>
+    <symbol id="p-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="p-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.2 14.3c2.3.1 3.9 1.8 4.4 4.3"/></symbol>
+    <symbol id="p-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/></symbol>
+    <symbol id="p-jig" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="8" rx="1.5"/><path d="M8.5 11V5M12 11V3.5M15.5 11V5M8 15h2M14 15h2"/></symbol>
+    <symbol id="p-pass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8 5.2-5.4"/></symbol>
+    <symbol id="p-move" viewBox="0 0 24 24"><path d="M3 16.5h18M5 19.5h0M9 19.5h0M13 19.5h0M17 19.5h0"/><rect x="5" y="9.5" width="9" height="5" rx="1"/><path d="M17.5 6.5l3 3-3 3M15 9.5h5.5"/></symbol>
+    <symbol id="p-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+    <symbol id="p-ticket" viewBox="0 0 24 24"><path d="M3 7.5h18v3a1.8 1.8 0 0 0 0 3v3H3v-3a1.8 1.8 0 0 0 0-3z"/><path d="M15 8.5v1.5M15 11.25v1.5M15 14v1.5"/></symbol>
+    <symbol id="p-wrench" viewBox="0 0 24 24"><path d="M20.2 7.4a4.6 4.6 0 0 1-6.1 4.4l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a4.6 4.6 0 0 1 4.5-6.1l-2.4 2.4.6 2.6 2.6.6z"/></symbol>
+    <symbol id="p-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.4-1.5 1.6-2.3 3-2.3s2.6.8 3 2.3M14 10h4M14 13.5h4"/></symbol>
+    <symbol id="p-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.3 2.8-5 5.5-5 1.4 0 2.7.5 3.7 1.4M18 10v6M15 13h6"/></symbol>
+    <symbol id="p-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5.5l9.5 4L12 13.5z"/><path d="M6.5 11.5V16c1.5 1.4 3.5 2 5.5 2s4-.6 5.5-2v-4.5M21.5 9.5v5"/></symbol>
+    <symbol id="p-printer" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 16.5H4.5A1.5 1.5 0 0 1 3 15V9.5A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5V15a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 13h10v7.5H7z"/></symbol>
+    <symbol id="p-scan" viewBox="0 0 24 24"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3M8 9v6M11 9v6M14 9v6M17 9v6"/></symbol>
+    <symbol id="p-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.8-4 3.5-6 7-6s6.2 2 7 6"/></symbol>
+    <symbol id="p-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+    <symbol id="p-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7v9.5h-17z"/><path d="M9.5 20.5V15h5v5.5"/></symbol>
+    <symbol id="p-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></symbol>
+    <symbol id="p-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="p-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
+    <symbol id="p-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5M12 3v3"/></symbol>
+    <symbol id="p-yarn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.2 7.2c4.2.4 8.4 3.7 10.4 10M4.3 12.6c4.4-.2 8.3 2.1 9.8 6.9M9.3 4.5c3.2 1.7 6.4 5.4 7.9 10.4"/></symbol>
+    <symbol id="p-store" viewBox="0 0 24 24"><path d="M4 9.5h16l-1.5-5h-13zM5.5 9.5V20h13V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="p-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></symbol>
+    <symbol id="p-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+    <symbol id="p-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#top" data-i18n-attr="aria-label:a11y.home" aria-label="Otávio Castelani — back to top">
+        <svg class="brand__chip" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path d="M12 4v4M20 4v4M28 4v4M12 32v4M20 32v4M28 32v4M4 12h4M4 20h4M4 28h4M32 12h4M32 20h4M32 28h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="8" y="8" width="24" height="24" rx="4" fill="#0b2b4c" stroke="currentColor" stroke-width="2"/>
+          <text x="20" y="25" text-anchor="middle" class="brand__mono">OC</text>
+        </svg>
+        <span class="brand__name">Otávio Castelani</span>
+      </a>
+      <nav class="nav" data-i18n-attr="aria-label:a11y.sections" aria-label="Sections">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#aviation" data-i18n="nav.av">Aviation</a>
+        <a href="#factory" data-i18n="nav.fac">Manufacturing</a>
+        <a href="#missions" data-i18n="nav.mis">Products</a>
+      </nav>
+      <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang" aria-label="Language">
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="true" lang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></button>
+        <button type="button" class="lang__btn" data-lang="pt" aria-pressed="false" lang="pt-BR"><span class="sr-only">Português</span><span aria-hidden="true">PT</span></button>
+      </div>
+      <a class="btn btn--primary btn--sm topbar__cta" href="#contact" data-i18n="cta.short">Let's talk</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ FOLHA 01 · ABERTURA ============ -->
+    <section class="sheet sheet--dark hero" id="top" aria-labelledby="hero-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <div class="bizcard">
+            <img class="bizcard__photo" src="assets/img/fotos/otavio-retrato-240.webp" srcset="assets/img/fotos/otavio-retrato-240.webp 240w, assets/img/fotos/otavio-retrato-400.webp 400w" sizes="(min-width: 1024px) 190px, (min-width: 480px) 160px, 124px" width="400" height="400" fetchpriority="high" alt="Portrait of Otávio Castelani" data-i18n-attr="alt:img.portrait">
+            <div class="bizcard__body">
+              <p class="bizcard__name"><span>Otávio</span> <span>Castelani</span></p>
+              <p class="bizcard__role" data-i18n="hero.role">Full-stack software engineer</p>
+              <p class="bizcard__meta" data-i18n="card.meta">Aviation · Manufacturing · Software</p>
+              <p class="bizcard__links">
+                <a href="mailto:otavio.castelani@gmail.com" data-i18n-attr="aria-label:card.mail" aria-label="E-mail Otávio"><svg class="ico" aria-hidden="true"><use href="#p-mail"/></svg></a>
+                <a href="https://github.com/Castelani325" target="_blank" rel="noopener me" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#p-code"/></svg></a>
+              </p>
+            </div>
+            <a class="li-btn" href="https://www.linkedin.com/in/otaviocastelani" target="_blank" rel="noopener me">
+              <svg class="li-btn__logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-linkedin"/></svg>
+              <span class="li-btn__txt"><span data-i18n="card.li">Connect on LinkedIn</span><small>linkedin.com/in/otaviocastelani</small></span>
+              <svg class="ico li-btn__go" aria-hidden="true"><use href="#p-arrow"/></svg>
+            </a>
+            <span class="bizcard__chip" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4v4M20 4v4M28 4v4M12 32v4M20 32v4M28 32v4M4 12h4M4 20h4M4 28h4M32 12h4M32 20h4M32 28h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="8" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+          </div>
+          <h1 id="hero-title" data-i18n="hero.title">I'm a problem solver at heart.</h1>
+          <p class="hand" data-i18n="hero.hand">from Black Hawk rotors to production code</p>
+          <div class="hero__cta" data-hero-cta>
+            <a class="btn btn--primary" href="#contact"><span data-i18n="cta.long">My door is always open</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#aviation" data-i18n="hero.cta2">See the work</a>
+          </div>
+        </div>
+
+        <div class="polaroid">
+          <svg class="hud__svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="hud-title hud-desc">
+            <title id="hud-title" data-i18n="hud.title">From idea to production</title>
+            <desc id="hud-desc" data-i18n="hud.desc">A flight path leaves the runway at Idea, climbs through Plan and Build, turns into circuit traces at Ship and ends at a chip marked Live.</desc>
+            <g class="hud__grid" aria-hidden="true"><path d="M0 60H480M0 120H480M0 180H480M0 240H480M80 0V300M160 0V300M240 0V300M320 0V300M400 0V300"/></g>
+            <g class="hud__horizon" aria-hidden="true">
+              <path class="hud__hline" d="M0 210H480"/>
+              <path class="hud__runway" d="M12 268L60 232M60 268L76 232M108 268L92 232"/>
+            </g>
+            <text x="20" y="32" class="hud__status" id="hud-status" data-i18n="hud.live">STATUS · LIVE IN PRODUCTION</text>
+            <g class="hud__traces2" aria-hidden="true">
+              <path id="hud-trace2" d="M250 118L274 142H340L352 130H372"/>
+              <path id="hud-trace3" d="M414 58V36H446"/>
+              <circle class="hud__via" cx="446" cy="36" r="4"/>
+              <circle class="hud__via" cx="274" cy="142" r="3.5"/>
+            </g>
+            <path id="hud-flight" class="hud__flight" d="M36 250C90 250 112 226 140 196C168 166 200 124 250 118"/>
+            <path id="hud-trace" class="hud__trace" d="M250 118H292L316 94H372"/>
+            <g class="hud__wps">
+              <g class="wp is-on"><path d="M36 243l7 7-7 7-7-7z"/><text x="36" y="284" text-anchor="middle" data-i18n="hud.idea">IDEA</text></g>
+              <g class="wp is-on"><circle cx="140" cy="196" r="5"/><text x="152" y="216" data-i18n="hud.plan">PLAN</text></g>
+              <g class="wp is-on"><circle cx="250" cy="118" r="5"/><text x="250" y="100" text-anchor="middle" data-i18n="hud.build">BUILD</text></g>
+              <g class="wp is-on"><circle cx="334" cy="94" r="5"/><text x="334" y="78" text-anchor="middle" data-i18n="hud.ship">SHIP</text></g>
+            </g>
+            <g class="hud__chip is-on" id="hud-chip">
+              <path class="hud__pins" d="M364 72h8M364 94h8M364 116h8M364 138h8M456 72h8M456 94h8M456 116h8M456 138h8M390 50v8M414 50v8M438 50v8M390 158v8M414 158v8M438 158v8"/>
+              <rect x="372" y="58" width="84" height="100" rx="8"/>
+              <text x="414" y="88" text-anchor="middle" class="hud__chip-k">PROD</text>
+              <text x="414" y="114" text-anchor="middle" class="hud__chip-v" data-i18n="hud.chip">LIVE</text>
+              <circle class="hud__led" cx="414" cy="134" r="5"/>
+            </g>
+            <g id="hud-plane" class="hud__plane" transform="translate(250 118) rotate(-7)">
+              <path d="M11 0L-2-2.4-5-10h-3.4l1.6 7.6-6 .8-2.6-3.6h-2.4l1.2 5.2-1.2 5.2h2.4l2.6-3.6 6 .8L-8.4 10H-5l3-7.6z"/>
+            </g>
+            <circle id="hud-pulse" class="hud__pulse" r="4.5" cx="0" cy="0" opacity="0"/>
+            <circle class="hud__pulse hud__pulse--loop" r="3.5" opacity="0"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#hud-trace"/></animateMotion></circle>
+            <circle class="hud__pulse hud__pulse--loop" r="3" opacity="0"><animateMotion dur="3.4s" repeatCount="indefinite" begin="indefinite"><mpath href="#hud-trace2"/></animateMotion></circle>
+          </svg>
+          <p class="polaroid__cap hand" data-i18n="hud.cap">flight path → circuit → live</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="bignums" data-i18n-attr="aria-label:tel.aria" aria-label="Key numbers">
+          <li class="bignum">
+            <p class="bignum__v"><span class="num" data-metric="fab.anos_servico" data-value="7" data-tipo="informado" data-count>7</span><span class="bignum__u" data-i18n="u.years">years</span></p>
+            <p class="bignum__l" data-i18n="tel.5">maintaining Black Hawks in the Brazilian Air Force</p>
+            <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+          </li>
+          <li class="bignum">
+            <p class="bignum__v"><span class="num" data-metric="samaer.dias_uteis_resposta" data-value="2" data-tipo="verificado" data-count>2</span><span class="bignum__u" data-i18n="u.bdays">business days</span></p>
+            <p class="bignum__l" data-i18n="tel.6">to fix a cancelled parts order with my software, down from months</p>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </li>
+          <li class="bignum">
+            <p class="bignum__v"><span class="num" data-metric="freelance.produtos_no_ar" data-value="2" data-tipo="verificado" data-count>2</span><span class="bignum__u" data-i18n="u.products">products</span></p>
+            <p class="bignum__l" data-i18n="tel.1">of my own, live in production, idea to launch</p>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </li>
+        </ul>
+        <dl class="legend reveal">
+          <div><dt><span class="tag tag--verificado tag--static"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span></dt><dd data-i18n="legend.v">code, git or source document</dd></div>
+          <div><dt><span class="tag tag--informado tag--static"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span></dt><dd data-i18n="legend.r">stated, not audited</dd></div>
+        </dl>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 01 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 02 · SOBRE MIM ============ -->
+    <section class="sheet sheet--paper" id="about" aria-labelledby="traj-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">01 · <span data-i18n="about.eyebrow">About me</span></p>
+          <h2 id="traj-title" data-i18n="about.title">Mechanic first. Engineer now.</h2>
+          <p class="hand hand--ink" data-i18n="about.hand">same habit: fix it properly</p>
+        </header>
+        <div class="about reveal">
+          <p data-i18n="about.p1">I'm Otávio, a computer engineer. I spent seven years keeping Black Hawks flying in the Brazilian Air Force, and that's where I started writing software.</p>
+          <p data-i18n="about.p2">What I enjoy most is taking a messy problem, understanding it on the ground, and building something that actually fixes it.</p>
+          <ul class="about__facts">
+            <li><svg class="ico" aria-hidden="true"><use href="#p-idcard"/></svg><span data-i18n="about.f1">Brazilian and European: dual citizenship</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#p-chat"/></svg><span data-i18n="about.f2">Fluent in Portuguese and English, a little German</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#p-cap"/></svg><span data-i18n="about.f3">B.Eng. Computer Engineering, FUCAPI</span></li>
+          </ul>
+        </div>
+
+        <div class="profile-wrap">
+          <svg class="profile" viewBox="0 0 1200 160" width="1200" height="160" aria-hidden="true" focusable="false">
+            <path class="profile__base" d="M0 124H1200"/>
+            <path class="profile__flight" d="M0 120C120 120 200 100 290 64S370 30 400 30"/>
+            <path class="profile__pcb" d="M400 30H470L500 60H600L630 30H700L730 60H800"/>
+            <path class="profile__pipe" d="M800 60H1176"/>
+            <path class="profile__chev" d="M860 52l8 8-8 8M940 52l8 8-8 8M1020 52l8 8-8 8M1100 52l8 8-8 8M1172 50l12 10-12 10"/>
+            <g class="profile__vias"><circle cx="500" cy="60" r="5"/><circle cx="630" cy="30" r="5"/><circle cx="730" cy="60" r="5"/></g>
+            <text x="200" y="154" class="profile__lbl" text-anchor="middle" data-i18n="traj.a1.tag">Act I</text>
+            <text x="600" y="154" class="profile__lbl" text-anchor="middle" data-i18n="traj.a2.tag">Act II</text>
+            <text x="1000" y="154" class="profile__lbl" text-anchor="middle" data-i18n="traj.a3.tag">Act III</text>
+          </svg>
+        </div>
+
+        <ol class="acts">
+          <li class="act reveal">
+            <p class="act__tag"><span data-i18n="traj.a1.tag">Act I</span> · 2019–2025</p>
+            <span class="act__ico" aria-hidden="true"><svg class="ico"><use href="#p-plane"/></svg></span>
+            <h3 class="act__t" data-i18n="traj.a1.title">Aviation</h3>
+            <p class="act__l" data-i18n="traj.a1.line">Black Hawk mechanic: rotors, transmission, airframe. Then I ran the parts supply and wrote its software.</p>
+            <p class="hand hand--note" data-i18n="traj.a1.hand">discipline, checklists, ownership</p>
+            <a class="act__link" href="#aviation"><span data-i18n="traj.a1.link">See the hangar</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a>
+          </li>
+          <li class="act reveal">
+            <p class="act__tag"><span data-i18n="traj.a2.tag">Act II</span> · 2025–2026</p>
+            <span class="act__ico" aria-hidden="true"><svg class="ico"><use href="#p-gpu"/></svg></span>
+            <h3 class="act__t" data-i18n="traj.a2.title">Electronics manufacturing</h3>
+            <p class="act__l" data-i18n="traj.a2.line">Software engineer at Venttos Electronics: shop-floor apps wired to the ERP and the MES.</p>
+            <a class="act__link" href="#factory"><span data-i18n="traj.a2.link">See the platforms</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a>
+          </li>
+          <li class="act reveal">
+            <p class="act__tag"><span data-i18n="traj.a3.tag">Act III</span> · 2026</p>
+            <span class="act__ico" aria-hidden="true"><svg class="ico"><use href="#p-terminal"/></svg></span>
+            <h3 class="act__t" data-i18n="traj.a3.title">Products &amp; AI</h3>
+            <p class="act__l" data-i18n="traj.a3.line">A private AI platform and two products of my own, in production.</p>
+            <div class="act__stats">
+              <div class="act__stat">
+                <p class="act__v"><span class="num" data-metric="nuvia.usuarios_ativos" data-value="32" data-tipo="informado">32</span></p>
+                <p class="act__sl" data-i18n="traj.a3.s1">active users on the private AI</p>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+              </div>
+              <div class="act__stat">
+                <p class="act__v"><span class="num" data-metric="freelance.produtos_no_ar" data-value="2" data-tipo="verificado">2</span></p>
+                <p class="act__sl" data-i18n="traj.a3.s2">products live, built solo</p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+            </div>
+            <a class="act__link" href="#missions"><span data-i18n="traj.a3.link">See the products</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a>
+          </li>
+        </ol>
+
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 02 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 03 · AVIAÇÃO: O HANGAR (estética de fuselagem) ============ -->
+    <section class="sheet sheet--hull" id="aviation" aria-labelledby="av-title">
+      <div class="hazard" aria-hidden="true"></div>
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <p class="nvg-bar" aria-hidden="true"><span class="nvg-bar__rec">NVG</span><span>GAIN · AUTO</span><span>UH-60L · 7º/8º GAV</span></p>
+        <header class="sec-head reveal">
+          <p class="eyebrow">02 · <span data-i18n="av.eyebrow">Aviation · the hangar</span></p>
+          <h2 id="av-title" class="stencil" data-i18n="av.title">Seven years keeping Black Hawks flying.</h2>
+          <p class="hand" data-i18n="av.hand">Brazilian Air Force · 7º/8º GAv · 2019–2025</p>
+          <p class="lead" data-i18n="av.lead">UH-60L mechanic: rotors, transmission and airframe, signed off against US Army manuals. Then I ran the squadron's parts supply and wrote its software.</p>
+        </header>
+
+        <p class="takeaway reveal"><span class="takeaway__k" data-i18n="tk.k">What it gave me</span><span data-i18n="av.tk">Discipline, checklists and owning the outcome. Nothing leaves the hangar half-done.</span></p>
+
+        <ul class="plates">
+          <li class="plate reveal">
+            <p class="plate__k" data-i18n="av.p1.k">Service</p>
+            <p class="plate__v"><span class="num" data-metric="fab.anos_servico" data-value="7" data-tipo="informado" data-count>7</span><span class="plate__u" data-i18n="u.years">years</span></p>
+            <p class="plate__l" data-i18n="av.p1.l">Brazilian Air Force</p>
+            <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+          </li>
+          <li class="plate reveal">
+            <p class="plate__k" data-i18n="av.p2.k">Class rank</p>
+            <p class="plate__v"><span class="num" data-metric="fab.eear_posicao" data-value="26" data-tipo="informado">26</span><span class="plate__u">/ <span class="num" data-metric="fab.eear_turma" data-value="225" data-tipo="informado">225</span></span></p>
+            <p class="plate__l" data-i18n="av.p2.l">Sergeant school, aircraft mechanics</p>
+            <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+          </li>
+          <li class="plate reveal">
+            <p class="plate__k" data-i18n="av.p3.k">ANAC licenses</p>
+            <p class="plate__v"><span class="num" data-metric="fab.licencas_anac" data-value="3" data-tipo="informado">3</span></p>
+            <p class="plate__l" data-i18n="av.p3.l">Airframe, powerplant, avionics · 2025, valid</p>
+            <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+          </li>
+          <li class="plate reveal">
+            <p class="plate__k" data-i18n="av.p4.k">Biggest inspection</p>
+            <p class="plate__v plate__v--txt">PMI-II</p>
+            <p class="plate__l" data-i18n="av.p4.l">Black Hawk phased maintenance, led by me</p>
+          </li>
+        </ul>
+
+        <figure class="uh60 reveal">
+          <figcaption class="uh60__head"><span class="eyebrow" data-i18n="av.dia.k">Where my hands were</span><span class="uh60__id">UH-60L · Black Hawk</span></figcaption>
+          <svg class="uh60__svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-labelledby="uh60-t">
+            <title id="uh60-t" data-i18n="av.dia.t">Side view of a UH-60L Black Hawk with four marked zones: main rotor, transmission, tail rotor and airframe.</title>
+            <g class="uh60__body">
+              <path d="M58 168C56 146 74 124 112 116L196 106H376L410 116L556 136L578 64H600L604 140L560 152L408 162L378 180H118C82 180 60 178 58 168Z"/>
+              <path class="uh60__glass" d="M76 146C84 130 98 122 120 119H150V146Z"/>
+              <path class="uh60__glass" d="M212 120H262V144H212Z"/>
+              <path d="M150 116V176M300 106V180"/>
+              <path d="M560 150L606 146"/>
+              <path d="M160 180L150 196M500 158L512 172"/>
+              <circle cx="150" cy="202" r="10"/><circle cx="514" cy="176" r="6"/>
+            </g>
+            <g class="uh60__zone uh60__zone--2"><path d="M218 106L236 88H362L378 106Z"/></g>
+            <g class="uh60__zone uh60__zone--4"><path d="M300 106H376L410 116L408 162L378 180H300Z"/></g>
+            <g class="uh60__zone uh60__zone--1">
+              <path d="M290 88V68"/><rect x="278" y="60" width="24" height="10" rx="3"/>
+              <path class="uh60__blades" d="M36 70L290 64L544 70"/>
+            </g>
+            <g class="uh60__zone uh60__zone--3">
+              <circle class="uh60__disc" cx="589" cy="78" r="24"/>
+              <path class="uh60__tr" d="M589 56V100M567 78H611"/>
+            </g>
+            <g class="uh60__calls">
+              <path d="M292 60L262 28M330 96L380 30M603 60L614 38M340 170L360 222"/>
+              <g><circle cx="256" cy="20" r="17"/><text x="256" y="27">1</text></g>
+              <g><circle cx="386" cy="24" r="17"/><text x="386" y="31">2</text></g>
+              <g><circle cx="618" cy="22" r="17"/><text x="618" y="29">3</text></g>
+              <g><circle cx="364" cy="230" r="17"/><text x="364" y="237">4</text></g>
+            </g>
+          </svg>
+          <ol class="zones">
+            <li><span class="zones__n" aria-hidden="true">1</span><span><b data-i18n="av.z1.t">Main rotor</b> <span data-i18n="av.z1.l">rotor head and blades</span></span></li>
+            <li><span class="zones__n" aria-hidden="true">2</span><span><b data-i18n="av.z2.t">Transmission</b> <span data-i18n="av.z2.l">main gearbox and the whole drive train</span></span></li>
+            <li><span class="zones__n" aria-hidden="true">3</span><span><b data-i18n="av.z3.t">Tail rotor</b> <span data-i18n="av.z3.l">tail rotor and its drive shaft</span></span></li>
+            <li><span class="zones__n" aria-hidden="true">4</span><span><b data-i18n="av.z4.t">Airframe</b> <span data-i18n="av.z4.l">structure, panels and fittings</span></span></li>
+          </ol>
+        </figure>
+
+        <div class="tcards">
+          <article class="tcard reveal">
+            <p class="tcard__id">TASK CARD · TC-01</p>
+            <h3 class="tcard__t" data-i18n="av.tc1.t">Main gearbox change</h3>
+            <p class="tcard__l" data-i18n="av.tc1.l">Replaced main transmissions condemned for metal chips in the oil.</p>
+            <p class="caution"><b>CAUTION</b> <span data-i18n="av.tc1.c">Too many chips and the gearbox is out. No shortcuts.</span></p>
+            <p class="tcard__sign" aria-hidden="true"><span>MECH ✓</span><span>INSP ✓</span></p>
+          </article>
+          <article class="tcard reveal">
+            <p class="tcard__id">TASK CARD · TC-02</p>
+            <h3 class="tcard__t" data-i18n="av.tc2.t">Rigging</h3>
+            <p class="tcard__l" data-i18n="av.tc2.l">After major inspections, every flight control measured back to spec.</p>
+            <p class="caution caution--note"><b>NOTE</b> <span data-i18n="av.tc2.c">Close is not in tolerance.</span></p>
+            <p class="tcard__sign" aria-hidden="true"><span>MECH ✓</span><span>INSP ✓</span></p>
+          </article>
+          <article class="tcard reveal">
+            <p class="tcard__id">TASK CARD · TC-03</p>
+            <h3 class="tcard__t" data-i18n="av.tc3.t">Scheduled inspections</h3>
+            <p class="tcard__l" data-i18n="av.tc3.l">From 30-day / 40-hour checks up to PMI-I and PMI-II, by the book: US Army manuals, in English.</p>
+            <p class="caution caution--note"><b>NOTE</b> <span data-i18n="av.tc3.c">If it isn't written down, it wasn't done.</span></p>
+            <p class="tcard__sign" aria-hidden="true"><span>MECH ✓</span><span>INSP ✓</span></p>
+          </article>
+        </div>
+
+        <section class="h2c reveal" aria-labelledby="h2c-t">
+          <h3 class="h2c__t stencil" id="h2c-t" data-i18n="av.map.t">From the hangar to the codebase</h3>
+          <dl class="h2c__rows">
+            <div><dt data-i18n="av.map.1a">Double signature</dt><dd data-i18n="av.map.1b">Code review: nothing ships on one signature.</dd></div>
+            <div><dt data-i18n="av.map.2a">Tool control</dt><dd data-i18n="av.map.2b">Every dependency and secret accounted for.</dd></div>
+            <div><dt data-i18n="av.map.3a">FOD walk</dt><dd data-i18n="av.map.3b">CI catches debris before it reaches production.</dd></div>
+            <div><dt data-i18n="av.map.4a">Root-cause investigation</dt><dd data-i18n="av.map.4b">Post-mortems fix the cause, not the symptom.</dd></div>
+          </dl>
+        </section>
+
+        <div class="records">
+          <section class="record reveal" aria-labelledby="ml-t">
+            <h3 class="record__t stencil" id="ml-t" data-i18n="av.ml.t">Mission log</h3>
+            <ul class="record__list">
+              <li><span class="record__k">OPS</span><span data-i18n="av.ml.1">Operations against illegal mining · Roraima</span></li>
+              <li><span class="record__k">AIRLIFT</span><span data-i18n="av.ml.2">A UH-60 retired from the line, airlifted inside a KC-390 to be rebuilt</span></li>
+              <li><span class="record__k">GUNNERY</span><span data-i18n="av.ml.3">Ground support, side-door gunnery training · Serra do Cachimbo</span></li>
+              <li><span class="record__k">NVG</span><span data-i18n="av.ml.4">Night-vision operations course · Rio de Janeiro</span></li>
+              <li><span class="record__k">SUPPORT</span><span data-i18n="av.ml.5">Ground support for real missions across the Amazon</span></li>
+            </ul>
+          </section>
+          <section class="record reveal" aria-labelledby="tr-t">
+            <h3 class="record__t stencil" id="tr-t" data-i18n="av.tr.t">Training record</h3>
+            <ul class="record__list record__list--years">
+              <li><span class="record__k">2019–20</span><span data-i18n="av.tr.1">Sergeant school (EEAr), aircraft mechanics · best marksman · class writer twice</span></li>
+              <li><span class="record__k">2021</span><span data-i18n="av.tr.2">UH-60 Black Hawk · jungle survival (CABAS) · search &amp; rescue · electronic warfare</span></li>
+              <li><span class="record__k">2021</span><span data-i18n="av.tr.3">Cybersecurity · Universidad de las Fuerzas Armadas ESPE, Ecuador</span></li>
+              <li><span class="record__k">2022</span><span data-i18n="av.tr.4">Technical English</span></li>
+              <li><span class="record__k">2024</span><span data-i18n="av.tr.5">Cessna 208 Caravan</span></li>
+              <li><span class="record__k">2025</span><span data-i18n="av.tr.6">ANAC licenses issued, still valid</span></li>
+            </ul>
+          </section>
+        </div>
+
+        <ol class="collage collage--4 logbook">
+          <li><figure class="snap"><img src="assets/img/fotos/eear-curso-320.webp" srcset="assets/img/fotos/eear-curso-320.webp 320w, assets/img/fotos/eear-curso-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio in a blue helmet during Air Force sergeant training" data-i18n-attr="alt:log.1.a"><figcaption class="snap__cap" data-i18n="log.1">Sergeant school, EEAr · 2019</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/eear-formatura-320.webp" srcset="assets/img/fotos/eear-formatura-320.webp 320w, assets/img/fotos/eear-formatura-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio in white dress uniform at his sergeant graduation" data-i18n-attr="alt:log.2.a"><figcaption class="snap__cap" data-i18n="log.2">Graduated sergeant · 2020</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/rotor-head-480.webp" srcset="assets/img/fotos/rotor-head-480.webp 480w, assets/img/fotos/rotor-head-640.webp 640w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio smiling in a blue work uniform, leaning on the rotor head of a Black Hawk in a hangar" data-i18n-attr="alt:log.12.a"><figcaption class="snap__cap" data-i18n="log.12">On the rotor head, 40-hour check · Roraima</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/sargento-78gav-320.webp" srcset="assets/img/fotos/sargento-78gav-320.webp 320w, assets/img/fotos/sargento-78gav-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio in camouflage uniform in front of a Black Hawk helicopter" data-i18n-attr="alt:log.4.a"><figcaption class="snap__cap" data-i18n="log.4">Black Hawk squadron, 7º/8º GAv</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/manutencao-h60-320.webp" srcset="assets/img/fotos/manutencao-h60-320.webp 320w, assets/img/fotos/manutencao-h60-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Mechanics servicing a Black Hawk helicopter on the flight line" data-i18n-attr="alt:log.5.a"><figcaption class="snap__cap" data-i18n="log.5">Black Hawk maintenance</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/hangar-vh60-480.webp" srcset="assets/img/fotos/hangar-vh60-480.webp 480w, assets/img/fotos/hangar-vh60-800.webp 800w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="A dark green presidential helicopter parked in a wide, reflective hangar with a few crew members around it" data-i18n-attr="alt:log.13.a"><figcaption class="snap__cap" data-i18n="log.13">Hosting the US presidential helicopter squadron</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/estagio-mecanico-320.webp" srcset="assets/img/fotos/estagio-mecanico-320.webp 320w, assets/img/fotos/estagio-mecanico-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio in a flight suit next to a red training aircraft in a hangar" data-i18n-attr="alt:log.3.a"><figcaption class="snap__cap" data-i18n="log.3">Aircraft-mechanic training</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/estagio-close-320.webp" srcset="assets/img/fotos/estagio-close-320.webp 320w, assets/img/fotos/estagio-close-480.webp 480w" sizes="(min-width: 1024px) 270px, (min-width: 768px) 23vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio smiling with arms crossed in front of a red training aircraft" data-i18n-attr="alt:log.8.a"><figcaption class="snap__cap" data-i18n="log.8">In the hangar</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/serra-cachimbo-480.webp" srcset="assets/img/fotos/serra-cachimbo-480.webp 480w, assets/img/fotos/serra-cachimbo-800.webp 800w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio in a blue cap taking a selfie in front of a jungle waterfall" data-i18n-attr="alt:log.14.a"><figcaption class="snap__cap" data-i18n="log.14">Gunnery-training support · Serra do Cachimbo</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/frota-h60-480.webp" srcset="assets/img/fotos/frota-h60-480.webp 480w, assets/img/fotos/frota-h60-800.webp 800w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="A line of Black Hawk helicopters on the flight line under a cloudy sky" data-i18n-attr="alt:log.7.a"><figcaption class="snap__cap" data-i18n="log.7">The fleet I maintained</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/selva-480.webp" srcset="assets/img/fotos/selva-480.webp 480w, assets/img/fotos/selva-720.webp 720w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio and classmates in orange life vests during a jungle survival course" data-i18n-attr="alt:log.10.a"><figcaption class="snap__cap" data-i18n="log.10">Amazon jungle survival course</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/colegas-78gav-480.webp" srcset="assets/img/fotos/colegas-78gav-480.webp 480w, assets/img/fotos/colegas-78gav-800.webp 800w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio with his maintenance crew in front of a Black Hawk in the hangar" data-i18n-attr="alt:log.9.a"><figcaption class="snap__cap" data-i18n="log.9">Maintenance crew, 7º/8º GAv</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/despedida-78gav-480.webp" srcset="assets/img/fotos/despedida-78gav-480.webp 480w, assets/img/fotos/despedida-78gav-800.webp 800w" sizes="(min-width: 1024px) 560px, (min-width: 768px) 46vw, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio between two pilots in front of the Brazilian flag at his farewell" data-i18n-attr="alt:log.11.a"><figcaption class="snap__cap" data-i18n="log.11">Farewell to the squadron · 2025</figcaption></figure></li>
+        </ol>
+
+        <a class="rbf" href="#samaer">
+          <span class="rbf__tag stencil" data-i18n="av.rbf">Remove before flight</span>
+          <span class="rbf__next"><span data-i18n="av.rbf.next">Next: the software I wrote for this hangar</span><svg class="ico" aria-hidden="true"><use href="#p-down"/></svg></span>
+        </a>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 03 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 04 · AVIAÇÃO: SAMAer (estética de manual técnico) ============ -->
+    <section class="sheet sheet--manual" id="samaer" aria-labelledby="sam-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <p class="tm-bar" aria-hidden="true"><span>SAMAer · TM-01</span><span>7º/8º GAv · SUPPLY</span><span>2024</span></p>
+        <header class="sec-head reveal">
+          <p class="eyebrow">03 · <span data-i18n="sam.eyebrow">Aviation · the software</span></p>
+          <h2 id="sam-title" data-i18n="sam.title">SAMAer: no more silent cancellations.</h2>
+          <p class="hand hand--ink" data-i18n="sam.hand">my first software in production · 2024</p>
+          <p class="lead" data-i18n="sam.lead">I ran the squadron's parts desk, the supply branch inside the Black Hawk unit. Mechanics filed their own orders, and nobody told them when one was cancelled. So I coded the fix.</p>
+        </header>
+
+        <div class="tm-grid">
+          <div class="warning reveal" role="note">
+            <p class="warning__h"><span><svg class="ico" aria-hidden="true"><use href="#p-gap"/></svg>WARNING</span></p>
+            <p data-i18n="sam.warn">An order cancelled without notice looks like an order in progress. The part never arrives, the inspection stalls, and parts get pulled from another aircraft.</p>
+          </div>
+
+          <figure class="chart tl reveal">
+            <figcaption class="chart__t" data-i18n="sam.tl.t">Time to re-file a cancelled order · two real cases</figcaption>
+            <div class="tl__row">
+              <p class="tl__l"><b data-i18n="sam.tl.b">Before</b> <span data-i18n="sam.tl.bd">filed 11 Jan 2024, re-filed 17 Jul</span></p>
+              <span class="bar-row__track" style="--v:1"><span class="bar bar--muted"></span></span>
+              <p class="tl__v"><span class="num" data-metric="samaer.dias_caso_antes" data-value="188" data-tipo="verificado">188</span> <span data-i18n="u.days">days</span></p>
+            </div>
+            <div class="tl__row">
+              <p class="tl__l"><b data-i18n="sam.tl.a">With SAMAer</b> <span data-i18n="sam.tl.ad">cancelled 30 Sep 2024, re-filed that day</span></p>
+              <span class="bar-row__track" style="--v:0.012"><span class="bar"></span></span>
+              <p class="tl__v" data-i18n="sam.tl.av">same day</p>
+            </div>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </figure>
+        </div>
+
+        <ol class="flow4 reveal" data-i18n-attr="aria-label:flow.aria" aria-label="How it works">
+          <li><span class="flow4__n" aria-hidden="true">1</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-wrench"/></svg><span class="flow4__t" data-i18n="sam.f1">Mechanic files a form</span></li>
+          <li><span class="flow4__n" aria-hidden="true">2</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-doc"/></svg><span class="flow4__t" data-i18n="sam.f2">The sheet is the database</span></li>
+          <li><span class="flow4__n" aria-hidden="true">3</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-terminal"/></svg><span class="flow4__t" data-i18n="sam.f3">Python compares with yesterday</span></li>
+          <li><span class="flow4__n" aria-hidden="true">4</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-mail"/></svg><span class="flow4__t" data-i18n="sam.f4">Status changed? E-mail now</span></li>
+        </ol>
+
+        <ul class="tm-stats tm-stats--3">
+          <li class="stat reveal">
+            <p class="stat__v"><span class="num" data-metric="samaer.dias_uteis_resposta" data-value="2" data-tipo="verificado" data-count>2</span><span class="stat__u" data-i18n="u.bdays">business days</span></p>
+            <p class="stat__l" data-i18n="sam.s1">average to fix a cancelled order, down from weeks or months</p>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </li>
+          <li class="stat reveal">
+            <p class="stat__v">+<span class="num" data-metric="samaer.aumento_pedidos_pct" data-value="248" data-tipo="verificado" data-count>248</span>%</p>
+            <p class="stat__l" data-i18n="sam.s3">more orders than the same month a year before</p>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </li>
+          <li class="stat reveal">
+            <p class="stat__v"><span class="num" data-metric="samaer.gestores_aprovacao" data-value="3" data-tipo="verificado">3</span><span class="stat__u">/ 3</span></p>
+            <p class="stat__l" data-i18n="sam.s5">senior maintenance managers approved it</p>
+            <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+          </li>
+        </ul>
+
+        <div class="tm-grid tm-grid--2">
+          <section class="tm-box reveal" aria-labelledby="desk-t">
+            <h3 class="tm-box__t" id="desk-t" data-i18n="sam.desk.t">Also on the parts desk</h3>
+            <ul class="tm-list">
+              <li data-i18n="sam.desk.1">Parts orders opened automatically from the maintenance schedule (Python)</li>
+              <li data-i18n="sam.desk.2">Low-stock alerts by e-mail</li>
+              <li data-i18n="sam.desk.3">Sheets that forecast consumables for each PMI inspection kit (Apps Script)</li>
+              <li data-i18n="sam.desk.4">Direct line to the central supply depot, GLOG-MN</li>
+            </ul>
+            <ul class="stack" aria-label="Stack"><li><img src="assets/img/stack/python.svg" width="16" height="16" alt="">Python</li><li><img src="assets/img/stack/googlesheets.svg" width="16" height="16" alt="">Google Sheets API</li><li><img src="assets/img/stack/googleforms.svg" width="16" height="16" alt="">Google Forms</li><li><img src="assets/img/stack/googleappsscript.svg" width="16" height="16" alt="">Apps Script</li></ul>
+          </section>
+          <figure class="snap snap--doc reveal"><img src="assets/img/fotos/pecas-glog-320.webp" srcset="assets/img/fotos/pecas-glog-320.webp 320w, assets/img/fotos/pecas-glog-480.webp 480w" sizes="(min-width: 1024px) 300px, (min-width: 768px) 40vw, 80vw" width="480" height="600" loading="lazy" decoding="async" alt="Two cardboard boxes of aircraft parts with part and serial number labels, on a green transport case by an airfield window" data-i18n-attr="alt:sam.pecas.a"><figcaption class="snap__cap" data-i18n="sam.pecas">Parts in from the central depot</figcaption></figure>
+        </div>
+
+        <article class="mission proto reveal" aria-labelledby="proto-name">
+          <header class="mission__head">
+            <p class="mission__code">PROTO-01 <span class="status status--off"><span class="led" aria-hidden="true"></span><span data-i18n="proto.status">Prototype · not shipped</span></span></p>
+            <h3 class="mission__name" id="proto-name" data-i18n="proto.name">Digital aircraft report</h3>
+            <p class="mission__pitch" data-i18n="proto.pitch">A tablet app for aircrews to replace the paper Part I / Part II report and track the life of inspections and consumables.</p>
+          </header>
+          <ul class="proto__facts">
+            <li><svg class="ico" aria-hidden="true"><use href="#p-people"/></svg><span data-i18n="proto.f1">I led two sergeants on it</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="proto.f2">Test users only; it never went live</span></li>
+          </ul>
+          <ul class="stack" aria-label="Stack"><li><img src="assets/img/stack/openjdk.svg" width="16" height="16" alt="">Java</li><li><img src="assets/img/stack/postgresql.svg" width="16" height="16" alt="">PostgreSQL</li><li><img src="assets/img/stack/react.svg" width="16" height="16" alt="">React Native</li></ul>
+          <div class="proto__shots">
+            <figure class="snap"><img src="assets/img/fotos/app-relatorio-voo-320.webp" srcset="assets/img/fotos/app-relatorio-voo-320.webp 320w, assets/img/fotos/app-relatorio-voo-480.webp 480w" sizes="(min-width: 1024px) 220px, 44vw" width="480" height="600" loading="lazy" decoding="async" alt="Code editor with React Native code and a tablet showing the app's login screen" data-i18n-attr="alt:proto.shot1.a"><figcaption class="snap__cap" data-i18n="proto.shot1">Login, on a test tablet</figcaption></figure>
+            <figure class="snap"><img src="assets/img/fotos/app-cadastro-320.webp" srcset="assets/img/fotos/app-cadastro-320.webp 320w, assets/img/fotos/app-cadastro-480.webp 480w" sizes="(min-width: 1024px) 220px, 44vw" width="480" height="600" loading="lazy" decoding="async" alt="The app's sign-up screen on a tablet, with empty fields and the squadron emblem" data-i18n-attr="alt:proto.shot2.a"><figcaption class="snap__cap" data-i18n="proto.shot2">Crew sign-up screen</figcaption></figure>
+          </div>
+        </article>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 04 / 09</span></div>
+    </section>
+
+
+    <!-- ============ FOLHA 05 · MANUFATURA (sem dados da empresa) ============ -->
+    <section class="sheet sheet--paper" id="factory" aria-labelledby="fac-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">04 · <span data-i18n="fac.eyebrow">Manufacturing</span></p>
+          <h2 id="fac-title" data-i18n="fac.title">Factory floor: what each platform is for.</h2>
+          <p class="hand hand--ink" data-i18n="fac.hand">electronics manufacturing · 2025–2026</p>
+        </header>
+        <p class="takeaway reveal"><span class="takeaway__k" data-i18n="tk.k">What it gave me</span><span data-i18n="fac.tk">Software that a whole plant depends on, every shift, wired into the ERP and the MES.</span></p>
+        <ol class="collage collage--4 logbook">
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/equipe-fabrica-480.webp" srcset="assets/img/fotos/equipe-fabrica-480.webp 480w, assets/img/fotos/equipe-fabrica-800.webp 800w" sizes="(min-width: 1024px) 380px, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio with the plant team in an open office" data-i18n-attr="alt:fac.p1.a"><figcaption class="snap__cap" data-i18n="fac.p1">The team at the plant</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/linha-producao-320.webp" srcset="assets/img/fotos/linha-producao-320.webp 320w, assets/img/fotos/linha-producao-480.webp 480w" sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Operators at an electronics assembly line with conveyors and test stations" data-i18n-attr="alt:fac.p4.a"><figcaption class="snap__cap" data-i18n="fac.p4">The SMT and assembly lines</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/teste-mes-320.webp" srcset="assets/img/fotos/teste-mes-320.webp 320w, assets/img/fotos/teste-mes-480.webp 480w" sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Test station screen showing one board approved and one rejected by the MES integration" data-i18n-attr="alt:fac.p5.a"><figcaption class="snap__cap" data-i18n="fac.p5">Pass / fail, straight to the MES</figcaption></figure></li>
+        </ol>
+        <ul class="plats">
+          <li class="plat"><span class="plat__n" aria-hidden="true">01</span><h3 class="plat__t" data-i18n="pl.1.t">PPE custody</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.1.a" aria-label="Safety gear, signature, legal proof"><svg class="ico" aria-hidden="true"><use href="#p-helmet"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-pen"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-shield"/></svg></p><p class="plat__l" data-i18n="pl.1.l">Safety gear handed over with legal proof.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">02</span><h3 class="plat__t" data-i18n="pl.2.t">Shipping</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.2.a" aria-label="Barcode, invoice check, truck"><svg class="ico" aria-hidden="true"><use href="#p-barcode"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-invoice"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-truck"/></svg></p><p class="plat__l" data-i18n="pl.2.l">Every box checked before it ships.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">03</span><h3 class="plat__t" data-i18n="pl.3.t">Quality</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.3.a" aria-label="Scrap, traced label, Pareto chart"><svg class="ico" aria-hidden="true"><use href="#p-bin"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-tag"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-chart"/></svg></p><p class="plat__l" data-i18n="pl.3.l">Scrap traced back to its cause.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">04</span><h3 class="plat__t" data-i18n="pl.4.t">Headcount</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.4.a" aria-label="Time clock, people, shared data"><svg class="ico" aria-hidden="true"><use href="#p-clock"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-people"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-share"/></svg></p><p class="plat__l" data-i18n="pl.4.l">Attendance as the source of truth.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">05</span><h3 class="plat__t" data-i18n="pl.5.t">Test → MES</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.5.a" aria-label="Test station, pass, board moves on"><svg class="ico" aria-hidden="true"><use href="#p-jig"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-pass"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-move"/></svg></p><p class="plat__l" data-i18n="pl.5.l">Electrolux and LG test jigs release each board in the MES.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">06</span><h3 class="plat__t" data-i18n="pl.6.t">Delivery</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.6.a" aria-label="Truck, link, confirmed"><svg class="ico" aria-hidden="true"><use href="#p-truck"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-link"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-pass"/></svg></p><p class="plat__l" data-i18n="pl.6.l">The customer confirms with one link.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">07</span><h3 class="plat__t" data-i18n="pl.7.t">Service desk</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.7.a" aria-label="Ticket, technician, solved"><svg class="ico" aria-hidden="true"><use href="#p-ticket"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-wrench"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-pass"/></svg></p><p class="plat__l" data-i18n="pl.7.l">IT tickets and assets in one place.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">08</span><h3 class="plat__t" data-i18n="pl.8.t">Training</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.8.a" aria-label="HR record, new account, course"><svg class="ico" aria-hidden="true"><use href="#p-idcard"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-userplus"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-cap"/></svg></p><p class="plat__l" data-i18n="pl.8.l">HR data opens course accounts.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">09</span><h3 class="plat__t" data-i18n="pl.9.t">Production log</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.9.a" aria-label="Operator, hourly log, dashboard"><svg class="ico" aria-hidden="true"><use href="#p-person"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-clock"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-chart"/></svg></p><p class="plat__l" data-i18n="pl.9.l">Hourly output feeds the dashboards.</p></li>
+          <li class="plat"><span class="plat__n" aria-hidden="true">10</span><h3 class="plat__t" data-i18n="pl.10.t">Label station</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.10.a" aria-label="Scan, validate, print"><svg class="ico" aria-hidden="true"><use href="#p-scan"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-pass"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-printer"/></svg></p><p class="plat__l" data-i18n="pl.10.l">Spacecom parts: scan, validate, print the label.</p></li>
+          <li class="plat plat--link"><span class="plat__n" aria-hidden="true">11</span><h3 class="plat__t" data-i18n="pl.11.t">Private AI</h3><p class="plat__pic" role="img" data-i18n-attr="aria-label:pl.11.a" aria-label="Employee, company sign-in, in-house GPU"><svg class="ico" aria-hidden="true"><use href="#p-person"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-lock"/></svg><i aria-hidden="true"></i><svg class="ico" aria-hidden="true"><use href="#p-gpu"/></svg></p><a class="plat__l plat__go" href="#m-nuvia"><span data-i18n="pl.11.l">See NuvIA below</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a></li>
+        </ul>
+        <figure class="archmap reveal">
+          <figcaption class="archmap__head"><span class="eyebrow" data-i18n="arch.k">System map</span><span class="hand hand--ink" data-i18n="arch.hand">the architecture I designed and ran</span></figcaption>
+          <a class="archmap__frame" href="assets/img/fotos/arquitetura-1600.webp" target="_blank" rel="noopener" data-i18n-attr="aria-label:arch.open" aria-label="Open the system map in full size">
+            <img src="assets/img/fotos/arquitetura-900.webp" srcset="assets/img/fotos/arquitetura-900.webp 900w, assets/img/fotos/arquitetura-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 94vw" width="1600" height="1230" loading="lazy" decoding="async" alt="Hand-drawn architecture map: a cloud VPS with the AI, headcount, quality and service-desk front ends; a firewall into the plant network; an app server with the shop-floor systems and the Electrolux, LG, Harman and IPCOM integrations; two AI servers; a central server; the SQL Server data server; and the MES and TOTVS ERP servers." data-i18n-attr="alt:arch.alt">
+            <span class="archmap__zoom"><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg><span data-i18n="arch.zoom">Open full size</span></span>
+          </a>
+          <ul class="archmap__legend">
+            <li><span class="pinkey" aria-hidden="true"></span><span data-i18n="arch.l1">Cloud edge, firewall and plant network</span></li>
+            <li><span class="pinkey" aria-hidden="true"></span><span data-i18n="arch.l2">Shop-floor apps, AI servers and data server</span></li>
+            <li><span class="pinkey" aria-hidden="true"></span><span data-i18n="arch.l3">Integrations with the MES and the TOTVS ERP</span></li>
+          </ul>
+        </figure>
+        <p class="note"><svg class="ico" aria-hidden="true"><use href="#p-lock"/></svg><span data-i18n="fac.note">No production data or credentials here. Code walkthrough in an interview.</span></p>
+
+        <article class="mission reveal" id="m-nuvia" aria-labelledby="m2-name">
+          <header class="mission__head">
+            <p class="mission__code">MSN-01 <span class="status"><span class="led" aria-hidden="true"></span><span data-i18n="m2.status">Pilot</span></span></p>
+            <h3 class="mission__name" id="m2-name">NuvIA</h3>
+            <p class="mission__pitch" data-i18n="m2.pitch">Private generative AI for a factory, on its own GPUs.</p>
+          </header>
+          <ol class="flow4" data-i18n-attr="aria-label:flow.aria" aria-label="How it works">
+            <li><span class="flow4__n" aria-hidden="true">1</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-person"/></svg><span class="flow4__t" data-i18n="m2.f1">Employee</span></li>
+            <li><span class="flow4__n" aria-hidden="true">2</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-lock"/></svg><span class="flow4__t" data-i18n="m2.f2">Company sign-in</span></li>
+            <li><span class="flow4__n" aria-hidden="true">3</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-gpu"/></svg><span class="flow4__t" data-i18n="m2.f3">Open-source LLM on in-house GPUs</span></li>
+            <li><span class="flow4__n" aria-hidden="true">4</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-home"/></svg><span class="flow4__t" data-i18n="m2.f4">Data stays inside</span></li>
+          </ol>
+          <div class="mission__stats">
+            <div class="stat">
+              <p class="stat__v"><span class="num" data-metric="nuvia.usuarios_ativos" data-value="32" data-tipo="informado" data-count>32</span></p>
+              <p class="stat__l" data-i18n="m2.s1">active users in the pilot</p>
+              <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+            </div>
+          </div>
+          <ul class="stack" aria-label="Stack"><li>Open WebUI</li><li><img src="assets/img/stack/ollama.svg" width="16" height="16" alt="">Self-hosted LLMs</li><li><img src="assets/img/stack/python.svg" width="16" height="16" alt="">Python</li><li><img src="assets/img/stack/docker.svg" width="16" height="16" alt="">Docker</li><li><img src="assets/img/stack/google.svg" width="16" height="16" alt="">Google SSO</li></ul>
+          <figure class="phone">
+            <img src="assets/img/fotos/nuvia-login-240.webp" srcset="assets/img/fotos/nuvia-login-240.webp 240w, assets/img/fotos/nuvia-login-420.webp 420w" sizes="(min-width: 1024px) 170px, 46vw" width="420" height="910" loading="lazy" decoding="async" alt="NuvIA sign-in screen on a phone: company e-mail, password and Continue with Google" data-i18n-attr="alt:m2.phone.a">
+            <figcaption class="snap__cap" data-i18n="m2.phone">The real sign-in screen</figcaption>
+          </figure>
+          <p class="mission__note"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="m2.note">Built for Venttos Electronics; see it on the system map above.</span></p>
+        </article>
+
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 05 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 06 · FERRAMENTAS ============ -->
+    <section class="sheet sheet--dark" id="stack" aria-labelledby="tb-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <header class="sec-head sec-head--short reveal">
+          <p class="eyebrow">05 · <span data-i18n="tb.eyebrow">Toolbox</span></p>
+          <h2 id="tb-title" data-i18n="tb.title">Tools I reach for.</h2>
+          <p class="hand" data-i18n="tb.hand">picked per problem, not per hype</p>
+        </header>
+        <ul class="toolrow reveal">
+          <li><img src="assets/img/stack/dotnet.svg" width="22" height="22" alt="" loading="lazy">C# · .NET</li>
+          <li><img src="assets/img/stack/openjdk.svg" width="22" height="22" alt="" loading="lazy">Java</li>
+          <li><img src="assets/img/stack/python.svg" width="22" height="22" alt="" loading="lazy">Python</li>
+          <li><img src="assets/img/stack/flutter.svg" width="22" height="22" alt="" loading="lazy">Flutter</li>
+          <li><img src="assets/img/stack/react.svg" width="22" height="22" alt="" loading="lazy">React</li>
+          <li><img src="assets/img/stack/typescript.svg" width="22" height="22" alt="" loading="lazy">TypeScript</li>
+          <li><img src="assets/img/stack/postgresql.svg" width="22" height="22" alt="" loading="lazy">PostgreSQL</li>
+          <li><img src="assets/img/stack/docker.svg" width="22" height="22" alt="" loading="lazy">Docker</li>
+          <li><img src="assets/img/stack/linux.svg" width="22" height="22" alt="" loading="lazy">Linux</li>
+          <li><img src="assets/img/stack/githubactions.svg" width="22" height="22" alt="" loading="lazy">GitHub Actions</li>
+          <li><img src="assets/img/stack/ollama.svg" width="22" height="22" alt="" loading="lazy">Self-hosted AI</li>
+        </ul>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 06 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 07 · FORMAÇÃO ============ -->
+    <section class="sheet sheet--paper" id="learning" aria-labelledby="le-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">06 · <span data-i18n="le.eyebrow">Learning &amp; community</span></p>
+          <h2 id="le-title" data-i18n="le.title">Always in training.</h2>
+          <p class="hand hand--ink" data-i18n="le.hand">courses, hackathons and awards</p>
+        </header>
+        <p class="stamp stamp--grad"><svg class="ico" aria-hidden="true"><use href="#p-cap"/></svg><span><span data-i18n="grad.k">Graduated</span><small data-i18n="grad.v">B.Eng. Computer Engineering · FUCAPI</small></span></p>
+        <ol class="collage logbook">
+          <li><figure class="snap"><img src="assets/img/fotos/defesa-tcc-320.webp" srcset="assets/img/fotos/defesa-tcc-320.webp 320w, assets/img/fotos/defesa-tcc-480.webp 480w" sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio holding his approved thesis after the defense" data-i18n-attr="alt:grad.photo.a"><figcaption class="snap__cap" data-i18n="grad.photo">Thesis defense</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/cambridge-480.webp" srcset="assets/img/fotos/cambridge-480.webp 480w, assets/img/fotos/cambridge-800.webp 800w" sizes="(min-width: 1024px) 380px, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Young Otávio in school uniform holding his Cambridge English certificate" data-i18n-attr="alt:le.p1.a"><figcaption class="snap__cap" data-i18n="le.p1">Cambridge English certificate (FCE)</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/garra-mecanica-320.webp" srcset="assets/img/fotos/garra-mecanica-320.webp 320w, assets/img/fotos/garra-mecanica-480.webp 480w" sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio and classmates at a table with a small robotic claw at an engineering fair" data-i18n-attr="alt:le.p2.a"><figcaption class="snap__cap" data-i18n="le.p2">Robotic-claw project, engineering fair</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/campus-party-480.webp" srcset="assets/img/fotos/campus-party-480.webp 480w, assets/img/fotos/campus-party-800.webp 800w" sizes="(min-width: 1024px) 380px, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio with three friends wearing badges at Campus Party" data-i18n-attr="alt:le.p3.a"><figcaption class="snap__cap" data-i18n="le.p3">Hackathon at Campus Party</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/visao-computacional-480.webp" srcset="assets/img/fotos/visao-computacional-480.webp 480w, assets/img/fotos/visao-computacional-800.webp 800w" sizes="(min-width: 1024px) 380px, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Group selfie of the computer vision course class" data-i18n-attr="alt:le.p4.a"><figcaption class="snap__cap" data-i18n="le.p4">Computer vision course, FIT</figcaption></figure></li>
+          <li><figure class="snap"><img src="assets/img/fotos/premio-quiz-320.webp" srcset="assets/img/fotos/premio-quiz-320.webp 320w, assets/img/fotos/premio-quiz-480.webp 480w" sizes="(min-width: 1024px) 190px, (min-width: 768px) 24vw, 45vw" width="480" height="600" loading="lazy" decoding="async" alt="Otávio receiving a trophy at a knowledge quiz" data-i18n-attr="alt:le.p5.a"><figcaption class="snap__cap" data-i18n="le.p5">Knowledge quiz award</figcaption></figure></li>
+          <li class="wide"><figure class="snap snap--wide"><img src="assets/img/fotos/premio-redacao-480.webp" srcset="assets/img/fotos/premio-redacao-480.webp 480w, assets/img/fotos/premio-redacao-800.webp 800w" sizes="(min-width: 1024px) 380px, 90vw" width="800" height="500" loading="lazy" decoding="async" alt="Otávio in uniform receiving an essay contest award" data-i18n-attr="alt:le.p6.a"><figcaption class="snap__cap" data-i18n="le.p6">Essay contest award, EEAr</figcaption></figure></li>
+        </ol>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 07 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 08 · PRODUTOS PRÓPRIOS ============ -->
+    <section class="sheet sheet--dark" id="missions" aria-labelledby="mis-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">07 · <span data-i18n="mis.eyebrow">Products</span></p>
+          <h2 id="mis-title" data-i18n="mis.title">Products of my own, live.</h2>
+          <p class="hand" data-i18n="mis.hand">built start to finish, in real use</p>
+        </header>
+
+
+        <!-- MSN-02 · Bazar da Vila -->
+        <article class="mission mission--lite reveal" id="m-bazar" aria-labelledby="m1-name">
+          <header class="mission__head">
+            <p class="mission__code">MSN-02 <span class="status"><span class="led" aria-hidden="true"></span><span data-i18n="m1.status">Live · first revenue</span></span></p>
+            <h3 class="mission__name" id="m1-name">Bazar da Vila</h3>
+            <p class="mission__pitch" data-i18n="m1.pitch">A WhatsApp-native marketplace for military families who move.</p>
+          </header>
+          <ol class="flow4" data-i18n-attr="aria-label:flow.aria" aria-label="How it works">
+            <li><span class="flow4__n" aria-hidden="true">1</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-box"/></svg><span class="flow4__t" data-i18n="m1.f1">Family moves</span></li>
+            <li><span class="flow4__n" aria-hidden="true">2</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-link"/></svg><span class="flow4__t" data-i18n="m1.f2">One live link</span></li>
+            <li><span class="flow4__n" aria-hidden="true">3</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-chat"/></svg><span class="flow4__t" data-i18n="m1.f3">Buyer taps “I want it”</span></li>
+            <li><span class="flow4__n" aria-hidden="true">4</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-card"/></svg><span class="flow4__t" data-i18n="m1.f4">Pix or card, item on hold</span></li>
+          </ol>
+          <div class="mission__stats">
+            <div class="stat">
+              <p class="stat__v"><span class="num" data-metric="bazar.usuarios_ativos" data-value="30" data-tipo="informado" data-count>30</span>+</p>
+              <p class="stat__l" data-i18n="m1.s2">active users</p>
+              <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+            </div>
+          </div>
+          <div class="links">
+            <a class="link-btn" href="https://bazardavila.app.br" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg><span data-i18n="lnk.live">Live product</span></a>
+            <a class="link-btn" href="assets/docs/bazar-da-vila-case-study-pt.pdf" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-doc"/></svg><span data-i18n="lnk.case">Case study (PDF, PT)</span></a>
+          </div>
+        </article>
+
+        <!-- MSN-03 · Sistema Raiz -->
+        <article class="mission mission--lite reveal" id="m-raiz" aria-labelledby="m3-name">
+          <header class="mission__head">
+            <p class="mission__code">MSN-03 <span class="status"><span class="led" aria-hidden="true"></span><span data-i18n="m3.status">Live · daily use</span></span></p>
+            <h3 class="mission__name" id="m3-name">Sistema Raiz</h3>
+            <p class="mission__pitch" data-i18n="m3.pitch">One app for a thrift store and a crochet studio.</p>
+          </header>
+          <ol class="flow4" data-i18n-attr="aria-label:flow.aria" aria-label="How it works">
+            <li><span class="flow4__n" aria-hidden="true">1</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-yarn"/></svg><span class="flow4__t" data-i18n="m3.f1">Crochet hours</span></li>
+            <li><span class="flow4__n" aria-hidden="true">2</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-timer"/></svg><span class="flow4__t" data-i18n="m3.f2">Work timer</span></li>
+            <li><span class="flow4__n" aria-hidden="true">3</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-tag"/></svg><span class="flow4__t" data-i18n="m3.f3">Suggested price</span></li>
+            <li><span class="flow4__n" aria-hidden="true">4</span><svg class="ico flow4__i" aria-hidden="true"><use href="#p-store"/></svg><span class="flow4__t" data-i18n="m3.f4">Catalog → WhatsApp</span></li>
+          </ol>
+          <div class="links">
+            <a class="link-btn" href="https://brecho.raizmatiz.com.br/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-store"/></svg><span data-i18n="lnk.brecho">Thrift-store catalog</span></a>
+            <a class="link-btn" href="https://atelie.raizmatiz.com.br/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-yarn"/></svg><span data-i18n="lnk.atelie">Crochet-studio catalog</span></a>
+            <a class="link-btn" href="assets/docs/sistema-raiz-case-study-pt.pdf" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-doc"/></svg><span data-i18n="lnk.case">Case study (PDF, PT)</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="wrap sheet__foot"><span>Otávio Castelani · Portfolio</span><span><span data-i18n="sheet">Sheet</span> 08 / 09</span></div>
+    </section>
+
+    <!-- ============ FOLHA 09 · CONTATO ============ -->
+    <section class="sheet sheet--orange contact" id="contact" aria-labelledby="c-title">
+      <div class="crops" aria-hidden="true"><i></i></div>
+      <div class="wrap">
+        <p class="eyebrow">08 · <span data-i18n="c.eyebrow">Contact</span></p>
+        <h2 class="contact__title" id="c-title" data-i18n="c.title">My door is always open.</h2>
+        <p class="hand hand--ink" data-i18n="c.hand">a role, a project, or just to swap ideas</p>
+
+        <div class="ports">
+          <div class="port port--mail">
+            <a class="port__main" href="mailto:otavio.castelani@gmail.com?subject=Hi%20Ot%C3%A1vio" data-i18n-attr="href:c.mailto">
+              <span class="port__led" aria-hidden="true"></span>
+              <span class="port__k"><svg class="ico" aria-hidden="true"><use href="#p-mail"/></svg>E-mail</span>
+              <span class="port__v">otavio.castelani@gmail.com</span>
+              <span class="port__go"><span data-i18n="c.write">Write to me</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></span>
+            </a>
+            <button type="button" class="port__copy" data-copy="otavio.castelani@gmail.com" data-i18n-attr="aria-label:c.copyaria" aria-label="Copy e-mail address">
+              <svg class="ico port__copy-i" aria-hidden="true"><use href="#p-copy"/></svg><svg class="ico port__copy-ok" aria-hidden="true"><use href="#p-check"/></svg>
+              <span class="port__copy-t" data-i18n="c.copy">Copy</span><span class="port__copy-done" data-i18n="c.copied">Copied!</span>
+            </button>
+          </div>
+          <a class="port" href="https://www.linkedin.com/in/otaviocastelani" target="_blank" rel="noopener me">
+            <span class="port__led" aria-hidden="true"></span>
+            <span class="port__k"><svg class="port__li" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-linkedin"/></svg>LinkedIn</span>
+            <span class="port__v">in/otaviocastelani</span>
+            <span class="port__go"><span data-i18n="c.connect">Connect</span><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg></span>
+          </a>
+          <a class="port port--wa" href="https://wa.me/5512991320221?text=Hi%20Ot%C3%A1vio%2C%20I%20saw%20your%20portfolio." data-i18n-attr="href:c.wa" target="_blank" rel="noopener">
+            <span class="port__led" aria-hidden="true"></span>
+            <span class="port__k"><svg class="port__wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-whatsapp"/></svg>WhatsApp</span>
+            <span class="port__v">+55 12 99132-0221</span>
+            <span class="port__go"><span data-i18n="c.wago">Message me</span><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg></span>
+          </a>
+          <a class="port" href="https://github.com/Castelani325" target="_blank" rel="noopener me">
+            <span class="port__led" aria-hidden="true"></span>
+            <span class="port__k"><svg class="ico" aria-hidden="true"><use href="#p-code"/></svg>GitHub</span>
+            <span class="port__v">Castelani325</span>
+            <span class="port__go"><span data-i18n="c.code">See the code</span><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg></span>
+          </a>
+          <a class="port" href="assets/docs/Otavio_Castelani_Resume_EN.pdf" download>
+            <span class="port__led" aria-hidden="true"></span>
+            <span class="port__k"><svg class="ico" aria-hidden="true"><use href="#p-doc"/></svg><span data-i18n="c.cvk">Résumé</span></span>
+            <span class="port__v" data-i18n="c.cvv">English · PDF</span>
+            <span class="port__go"><span data-i18n="c.cv">Download</span><svg class="ico" aria-hidden="true"><use href="#p-down"/></svg></span>
+          </a>
+        </div>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+      <div class="wrap sheet__foot sheet__foot--last">
+        <span>© 2026 Otávio Castelani · <span data-i18n="f.built">no trackers, no cookies</span></span>
+        <span><span data-i18n="sheet">Sheet</span> 09 / 09</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" data-dock>
+    <a class="btn btn--primary btn--block" href="#contact"><span data-i18n="cta.short">Let's talk</span><svg class="ico" aria-hidden="true"><use href="#p-arrow"/></svg></a>
+  </div>
+
+</body>
+</html>

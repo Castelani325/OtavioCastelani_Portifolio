@@ -1,0 +1,26 @@
+# Portfólio na VPS, sem tocar no proxy reverso (80/443) nem nos outros projetos.
+# O proxy reverso atende o domínio com HTTPS e repassa para este container.
+name: portfolio
+
+services:
+  web:
+    build: .
+    image: portfolio-web:latest
+    container_name: portfolio-web
+    restart: unless-stopped
+    ports:
+      - "${PORTFOLIO_PORT:-8090}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

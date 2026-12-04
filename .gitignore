@@ -1,0 +1,7 @@
+# Tudo o que é pessoal ou confidencial fica em _privado/: material de apoio, currículos, propostas,
+# acesso à VPS e padrões sensíveis da verificação. Nunca versionar nem publicar.
+_privado/
+Documentacao_apoio/
+# Capturas de revisão e saída de build
+qa/
+dist/

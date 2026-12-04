@@ -1,0 +1,178 @@
+{
+  "_sobre": "Perfil público do portfólio. Fonte: currículos PT/EN, PDF do LinkedIn e decisões do autor em 29/11/2026. Telefone, endereço e documentos nunca são publicados.",
+  "nome": "Otávio Castelani",
+  "cargo": {
+    "en": "Full-Stack Software Engineer",
+    "pt": "Engenheiro de Software Full Stack"
+  },
+  "posicionamento": {
+    "en": "I turn startup plans into real, viable products.",
+    "pt": "Transformo planos de startup em produtos reais e viáveis."
+  },
+  "localizacao": {
+    "pais": "Brasil",
+    "decisao": "Mostrar apenas 'Brasil' (autor, 29/11/2026)."
+  },
+  "trabalho": {
+    "cidadania_ue": true,
+    "fonte_cidadania": "Currículo EN e LinkedIn.",
+    "modalidade": {
+      "en": "Remote, or on-site anywhere in the EU",
+      "pt": "Remoto ou presencial em qualquer país da UE"
+    }
+  },
+  "idiomas": [
+    {
+      "idioma": {
+        "en": "Portuguese",
+        "pt": "Português"
+      },
+      "nivel": {
+        "en": "native",
+        "pt": "nativo"
+      }
+    },
+    {
+      "idioma": {
+        "en": "English",
+        "pt": "Inglês"
+      },
+      "nivel": {
+        "en": "full professional",
+        "pt": "profissional pleno"
+      }
+    },
+    {
+      "idioma": {
+        "en": "German",
+        "pt": "Alemão"
+      },
+      "nivel": {
+        "en": "basic",
+        "pt": "básico"
+      }
+    }
+  ],
+  "formacao": {
+    "curso": {
+      "en": "B.Eng. Computer Engineering",
+      "pt": "Bacharel em Engenharia de Computação"
+    },
+    "instituicao": "FUCAPI",
+    "conclusao": "2026",
+    "status": "concluído (informado pelo autor em 29/11/2026)"
+  },
+  "contato": {
+    "email": "otavio.castelani@gmail.com",
+    "decisao_email": "Publicar o Gmail pessoal (autor, 29/11/2026).",
+    "linkedin": "https://www.linkedin.com/in/otaviocastelani",
+    "github": "https://github.com/Castelani325",
+    "curriculo_en_publico": "assets/docs/Otavio_Castelani_Resume_EN.pdf",
+    "observacao_curriculo": "Cópia do currículo EN sem o telefone (removido de verdade do PDF). E-mail, LinkedIn e GitHub mantidos."
+  },
+  "trajetoria": [
+    {
+      "ato": 1,
+      "periodo": "2019-01 a 2025-11",
+      "titulo": {
+        "en": "Aviation",
+        "pt": "Aviação"
+      },
+      "organizacao": "Força Aérea Brasileira (FAB)",
+      "detalhe": "UH-60L: rotores (principal e de cauda + transmissão) e célula; inspeções de 30d/40h a PMI-I e PMI-II; depois chefia da Provedoria (suprimento) do 7º/8º GAv."
+    },
+    {
+      "ato": 2,
+      "periodo": "2025-12 a 2026",
+      "titulo": {
+        "en": "Electronics manufacturing",
+        "pt": "Manufatura eletrônica"
+      },
+      "organizacao": "Venttos Electronics (sem dados internos na página)"
+    },
+    {
+      "ato": 3,
+      "periodo": "2026",
+      "titulo": {
+        "en": "Products & AI",
+        "pt": "Produtos e IA"
+      },
+      "organizacao": "NuvIA, Sistema Raiz, Bazar da Vila"
+    }
+  ],
+  "metricas": [
+    {
+      "id": "fab.retrabalho_reducao_pct",
+      "valor": 87,
+      "casas_decimais": 0,
+      "unidade": "%",
+      "rotulo": {
+        "en": "less rework in aircraft-maintenance supply, Black Hawk squadron (7º/8º GAv)",
+        "pt": "menos retrabalho no suprimento de manutenção aeronáutica, esquadrão de Black Hawk (7º/8º GAv)"
+      },
+      "contexto": "Setor de suprimento de manutenções aeronáuticas do esquadrão de Black Hawk 7º/8º GAv; objetivo: maximizar a efetividade das diagonais de manutenção.",
+      "tipo": "informado",
+      "fonte": "Informado pelo autor (currículo e mensagem de 29/11/2026). Não há documento-fonte com a medição. Retirado da página em 03/12/2026: métrica confusa para quem lê (revisão do autor).",
+      "exibir": false
+    },
+    {
+      "id": "fab.eficiencia_logistica_pct",
+      "valor": 250,
+      "casas_decimais": 0,
+      "unidade": "%",
+      "rotulo": {
+        "en": "logistics efficiency improvement",
+        "pt": "ganho de eficiência logística"
+      },
+      "tipo": "informado",
+      "exibir": false,
+      "fonte": "Currículo. Não exibido: o autor esclareceu (02/12/2026) que é o aumento de pedidos de material; o artigo SAMAer mede +248% (samaer.aumento_pedidos_pct), que é o número exibido."
+    },
+    {
+      "id": "fab.anos_servico",
+      "valor": 7,
+      "casas_decimais": 0,
+      "unidade": "anos",
+      "rotulo": {
+        "en": "years in the Brazilian Air Force",
+        "pt": "anos na Força Aérea Brasileira"
+      },
+      "contexto": "2019 a 2025, sete anos-calendário (correção do autor em 03/12/2026).",
+      "tipo": "informado",
+      "fonte": "Informado pelo autor: 2019, 2020, 2021, 2022, 2023, 2024 e 2025."
+    },
+    {
+      "id": "fab.eear_posicao",
+      "valor": 26,
+      "casas_decimais": 0,
+      "rotulo": {
+        "en": "class rank, sergeant school (EEAr), aircraft mechanics",
+        "pt": "classificação na EEAr, Básico em Mecânica de Aeronaves"
+      },
+      "tipo": "informado",
+      "fonte": "Informado pelo autor em 02/12/2026 (respostas ao questionário da seção de aviação)."
+    },
+    {
+      "id": "fab.eear_turma",
+      "valor": 225,
+      "casas_decimais": 0,
+      "rotulo": {
+        "en": "students in the class",
+        "pt": "alunos na turma"
+      },
+      "tipo": "informado",
+      "fonte": "Informado pelo autor em 02/12/2026 (respostas ao questionário da seção de aviação)."
+    },
+    {
+      "id": "fab.licencas_anac",
+      "valor": 3,
+      "casas_decimais": 0,
+      "rotulo": {
+        "en": "ANAC licenses: airframe, powerplant, avionics (issued 2025, valid)",
+        "pt": "habilitações ANAC: célula, grupo motopropulsor, aviônicos (emitidas em 2025, vigentes)"
+      },
+      "tipo": "informado",
+      "fonte": "Currículo e autor (02/12/2026: emitidas em 2025, vigentes)."
+    }
+  ]
+}

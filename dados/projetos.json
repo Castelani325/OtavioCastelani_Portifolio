@@ -1,0 +1,687 @@
+{
+  "_sobre": "Projetos e métricas do portfólio. Todo número exibido no index.html (atributo data-metric) precisa existir aqui com o mesmo valor e tipo; scripts/verificar.mjs confere. Tipos: 'verificado' (código, git ou documento-fonte), 'informado' (declarado pelo autor ou cliente), 'estimativa' (calculado ou projetado; fórmula e premissas obrigatórias). Atualizado em 29/11/2026. Esta pasta não é publicada (scripts/publicar.mjs copia só index.html e assets/).",
+  "projetos": [
+    {
+      "id": "bazar",
+      "codigo": "MSN-01",
+      "nome": "Bazar da Vila",
+      "tipo": "Produto próprio (marketplace)",
+      "status": {
+        "en": "Live · first revenue",
+        "pt": "No ar · primeira receita"
+      },
+      "periodo": "2026-10-29 a 2026-11-25",
+      "url_publica": "https://bazardavila.app.br",
+      "pdf": "assets/docs/bazar-da-vila-case-study-pt.pdf",
+      "fonte": "_privado/Documentacao_apoio/Bazar_da_Vila descricao-projeto.pdf (commit 6d12941)",
+      "fluxo": {
+        "en": [
+          "Family moves",
+          "One live link",
+          "Buyer taps “I want it”",
+          "Pix or card, item on hold"
+        ],
+        "pt": [
+          "Família muda",
+          "Um link vivo",
+          "Comprador toca “Quero”",
+          "Pix ou cartão, item reservado"
+        ]
+      },
+      "stack": [
+        "ASP.NET Core 10",
+        "Razor Pages",
+        "PostgreSQL 18",
+        "Flutter PWA",
+        "Docker Compose",
+        "Caddy",
+        "GitHub Actions",
+        "Mercado Pago"
+      ],
+      "metricas": [
+        {
+          "id": "bazar.dias_ate_producao",
+          "valor": 28,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "days from first commit to production, solo",
+            "pt": "dias do primeiro commit à produção, sozinho"
+          },
+          "tipo": "verificado",
+          "fonte": "git log --reverse (29/10 a 25/11/2026)"
+        },
+        {
+          "id": "bazar.commits",
+          "valor": 89,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "commits",
+            "pt": "commits"
+          },
+          "tipo": "verificado",
+          "fonte": "git rev-list --count HEAD"
+        },
+        {
+          "id": "bazar.testes_servidor",
+          "valor": 694,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "server test methods (real PostgreSQL)",
+            "pt": "métodos de teste no servidor (PostgreSQL real)"
+          },
+          "tipo": "verificado",
+          "fonte": "grep [Fact|Theory] em tests/ (contagem estática)"
+        },
+        {
+          "id": "bazar.testes_app",
+          "valor": 221,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "app tests",
+            "pt": "testes no app"
+          },
+          "tipo": "verificado",
+          "fonte": "grep test( em app/test/"
+        },
+        {
+          "id": "bazar.usuarios_ativos",
+          "valor": 30,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "active users (shown as 30+)",
+            "pt": "usuários ativos (exibido como 30+)"
+          },
+          "tipo": "informado",
+          "fonte": "Informado pelo autor em 03/12/2026 (\"30+\"); antes 26 (29/11/2026)."
+        },
+        {
+          "id": "bazar.custo_infra_mes",
+          "valor": 50,
+          "casas_decimais": 0,
+          "prefixo": "≤ R$",
+          "rotulo": {
+            "en": "fixed infrastructure per month",
+            "pt": "de infraestrutura fixa por mês"
+          },
+          "tipo": "informado",
+          "fonte": "Informado pelo autor (teto)"
+        },
+        {
+          "id": "bazar.custo_por_usuario",
+          "valor": 1.92,
+          "casas_decimais": 2,
+          "prefixo": "≤ R$",
+          "rotulo": {
+            "en": "infrastructure per active user, per month",
+            "pt": "de infraestrutura por usuário ativo, por mês"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "R$50 fixed per month ÷ 26 active users = R$1.92",
+            "pt": "R$ 50 fixos por mês ÷ 26 usuários ativos = R$ 1,92"
+          },
+          "premissas": {
+            "en": "R$50 is the reported ceiling for server + domain; 26 active users is reported. The cost is fixed, so it falls as users grow.",
+            "pt": "R$ 50 é o teto informado de servidor + domínio; 26 usuários ativos é número informado. O custo é fixo: cai quando a base cresce."
+          },
+          "fonte": "PDF Bazar da Vila, p. 1 e 3"
+        },
+        {
+          "id": "bazar.equilibrio_essencial",
+          "valor": 21,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "entry plans pay the infrastructure",
+            "pt": "planos de entrada pagam a infraestrutura"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "R$50 ÷ (R$9.90 ÷ 4 months) = 20.2 → 21 Essencial plans. R$50 ÷ (R$18.90 ÷ 4) = 10.6 → 11 Completo plans.",
+            "pt": "R$ 50 ÷ (R$ 9,90 ÷ 4 meses) = 20,2 → 21 planos Essencial. R$ 50 ÷ (R$ 18,90 ÷ 4) = 10,6 → 11 planos Completo."
+          },
+          "premissas": {
+            "en": "Plans active at the same time; payment fees not included; plan prices checked in code.",
+            "pt": "Planos ativos ao mesmo tempo; sem a taxa do meio de pagamento; preços conferidos no código."
+          },
+          "fonte": "PDF Bazar da Vila, p. 3"
+        },
+        {
+          "id": "bazar.equilibrio_completo",
+          "valor": 11,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "Completo plans pay the infrastructure",
+            "pt": "planos Completo pagam a infraestrutura"
+          },
+          "tipo": "estimativa",
+          "formula_ver": "bazar.equilibrio_essencial",
+          "fonte": "PDF Bazar da Vila, p. 3"
+        },
+        {
+          "id": "bazar.catalogo_antes_min",
+          "valor": 180,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "minutes for a 20-item PDF catalog, by hand",
+            "pt": "minutos para um catálogo de 20 itens em PDF, à mão"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "Before: 20 items × ~9 min in a PDF ≈ 180 min. After: 20 items × ~2 min in the app ≈ 40 min.",
+            "pt": "Antes: 20 itens × ~9 min no PDF ≈ 180 min. Depois: 20 itens × ~2 min no app ≈ 40 min."
+          },
+          "premissas": {
+            "en": "Minutes per item are assumptions, not yet measured with real families.",
+            "pt": "Os minutos por item são premissas, ainda não medidas com famílias reais."
+          },
+          "fonte": "PDF Bazar da Vila, p. 4"
+        },
+        {
+          "id": "bazar.catalogo_depois_min",
+          "valor": 40,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "minutes in the app",
+            "pt": "minutos no app"
+          },
+          "tipo": "estimativa",
+          "formula_ver": "bazar.catalogo_antes_min",
+          "fonte": "PDF Bazar da Vila, p. 4"
+        },
+        {
+          "id": "bazar.commits_ia",
+          "valor": 87,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "of 89 commits co-authored with an AI coding agent",
+            "pt": "de 89 commits com coautoria de um agente de IA"
+          },
+          "tipo": "verificado",
+          "fonte": "git log --format=%B | grep co-authored-by"
+        },
+        {
+          "id": "bazar.decisoes",
+          "valor": 49,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "technical decisions logged",
+            "pt": "decisões técnicas registradas"
+          },
+          "tipo": "verificado",
+          "fonte": "docs/DECISIONS.md"
+        },
+        {
+          "id": "bazar.containers",
+          "valor": 6,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "containers on one server",
+            "pt": "containers num servidor"
+          },
+          "tipo": "verificado",
+          "fonte": "compose.yaml, compose.prod.yaml"
+        },
+        {
+          "id": "bazar.servicos_expostos",
+          "valor": 1,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "service exposed to the internet",
+            "pt": "serviço exposto à internet"
+          },
+          "tipo": "verificado",
+          "fonte": "deploy/Caddyfile"
+        },
+        {
+          "id": "bazar.fatias",
+          "valor": 5,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "slices with approval gates",
+            "pt": "fatias com ponto de aprovação"
+          },
+          "tipo": "verificado",
+          "fonte": "prompt-claude-code-mvp.md"
+        },
+        {
+          "id": "bazar.capturas_qa",
+          "valor": 175,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "visual QA screenshots",
+            "pt": "capturas de QA visual"
+          },
+          "tipo": "verificado",
+          "fonte": "docs/qa/ (Playwright)"
+        },
+        {
+          "id": "bazar.imagens_ci",
+          "valor": 4,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "images per commit",
+            "pt": "imagens por commit"
+          },
+          "tipo": "verificado",
+          "fonte": ".github/workflows/ci.yml"
+        }
+      ]
+    },
+    {
+      "id": "nuvia",
+      "codigo": "MSN-02",
+      "nome": "NuvIA",
+      "tipo": "Plataforma interna de IA generativa (piloto)",
+      "status": {
+        "en": "Pilot",
+        "pt": "Piloto"
+      },
+      "pdf": null,
+      "decisao_dados": "Sem dados internos da Venttos (autor, 29/11/2026). Só os números informados pelo autor e o que já está no currículo público.",
+      "fluxo": {
+        "en": [
+          "Employee",
+          "Company sign-in",
+          "Open-source LLM on in-house GPUs",
+          "Data stays inside"
+        ],
+        "pt": [
+          "Colaborador",
+          "Login da empresa",
+          "LLM open-source em GPU própria",
+          "Os dados ficam dentro"
+        ]
+      },
+      "stack": [
+        "Open WebUI",
+        "Self-hosted LLMs",
+        "Python",
+        "Docker",
+        "Google SSO"
+      ],
+      "metricas": [
+        {
+          "id": "nuvia.usuarios_ativos",
+          "valor": 32,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "active users in the pilot",
+            "pt": "usuários ativos no piloto"
+          },
+          "tipo": "informado",
+          "fonte": "Informado pelo autor em 29/11/2026"
+        },
+        {
+          "id": "nuvia.usuarios_meta_roadmap",
+          "valor": 200,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "target users, end of roadmap 1",
+            "pt": "usuários-meta ao fim do roadmap 1"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "Roadmap phase 1 target: ~200 users, up from 32 active in the pilot. This target sized the next GPU server.",
+            "pt": "Meta da fase 1 do roadmap: ~200 usuários, partindo de 32 ativos no piloto. Essa meta dimensionou o próximo servidor de GPU."
+          },
+          "premissas": {
+            "en": "Adoption department by department, as planned. A planning target, not a measurement.",
+            "pt": "Adoção setor a setor, como planejado. É uma meta de planejamento, não uma medição."
+          },
+          "fonte": "Informado pelo autor em 29/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "raiz",
+      "codigo": "MSN-03",
+      "nome": "Sistema Raiz",
+      "tipo": "Freelance (brechó e ateliê de crochê)",
+      "status": {
+        "en": "Live · daily use",
+        "pt": "No ar · uso diário"
+      },
+      "periodo": "2026-08-31 a 2026-11-25",
+      "catalogos": [
+        "https://brecho.raizmatiz.com.br/",
+        "https://atelie.raizmatiz.com.br/"
+      ],
+      "decisao_catalogos": "Endereços dos catálogos liberados pelo autor em 29/11/2026.",
+      "pdf": "assets/docs/sistema-raiz-case-study-pt.pdf",
+      "fonte": "_privado/Documentacao_apoio/Sistema_raiz_descricao-projeto.pdf (29/11/2026)",
+      "fluxo": {
+        "en": [
+          "Crochet hours",
+          "Work timer",
+          "Suggested price",
+          "Catalog → WhatsApp"
+        ],
+        "pt": [
+          "Horas de crochê",
+          "Cronômetro",
+          "Preço sugerido",
+          "Catálogo → WhatsApp"
+        ]
+      },
+      "stack": [
+        "Flutter",
+        ".NET 10",
+        "PostgreSQL 16",
+        "Razor Pages",
+        "Docker Compose",
+        "nginx",
+        "Caddy"
+      ],
+      "metricas": [
+        {
+          "id": "raiz.dias",
+          "valor": 87,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "days, first to latest commit",
+            "pt": "dias, do primeiro ao último commit"
+          },
+          "tipo": "verificado",
+          "fonte": "git log"
+        },
+        {
+          "id": "raiz.commits",
+          "valor": 68,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "commits",
+            "pt": "commits"
+          },
+          "tipo": "verificado",
+          "fonte": "git rev-list --count HEAD"
+        },
+        {
+          "id": "raiz.testes_total",
+          "valor": 89,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "backend test cases",
+            "pt": "casos de teste no backend"
+          },
+          "tipo": "verificado",
+          "fonte": "dotnet test em 29/11/2026"
+        },
+        {
+          "id": "raiz.commits_ia",
+          "valor": 48,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "of 68 commits co-authored with an AI coding agent",
+            "pt": "de 68 commits com coautoria de um agente de IA"
+          },
+          "tipo": "verificado",
+          "fonte": "git log --format=%b | grep -ci 'co-authored-by: claude'"
+        },
+        {
+          "id": "raiz.min_poupados_peca",
+          "valor": 18,
+          "casas_decimais": 0,
+          "prefixo": "≈",
+          "rotulo": {
+            "en": "minutes saved per priced piece",
+            "pt": "minutos poupados por peça precificada"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "≈20 min by hand (hours + material + margin) − ≈2 min in the app (price = cost × (1 + margin)) ≈ 18 min per piece.",
+            "pt": "≈ 20 min à mão (horas + material + margem) − ≈ 2 min no app (preço = custo × (1 + margem)) ≈ 18 min por peça."
+          },
+          "premissas": {
+            "en": "Both times are assumptions; the pricing formula is in the code.",
+            "pt": "Os dois tempos são premissas; a fórmula de preço está no código."
+          },
+          "fonte": "PDF Sistema Raiz, p. 4"
+        },
+        {
+          "id": "raiz.custo_infra_mes",
+          "valor": 28,
+          "casas_decimais": 0,
+          "prefixo": "≈ R$",
+          "rotulo": {
+            "en": "per month to run",
+            "pt": "por mês para operar"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "Server ≈ R$50/mo ÷ 2 products = R$25, plus domain ≈ R$40/yr ÷ 12 ≈ R$3 → ≈ R$28/mo.",
+            "pt": "Servidor ≈ R$ 50/mês ÷ 2 produtos = R$ 25, mais domínio ≈ R$ 40/ano ÷ 12 ≈ R$ 3 → ≈ R$ 28/mês."
+          },
+          "premissas": {
+            "en": "Server and domain prices are assumptions to confirm.",
+            "pt": "Preços de servidor e domínio são premissas a confirmar."
+          },
+          "fonte": "PDF Sistema Raiz, p. 3"
+        },
+        {
+          "id": "raiz.custo_evitado_ano",
+          "valor": 3000,
+          "casas_decimais": 0,
+          "prefixo": "≈ R$",
+          "rotulo": {
+            "en": "per year in subscriptions avoided",
+            "pt": "por ano em assinaturas evitadas"
+          },
+          "tipo": "estimativa",
+          "formula": {
+            "en": "2 management systems × ≈R$100/mo + 1 online store ≈R$80/mo = R$280/mo, minus R$28 running cost = R$252/mo × 12 ≈ R$3,000/yr.",
+            "pt": "2 sistemas de gestão × ≈ R$ 100/mês + 1 loja virtual ≈ R$ 80/mês = R$ 280/mês, menos R$ 28 de operação = R$ 252/mês × 12 ≈ R$ 3.000/ano."
+          },
+          "premissas": {
+            "en": "Market prices of the alternatives are assumptions to confirm.",
+            "pt": "Preços das alternativas de mercado são premissas a confirmar."
+          },
+          "fonte": "PDF Sistema Raiz, p. 3"
+        }
+      ]
+    },
+    {
+      "id": "fabrica",
+      "codigo": "MSN-04",
+      "nome": "Factory floor platforms",
+      "nome_pt": "Plataformas de chão de fábrica",
+      "decisao_dados": "Sem dados da Venttos (autor, 29/11/2026): nenhum número, nome interno de sistema, cliente, fornecedor ou produto de terceiros. Só a finalidade de cada plataforma, em pictogramas.",
+      "plataformas": [
+        {
+          "en": "PPE custody",
+          "pt": "Controle de EPI",
+          "fim": "entrega de EPI com prova jurídica"
+        },
+        {
+          "en": "Shipping",
+          "pt": "Expedição",
+          "fim": "conferir cada caixa antes de sair"
+        },
+        {
+          "en": "Quality",
+          "pt": "Qualidade",
+          "fim": "rastrear o scrap até a causa"
+        },
+        {
+          "en": "Headcount",
+          "pt": "Efetivo",
+          "fim": "presença como fonte da verdade"
+        },
+        {
+          "en": "Test → MES",
+          "pt": "Teste → MES",
+          "fim": "o teste libera a placa no MES"
+        },
+        {
+          "en": "Delivery",
+          "pt": "Entrega",
+          "fim": "cliente confirma por link"
+        },
+        {
+          "en": "Service desk",
+          "pt": "Chamados",
+          "fim": "chamados e ativos de TI"
+        },
+        {
+          "en": "Training",
+          "pt": "Treinamento",
+          "fim": "RH abre contas de curso"
+        },
+        {
+          "en": "Production log",
+          "pt": "Apontamento",
+          "fim": "produção hora a hora nos painéis"
+        },
+        {
+          "en": "Label station",
+          "pt": "Etiquetas",
+          "fim": "ler, validar e imprimir etiqueta"
+        },
+        {
+          "en": "Private AI",
+          "pt": "IA privada",
+          "fim": "ver MSN-02"
+        }
+      ],
+      "metricas": []
+    },
+    {
+      "id": "samaer",
+      "codigo": "TM-01",
+      "nome": "SAMAer",
+      "tipo": "Software interno da Provedoria do 7º/8º GAv (FAB)",
+      "status": {
+        "en": "In use (2024)",
+        "pt": "Em uso (2024)"
+      },
+      "periodo": "2024-09 a 2024-11",
+      "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026",
+      "stack": [
+        "Python",
+        "gspread",
+        "Google Sheets API",
+        "Google Drive API",
+        "Google Forms",
+        "CSV"
+      ],
+      "metricas": [
+        {
+          "id": "samaer.dias_uteis_resposta",
+          "valor": 2,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "business days, average, to re-file an inadvertently cancelled order",
+            "pt": "dias úteis, em média, para refazer um pedido cancelado inadvertidamente"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.7"
+        },
+        {
+          "id": "samaer.dias_caso_antes",
+          "valor": 188,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "days between order (11 Jan 2024) and re-filing (17 Jul 2024), case before SAMAer",
+            "pt": "dias entre o pedido (11/01/2024) e o novo pedido (17/07/2024), caso anterior ao SAMAer"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.7, Figura 09 (11/01 a 17/07/2024 = 188 dias)"
+        },
+        {
+          "id": "samaer.pedidos_mes",
+          "valor": 62,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "orders received 01/09–01/10/2024, all tracked by the software",
+            "pt": "pedidos recebidos de 01/09 a 01/10/2024, todos controlados pelo software"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.4"
+        },
+        {
+          "id": "samaer.aumento_pedidos_pct",
+          "valor": 248,
+          "casas_decimais": 0,
+          "unidade": "%",
+          "rotulo": {
+            "en": "more orders than the same period of 2023",
+            "pt": "mais pedidos que o mesmo período de 2023"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.4"
+        },
+        {
+          "id": "samaer.acerto_pct",
+          "valor": 100,
+          "casas_decimais": 0,
+          "unidade": "%",
+          "rotulo": {
+            "en": "status changes caught after the case fix (first run: 3% errors, 2 orders)",
+            "pt": "acerto após o ajuste de maiúsculas/minúsculas (primeiro mês: 3% de erro, 2 pedidos)"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.4"
+        },
+        {
+          "id": "samaer.gestores_aprovacao",
+          "valor": 3,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "of 3 senior managers approved it",
+            "pt": "dos 3 gestores de maior cargo aprovaram"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.5"
+        },
+        {
+          "id": "samaer.disp_esquadrao_pct",
+          "valor": 42.76,
+          "casas_decimais": 2,
+          "unidade": "%",
+          "rotulo": {
+            "en": "Sep–Oct availability, 2022–24 average, the squadron that used SAMAer",
+            "pt": "disponibilidade média set–out 2022–24, esquadrão com SAMAer"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.7 e Figura 03. Comparação entre unidades, não experimento controlado."
+        },
+        {
+          "id": "samaer.disp_unidade_b_pct",
+          "valor": 30.06,
+          "casas_decimais": 2,
+          "unidade": "%",
+          "rotulo": {
+            "en": "same, similar unit B",
+            "pt": "idem, unidade semelhante B"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.7"
+        },
+        {
+          "id": "samaer.disp_unidade_c_pct",
+          "valor": 32.79,
+          "casas_decimais": 2,
+          "unidade": "%",
+          "rotulo": {
+            "en": "same, similar unit C",
+            "pt": "idem, unidade semelhante C"
+          },
+          "tipo": "verificado",
+          "fonte": "Artigo \"SAMAer - Sistema de Abastecimento de Material Aeronáutico\" (Castelani e Cuevas Rodriguez, FUCAPI), anexado pelo autor em 02/12/2026, seção 3.7"
+        }
+      ]
+    }
+  ],
+  "agregados": [
+    {
+      "id": "freelance.produtos_no_ar",
+      "valor": 2,
+      "casas_decimais": 0,
+      "rotulo": {
+        "en": "products shipped solo, live",
+        "pt": "produtos entregues sozinho, no ar"
+      },
+      "tipo": "verificado",
+      "fonte": "Bazar da Vila e Sistema Raiz em produção (PDFs)"
+    }
+  ]
+}

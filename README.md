@@ -1,71 +1,118 @@
-# Portfólio — Otávio Castelani
+# Otávio Castelani — Portfolio
 
-Página única e estática, em inglês com alternância para português, na estética *blueprint* (folhas de desenho técnico). Só HTML, CSS e JavaScript, sem framework e sem build. Sobe como um container nginx na VPS.
+**Live:** https://otaviocastelani.com.br · English by default, Portuguese via the EN/PT toggle or `?lang=pt`.
 
-## Ver localmente
+[![Portfolio preview](assets/img/og-image.png)](https://otaviocastelani.com.br)
+
+A single static page in a *blueprint* style, with each section drawn as a technical-drawing sheet. It is plain HTML, CSS and JavaScript: no framework, no dependencies and no build step to run it. In production it is served by an unprivileged nginx container.
+
+## Run it locally
+
+All you need is Node.js 18 or newer for the checks. There is no `npm install`.
 
 ```bash
-# na pasta do projeto
-python -m http.server 8000      # abra http://localhost:8000
+python -m http.server 8000      # or any static server; open http://localhost:8000
+node scripts/verificar.mjs      # run before every commit
 ```
 
-- **Versão mobile:** F12 → Ctrl+Shift+M → 375, 390 ou 430 px (o botão de girar mostra a paisagem).
-- **No celular:** `python -m http.server 8000 --bind 0.0.0.0` e abra `http://IP-DO-PC:8000` na mesma rede Wi-Fi.
-- **Português:** botão EN/PT no topo ou `?lang=pt`. A escolha fica salva no navegador.
-- **Igual à produção (com os cabeçalhos de segurança):** `node scripts/publicar.mjs --site-url=http://localhost:8090` e depois `docker compose up -d --build` → http://localhost:8090.
+- **Mobile view:** DevTools → device toolbar → 375, 390 or 430 px. The site is mobile-first.
+- **On a phone:** `python -m http.server 8000 --bind 0.0.0.0`, then open `http://YOUR-PC-IP:8000` on the same Wi-Fi.
+- **Same as production** (security headers included):
 
-## Estrutura
+  ```bash
+  node scripts/publicar.mjs --site-url=http://localhost:8090
+  docker compose up -d --build
+  ```
+
+  Then open http://localhost:8090.
+
+## Project layout
 
 ```
-index.html              a página (inglês no HTML; todo número marcado com data-metric)
-assets/css/styles.css   estilos mobile-first (folhas marinho/papel, marcas de corte, sombras duras)
-assets/js/main.js       idioma, contadores, animações, fórmulas por toque, copiar e-mail
-assets/js/i18n-pt.js    textos em português
-assets/fonts/           Barlow, Barlow Condensed, IBM Plex Mono, Caveat Brush (OFL), locais
-assets/img/             favicon, ícone Apple, imagem de prévia (og-image.png, 1200×630)
-assets/img/fotos/       fotos recortadas em WebP (320 e 480 px), sem metadados; originais ficam em _privado/
-assets/docs/            currículo EN (sem telefone) e estudos de caso (PDF)
-dados/                  fonte da verdade dos números (não é publicada)
-scripts/verificar.mjs   confere números × JSON, traduções, dados sensíveis e arquivos
-scripts/publicar.mjs    gera dist/ (só index.html + assets/) e troca __SITE_URL__ pelo endereço real
-scripts/deploy-vps.sh   envia dist/ para a VPS e sobe o container
-Dockerfile, docker-compose.yml, deploy/nginx.conf, .dockerignore   o container
-qa/capturas/            capturas de revisão (não publicar)
+index.html              the page (English text; every number is a <span class="num" data-metric>)
+assets/css/styles.css   mobile-first styles and sheet themes: dark, paper, hull, manual, orange
+assets/js/main.js       language toggle, counters, scroll animations, copy-e-mail button
+assets/js/i18n-pt.js    Portuguese strings, keyed by data-i18n
+assets/fonts/           self-hosted fonts (OFL): Barlow, Barlow Condensed, IBM Plex Mono, Caveat Brush, Saira Stencil One
+assets/img/             favicon, Apple icon, social preview (og-image.png, 1200×630)
+assets/img/fotos/       photos as WebP (240–1600 px), stripped of metadata
+assets/img/stack/       technology icons
+assets/docs/            résumé and case studies (PDF)
+dados/                  source of truth for every number on the page (not published)
+scripts/verificar.mjs   consistency and privacy checks (see below)
+scripts/publicar.mjs    builds dist/ (index.html + assets/ only) and fills in __SITE_URL__
+scripts/deploy-vps.sh   ships dist/ to the server and restarts the container
+Dockerfile, docker-compose.yml, deploy/nginx.conf, .dockerignore   the container
 ```
 
-## Trocar um número
+Code comments and script output are in Portuguese.
 
-1. Altere o valor em `dados/projetos.json` ou `dados/perfil.json`.
-2. Altere o mesmo número no `index.html` (`data-value` e o texto do `<span class="num">`). Se for estimativa, ajuste a fórmula (`f1`–`f7`) no HTML e em `i18n-pt.js`.
-3. Rode `node scripts/verificar.mjs`. Ele aponta qualquer número fora do JSON e qualquer nome interno da Venttos na página.
+## How the page works
 
-## Publicar na VPS
+- **Text and translation:** English lives in `index.html`. Each translatable element has a `data-i18n` key, and the Portuguese text sits under the same key in `assets/js/i18n-pt.js`. Attributes such as `alt` use `data-i18n-attr="alt:key"`.
+- **Numbers:** each number on the page has an entry in `dados/perfil.json` or `dados/projetos.json`. The entry holds the value, the source and a type: `verificado` (documented), `informado` (stated by the author) or `estimativa`. A visible tag next to the number shows that type.
+- **Everything in `assets/` goes live.** The build copies the whole folder, so a file is reachable by URL even if the page never shows it. Anything that should not be public must stay out of `assets/`.
 
-1. Copie o modelo abaixo para `_privado/deploy.env` (a pasta `_privado/` fica fora do git):
+## Checks: `scripts/verificar.mjs`
 
-   ```
-   HOST=usuario@servidor
-   PORTFOLIO_PORT=8090
-   SITE_URL=https://seu-dominio
-   ```
+Run it before every commit. It exits with an error if any of these fail:
 
-2. Rode `bash scripts/deploy-vps.sh`.
+- every number on the page matches its JSON entry (value, decimals, type and tag);
+- every `data-i18n` key has a Portuguese translation;
+- no personal or internal data appears in the published files (unauthorized phone numbers, e-mail addresses, CPF, internal names);
+- every referenced file exists, and every image has `alt`, `width` and `height`.
 
-O script roda a verificação, monta `dist/` com o domínio nas tags de prévia, envia só `dist/` e os arquivos do container, sobe o container com `docker compose up -d --build` e testa o `/healthz`.
+Some of the privacy patterns are sensitive themselves, so they are kept outside the repository. Without them the script still runs and prints a warning that it skipped that part.
 
-- **Container:** nginx sem root, sistema de arquivos só leitura, sem capabilities, 64 MB de memória.
-- **Cabeçalhos:** CSP restrita, nosniff, frame-deny; cache longo para fontes e PDFs.
-- **O que nunca vai para a imagem:** `_privado/` e `dados/` (o `.dockerignore` só deixa entrar `dist/` e a configuração do nginx).
-- **HTTPS e DNS:** feitos por um proxy reverso já existente na VPS; os detalhes ficam em `_privado/README-servidor.md`.
+## Contributing
 
-## Pasta privada
+1. Create a branch and open a pull request against `main`.
+2. Run `node scripts/verificar.mjs` and look at the page at 375 px and 1280 px, in both EN and PT.
+3. When you change a number, change it in `dados/*.json` and in `index.html` (`data-value` plus the visible text).
+4. When you add text, add its key to `i18n-pt.js`.
+5. Do not edit the inline `<script>` in `<head>`: the CSP in `deploy/nginx.conf` allows it by hash. If you must change it, update the hash too.
+6. Never commit `_privado/`, `dist/` or `qa/`. All three are in `.gitignore`; if `git status` ever lists them, stop and check the ignore file.
 
-`_privado/` guarda tudo o que é pessoal ou confidencial e nunca é versionado: material de apoio (currículos, propostas, documentos de trabalho, fotos originais), a configuração de publicação e os padrões sensíveis que `scripts/verificar.mjs` procura. Sem essa pasta, o site roda e a verificação funciona, só sem a varredura privada.
+Only the author publishes. Server access is not part of this repository.
 
-## Acessibilidade e desempenho
+## Deployment (author only)
 
-- **`prefers-reduced-motion`:** nenhuma animação roda; tudo aparece no estado final.
-- **Fórmulas das estimativas:** abrem por toque, fecham tocando fora ou com Esc e funcionam pelo teclado.
-- **Copiar e-mail:** funciona também em HTTP sem domínio (há uma alternativa para quando o navegador bloqueia a área de transferência).
-- **Toque e texto:** alvos de toque ≥ 44 px; texto corrido ≥ 16 px; contraste AA nas folhas marinho, papel e laranja.
-- **Sem dependências de JavaScript.** Animações contínuas só em telas ≥ 1024 px, pausadas fora da tela.
+`bash scripts/deploy-vps.sh` reads the server settings from a private `_privado/deploy.env`, which is not in git:
+
+```
+HOST=user@server
+PORTFOLIO_PORT=8090
+SITE_URL=https://your-domain
+```
+
+The script then:
+
+1. runs the checks;
+2. builds `dist/`;
+3. sends only `dist/` and the container files;
+4. runs `docker compose up -d --build`;
+5. tests `/healthz`.
+
+- **Container:** unprivileged nginx, read-only filesystem, no capabilities, 64 MB memory limit.
+- **Headers:** strict CSP, nosniff, frame deny, long cache for fonts, images and PDFs.
+- **HTTPS:** handled by a reverse proxy already running on the server.
+
+## Accessibility and performance
+
+- With `prefers-reduced-motion`, no animation runs and everything renders in its final state.
+- Touch targets are at least 44 px, body text at least 16 px, and text contrast targets WCAG AA.
+- Continuous animations run only on screens 1024 px and wider, and pause when off-screen.
+- Images are lazy-loaded with fixed dimensions, so the layout does not shift while they load.
+- There are no third-party requests: no trackers, cookies, analytics or external fonts.
+
+## Usage and rights
+
+You are welcome to read the code and learn from its structure.
+
+The personal content is **not** licensed for reuse. This covers:
+
+- photographs;
+- texts, résumé and case studies;
+- the visual identity.
+
+All rights reserved, © Otávio Castelani. Fonts keep their own licenses (SIL Open Font License); technology icons belong to their respective owners.

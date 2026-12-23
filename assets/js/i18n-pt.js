@@ -150,6 +150,12 @@ window.I18N_PT = {
   'm2.note': 'Feita para a Venttos Electronics; veja no mapa de sistemas acima.',
   'm2.phone': 'A tela de login real',
   'm2.phone.a': 'Tela de login da NuvIA no celular: e-mail da empresa, senha e Continuar com Google',
+  'm1.phone': 'A tela inicial, no ar',
+  'm1.phone.a': 'Tela inicial do Bazar da Vila no celular: o título “Achados de famílias pelo Brasil”, o botão Ver no mapa, uma rua ilustrada de bazares e os bazares abertos em Manaus',
+  'm3.shot1': 'Brechó, no ar',
+  'm3.shot1.a': 'Catálogo do brechó no celular: o título “Roupas com história, prontas pra próxima”, uma arara de roupas e a busca',
+  'm3.shot2': 'Ateliê, no ar',
+  'm3.shot2.a': 'Catálogo do ateliê de crochê no celular: faixa roxa com “Crochê com tempo, cuidado e cor” e peças feitas à mão prontas para entrega',
 
   'm3.status': 'No ar · uso diário',
   'm3.pitch': 'Um app para um brechó e um ateliê de crochê.',

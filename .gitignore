@@ -5,3 +5,5 @@ Documentacao_apoio/
 # Capturas de revisão e saída de build
 qa/
 dist/
+# Ferramenta de design clonada para consulta (repositório próprio, não faz parte do site)
+impeccable/

@@ -160,36 +160,36 @@
   }
 
   $$('.logbook').forEach(function (l) { $$('li', l).forEach(function (li, i) { li.style.setProperty('--k', String(i % 6)); }); });
-  once('.reveal, .chart, .plats, .line, .profile-wrap, .logbook', function (el) { el.classList.add('is-in'); });
-  visibility('.line, .plats, .uh60, .rbf', function (el, on) { el.classList.toggle('is-visible', on); });
+  once('.chart, .plats, .profile-wrap, .logbook', function (el) { el.classList.add('is-in'); });
+  visibility('.plats, .uh60, .rbf', function (el, on) { el.classList.toggle('is-visible', on); });
 
   if (motion) {
     once('[data-count]', countUp, { threshold: 0.6 });
   }
 
-  /* ------------------------------------------------------ checklist de voo */
-  var cl = $('[data-checklist]');
-  if (cl) {
-    var checks = $$('.fpbox', cl);
-    var fill = $('.fp__fill', cl);
-    var setP = function (n) { if (fill) fill.style.setProperty('--p', String(n / checks.length)); };
-    var finish = function () {
-      checks.forEach(function (c) { c.classList.add('is-checked'); });
-      setP(checks.length); cl.classList.add('is-done');
-    };
-    if (!motion) finish();
-    else {
-      setP(0);
-      once('[data-checklist]', function () {
-        var i = 0;
-        (function tick() {
-          if (i >= checks.length) { cl.classList.add('is-done'); return; }
-          checks[i].classList.add('is-checked'); i++; setP(i);
-          setTimeout(tick, 330);
-        })();
-      }, { threshold: 0.2 });
+  /* ------------------------------------- menu: marca a seção que está na tela */
+  (function navSpy() {
+    if (!hasIO) return;
+    var links = {};
+    $$('.nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    // folhas sem item próprio no menu herdam o item do capítulo a que pertencem
+    var owner = { about: 'about', aviation: 'aviation', samaer: 'aviation', factory: 'factory', missions: 'missions' };
+    var current = null;
+    function mark(id) {
+      var key = owner[id] || null;
+      if (key === current) return;
+      current = key;
+      Object.keys(links).forEach(function (k) {
+        if (k === key) links[k].setAttribute('aria-current', 'true');
+        else links[k].removeAttribute('aria-current');
+      });
     }
-  }
+    // a faixa de referência é o meio da tela: a folha que a cruza é a atual
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    $$('main > .sheet[id]').forEach(function (s) { io.observe(s); });
+  })();
 
   /* ------------------------------------------------- HUD: ideia -> produção */
   (function hero() {
@@ -262,45 +262,6 @@
       visibility('.hud', function (_el, on) { if (on) svg.unpauseAnimations(); else svg.pauseAnimations(); });
     }
   })();
-
-  /* ------------------------------------------- pick-and-place (desktop) */
-  once('[data-pnp]', function (pnp) {
-    if (!rich || !pnp.animate) { pnp.classList.add('is-done'); return; }
-    var head = $('.pnp__head', pnp), beam = $('.pnp__beam', pnp);
-    var comps = $$('.comp', pnp);
-    var cur = { x: 0, y: 0 };
-    var i = 0;
-    pnp.classList.add('is-running');
-    function rel(c) {
-      var b = pnp.getBoundingClientRect(), r = c.getBoundingClientRect();
-      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
-    }
-    var first = rel(comps[0]);
-    cur = { x: first.x, y: first.y - 40 };
-    function step() {
-      if (i >= comps.length) {
-        pnp.classList.add('is-done'); pnp.classList.remove('is-running'); return;
-      }
-      var c = comps[i], to = rel(c);
-      var opts = { duration: 460, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' };
-      beam.animate([{ transform: 'translateY(' + cur.y + 'px)' }, { transform: 'translateY(' + to.y + 'px)' }], opts);
-      var a = head.animate([
-        { transform: 'translate(' + cur.x + 'px,' + cur.y + 'px)' },
-        { transform: 'translate(' + to.x + 'px,' + to.y + 'px)' }
-      ], opts);
-      a.onfinish = function () {
-        head.animate([
-          { transform: 'translate(' + to.x + 'px,' + to.y + 'px) scale(1)' },
-          { transform: 'translate(' + to.x + 'px,' + to.y + 'px) scale(.78)' },
-          { transform: 'translate(' + to.x + 'px,' + to.y + 'px) scale(1)' }
-        ], { duration: 240, easing: 'ease-out' });
-        c.classList.add('is-placed');
-        cur = to; i++;
-        setTimeout(step, 230);
-      };
-    }
-    step();
-  }, { threshold: 0.35 });
 
   /* --------------------------------------------- barra fixa (celular) */
   (function dock() {

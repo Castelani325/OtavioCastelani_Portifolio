@@ -259,7 +259,7 @@
         var a = c.querySelector('animateMotion');
         if (a && a.beginElement) a.beginElement();
       });
-      visibility('.hud', function (_el, on) { if (on) svg.unpauseAnimations(); else svg.pauseAnimations(); });
+      visibility('.polaroid', function (_el, on) { if (on) svg.unpauseAnimations(); else svg.pauseAnimations(); });
     }
   })();
 

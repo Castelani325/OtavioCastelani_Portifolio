@@ -1,5 +1,7 @@
 # Portfólio na VPS, sem tocar no proxy reverso (80/443) nem nos outros projetos.
-# O proxy reverso atende o domínio com HTTPS e repassa para este container.
+# O proxy reverso atende o domínio com HTTPS e chega a este container pela rede
+# portfolio_default (portfolio-web:8080). Nenhuma porta é publicada no host: o site
+# só sai para a internet pelo HTTPS do proxy.
 name: portfolio
 
 services:
@@ -8,8 +10,6 @@ services:
     image: portfolio-web:latest
     container_name: portfolio-web
     restart: unless-stopped
-    ports:
-      - "${PORTFOLIO_PORT:-8090}:8080"
     read_only: true
     tmpfs:
       - /tmp

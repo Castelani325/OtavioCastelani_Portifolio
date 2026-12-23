@@ -21,10 +21,11 @@ node scripts/verificar.mjs      # run before every commit
 
   ```bash
   node scripts/publicar.mjs --site-url=http://localhost:8090
-  docker compose up -d --build
+  docker compose build
+  docker run --rm -p 127.0.0.1:8090:8080 portfolio-web:latest
   ```
 
-  Then open http://localhost:8090.
+  Then open http://localhost:8090. The compose file publishes no port: on the server, the reverse proxy reaches the container over a Docker network.
 
 ## Project layout
 
@@ -81,7 +82,6 @@ Only the author publishes. Server access is not part of this repository.
 
 ```
 HOST=user@server
-PORTFOLIO_PORT=8090
 SITE_URL=https://your-domain
 ```
 
@@ -91,11 +91,11 @@ The script then:
 2. builds `dist/`;
 3. sends only `dist/` and the container files;
 4. runs `docker compose up -d --build`;
-5. tests `/healthz`.
+5. tests `/healthz` inside the server, then through the public HTTPS address.
 
 - **Container:** unprivileged nginx, read-only filesystem, no capabilities, 64 MB memory limit.
 - **Headers:** strict CSP, nosniff, frame deny, long cache for fonts, images and PDFs.
-- **HTTPS:** handled by a reverse proxy already running on the server.
+- **HTTPS:** handled by a reverse proxy already running on the server. It reaches the container over the `portfolio_default` Docker network; no port is published on the host, so the site is never served over plain HTTP.
 
 ## Accessibility and performance
 

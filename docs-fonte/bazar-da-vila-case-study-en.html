@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bazar da Vila · Case study</title>
+<meta name="author" content="Otávio Castelani">
+<style>
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-var.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-var.woff2") format("woff2"); font-weight: 200 1000; }
+
+:root {
+  --green: #1B7F4B; --deep: #0F5C34; --mustard: #F2B33D; --cafe: #2B1B14; --cream: #FFF8EC;
+  --mint: #DDEFE3; --text: #3B2C24; --soft: #6E5F55; --border: #EBDCC4;
+  --ver-bg: #D9F0E1; --ver: #1B6F43; --inf-bg: #E2E5F6; --inf: #34407E; --est-bg: #FCE8B4; --est: #7A5000;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Nunito", system-ui, sans-serif; font-size: 10.6px; line-height: 1.5; color: var(--text);
+  font-variant-numeric: lining-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 17mm 15mm 14mm; overflow: hidden; position: relative; break-after: page; background: #fff; }
+.page:last-child { break-after: auto; }
+p { margin: 0 0 7px; }
+b, strong { font-weight: 800; color: var(--cafe); }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.86em; background: #FBF0DA; padding: 1px 4px; border-radius: 3px; color: var(--cafe); }
+.serif { font-family: "Fraunces", Georgia, serif; }
+
+h2 { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-variation-settings: "opsz" 9; color: var(--deep); font-size: 24px; line-height: 1.1;
+  margin: 0 0 11px; padding-bottom: 6px; border-bottom: 2.4px solid var(--mustard); }
+h3 { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-variation-settings: "opsz" 9; color: var(--deep); font-size: 15px; margin: 0 0 5px; }
+ul { margin: 0 0 8px; padding-left: 14px; }
+li { margin: 0 0 3px; }
+
+.tag { display: inline-block; font-size: 7px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+  padding: 1px 6px; border-radius: 8px; vertical-align: 1px; line-height: 1.5; }
+.ver { background: var(--ver-bg); color: var(--ver); }
+.inf { background: var(--inf-bg); color: var(--inf); }
+.est { background: var(--est-bg); color: var(--est); }
+
+/* ---------- cover ---------- */
+.panel { background: var(--mint); border-radius: 18px; padding: 15mm 13mm 13mm; margin: 0 0 12mm; }
+.panel img { width: 50mm; display: block; margin: 0 0 11mm; }
+.cover h1 { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-variation-settings: "opsz" 9; color: var(--deep); font-size: 54px; line-height: 1; margin: 0 0 6mm; letter-spacing: -.01em; }
+.cover .lede { font-size: 15.5px; font-weight: 700; color: var(--cafe); line-height: 1.45; margin: 0 0 8mm; max-width: 150mm; }
+.facts { display: grid; grid-template-columns: 37mm 1fr; row-gap: 8px; font-size: 11.6px; margin: 0; }
+.facts dt { color: var(--deep); font-weight: 800; }
+.facts dd { margin: 0; line-height: 1.45; }
+.facts a { color: var(--deep); font-weight: 800; text-decoration: none; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+.stat { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px 10px; min-height: 108px; }
+.stat__v { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-variation-settings: "opsz" 9; color: var(--green); font-size: 27px; line-height: 1.1; margin: 0 0 3px; }
+.stat__l { font-size: 9.6px; color: var(--soft); line-height: 1.35; margin: 0; }
+.cover__foot { position: absolute; left: 15mm; right: 15mm; bottom: 15mm; border-top: 1px solid var(--border); padding-top: 9px; font-size: 9.6px; color: var(--soft); line-height: 1.6; }
+
+/* ---------- boxes and tables ---------- */
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 14px; }
+.box { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 9.6px; margin: 0 0 7px; }
+th { text-align: left; font-weight: 800; color: var(--deep); background: var(--mint); padding: 4px 7px; font-size: 9.6px; }
+td { padding: 6px 7px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+td b { font-weight: 800; }
+.note { font-size: 9px; color: var(--soft); margin: 4px 0 10px; line-height: 1.5; }
+.note b { color: var(--soft); }
+
+/* ---------- problem and solution ---------- */
+.ps { display: grid; grid-template-columns: 1fr 197px 197px; gap: 14px; align-items: start; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: 316px; object-fit: cover; object-position: top; display: block; border: 1px solid var(--border); border-radius: 12px; }
+.shot figcaption { font-size: 9px; color: var(--soft); margin-top: 5px; line-height: 1.45; }
+
+/* ---------- architecture ---------- */
+.arch { position: relative; height: 256px; border: 1px solid var(--border); border-radius: 12px; margin: 4px 0 8px; font-size: 9px; }
+.n { position: absolute; border-radius: 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1.35; padding: 4px 6px; color: var(--soft); }
+.n b { color: var(--deep); font-size: 10px; }
+.n.user { background: var(--cream); border: 1px solid var(--border); }
+.n.proxy { background: var(--mint); border: 1.2px solid var(--green); color: var(--deep); }
+.n.svc { background: #fff; border: 1.4px solid var(--green); color: var(--cafe); }
+.n.svc ul { text-align: left; list-style: none; padding: 0; margin: 2px 0 0; }
+.n.svc li { margin: 0; }
+.n.svc li::before { content: "• "; }
+.n.db { background: #FDF0CC; border: 1.2px solid var(--mustard); color: var(--cafe); }
+.n.db b { color: var(--est); }
+.n.ext { background: #fff; border: 1px solid var(--border); }
+.n.ext2 { background: #F4ECDD; border: 1px solid var(--border); align-items: flex-start; text-align: left; justify-content: flex-start; padding: 5px 8px; }
+.n.ext2 b { align-self: center; color: var(--cafe); }
+.arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arch .cap { position: absolute; left: 17px; bottom: 12px; font-size: 8.6px; color: var(--soft); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cols h3 { margin-top: 10px; }
+.cols > div > h3:first-child { margin-top: 0; }
+.sources td:first-child { width: 26%; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1 · COVER ================= -->
+<section class="page cover">
+  <div class="panel">
+    <img src="img/bazar-logo.svg" alt="Bazar da Vila">
+    <h1>Bazar da Vila</h1>
+    <p class="lede">An online catalog for families in military housing to sell what they can’t take with them. One WhatsApp link instead of an out-of-date PDF.</p>
+    <dl class="facts">
+      <dt>Stack</dt><dd>ASP.NET Core 10 (C#), Razor Pages, PostgreSQL 18, Flutter (PWA), Docker Compose, Caddy, GitHub Actions, Mercado Pago</dd>
+      <dt>Period</dt><dd>29 Oct 2026 to 25 Nov 2026 (28 calendar days, 89 commits)</dd>
+      <dt>Status</dt><dd>In production at <a>bazardavila.app.br</a></dd>
+      <dt>Author</dt><dd>Otávio Castelani: product, code, infrastructure and operations, with AI assistance (Claude Code)</dd>
+    </dl>
+  </div>
+  <div class="stats">
+    <div class="stat"><p class="stat__v">26</p><p class="stat__l">active users<br><span class="tag inf">Reported</span></p></div>
+    <div class="stat"><p class="stat__v">28 days</p><p class="stat__l">from the 1st commit to the last<br><span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">694 + 221</p><p class="stat__l">test methods on the server + tests in the app<br><span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">≤ R$ 50</p><p class="stat__l">per month of infrastructure<br><span class="tag inf">Reported</span></p></div>
+  </div>
+  <p class="cover__foot"><b style="color:var(--soft)">How to read the numbers.</b> <span class="tag ver">Verified</span> has a source in the repository or in a git command (appendix). <span class="tag inf">Reported</span> was given by the author and could not be checked against the database in this analysis. <span class="tag est">Estimate</span> shows its formula and assumptions next to it. Document generated on 29 Nov 2026 from commit <code>6d12941</code>. This is an English translation of the original Portuguese document.</p>
+</section>
+
+<!-- ================= 2 · EXECUTIVE SUMMARY ================= -->
+<section class="page">
+  <h2>Executive summary</h2>
+  <p><b>The problem.</b> Military families move cities often and need to sell furniture and appliances within a few weeks. Today they put together a PDF with photos and prices and send it to the housing area’s WhatsApp groups. With every sale, the PDF goes out of date. Buyers ask “is it still available?” item by item.</p>
+  <p><b>The solution.</b> The seller builds the catalog on their phone (an installable app, no app store) and shares a single link. The link opens a card with photos in WhatsApp. The buyer doesn’t create an account or install anything: they see the status of each item, tap “Quero comprar” (“I want to buy”) and land in a chat with the family, with the message already written. They can also pay on the site, by Pix or card.</p>
+  <p><b>Status.</b> Live in production, with <b>26 active users</b> <span class="tag inf">Reported</span>. Automatic billing for the plans through Mercado Pago is active and has already received a real payment (recorded in <code>docs/CONTEXTO-DA-CONVERSA.md</code>). Direct payouts to each seller’s account and automatic renewal are ready, but not yet tested with real money.</p>
+
+  <div class="boxes">
+    <div class="box">
+      <h3>What was delivered</h3>
+      <ul>
+        <li>A fast public storefront, no login, designed for phones (360 px).</li>
+        <li>Link preview image generated by the server, with the catalog’s photos.</li>
+        <li>Seller app: items, photos, status, sales, interested buyers, family members who help.</li>
+        <li>Pix and card payment, a 30-minute hold and automatic sale.</li>
+        <li>Map of sales by city, catalog PDF, cookie-free cart.</li>
+        <li>Plans (Free, Essential, Complete), affiliates, coupons and an admin panel.</li>
+        <li>Public-servant verification and anti-scam protection (“I didn’t receive it”, suspension).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>How it was built</h3>
+      <ul>
+        <li>1 developer, 28 days, 89 commits, 18 days with commits <span class="tag ver">Verified</span>.</li>
+        <li>87 of the 89 commits co-authored by Claude (AI) <span class="tag ver">Verified</span>.</li>
+        <li>~18.7k lines of C# and ~14.4k of Dart written by hand <span class="tag ver">Verified</span>.</li>
+        <li>694 test methods on the server, with real PostgreSQL; 221 in the app <span class="tag ver">Verified</span>.</li>
+        <li>CI on GitHub Actions; deploy with one command, with an automatic backup before any database change.</li>
+        <li>49 technical decisions recorded in <code>docs/DECISIONS.md</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Numbers that matter</h3>
+  <table>
+    <thead><tr><th style="width:40%">Indicator</th><th style="width:24%">Value</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td>Fixed infrastructure cost</td><td><b>up to R$ 50/month</b></td><td><span class="tag inf">Reported</span></td></tr>
+      <tr><td>Cost per active user</td><td><b>up to R$ 1.92/month</b></td><td><span class="tag est">Estimate</span> R$ 50 ÷ 26</td></tr>
+      <tr><td>Paid plans that cover the infrastructure</td><td><b>21 Essential or 11 Complete</b></td><td><span class="tag est">Estimate</span> before the Mercado Pago fee (p. 4)</td></tr>
+      <tr><td>Time to build a 20-item catalog</td><td><b>~3 h → ~40 min</b></td><td><span class="tag est">Estimate</span> assumptions on p. 4</td></tr>
+      <tr><td>Updating the listing after a sale</td><td><b>~15 min → 1 tap</b></td><td><span class="tag est">Estimate</span> the link updates itself</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Known gaps:</b> test coverage is not measured; there is no pull-request flow or staging environment; usage numbers were not checked against the production database in this analysis (query ready in <code>docs/portfolio/consulta-metricas.sql</code>).</p>
+</section>
+
+<!-- ================= 3 · PROBLEM, SOLUTION, ARCHITECTURE ================= -->
+<section class="page">
+  <h2>Problem and solution</h2>
+  <div class="ps">
+    <div>
+      <p><b>Before.</b> One PDF per family, redone and resent after every sale. No search, no status, no large photos. The buyer has to ask whether the item still exists. Newcomers to the city don’t know which sales are open.</p>
+      <p><b>After.</b> One address per family (<code>/c/k7m2qx9d</code>). Each item shows photos, price (or “Donation”, or “Negotiable”) and status: available, reserved or sold. The buyer:</p>
+      <ul>
+        <li>taps <b>Quero comprar</b> (“I want to buy”) and opens WhatsApp with the message ready and a short order code;</li>
+        <li>or adds several items to the cart and sends the list in one go;</li>
+        <li>or pays on the site (Pix or card) and the item is held for 30 minutes;</li>
+        <li>and finds other sales in the city at <code>/mapa</code>.</li>
+      </ul>
+      <p><b>Product rules that guided the code</b> (<code>CLAUDE.md</code>): the buyer never logs in; the link must look good on WhatsApp; the storefront is ready-made HTML from the server, with no cookies and no third-party scripts; everything runs in containers, no microservices.</p>
+    </div>
+    <figure class="shot"><img src="img/bazar-vitrine.png" alt="Public storefront of a family catalog, in Portuguese"><figcaption>Public storefront (buyer), 360 px screen. QA capture in <code>docs/qa/</code>. Interface in Portuguese.</figcaption></figure>
+    <figure class="shot"><img src="img/bazar-app.png" alt="Seller app listing items with their status, in Portuguese"><figcaption>Seller app: each item’s status in one tap.</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:14px">Architecture</h2>
+  <div class="arch">
+    <div class="n user" style="left:17px;top:30px;width:103px;height:52px"><b>Buyer</b>WhatsApp link<br>no login</div>
+    <div class="n user" style="left:17px;top:154px;width:112px;height:52px"><b>Seller</b>installable app (PWA)<br>login, 15-min JWT</div>
+    <div class="n proxy" style="left:178px;top:95px;width:104px;height:56px"><b>proxy: Caddy 2</b>automatic HTTPS<br><span style="font-size:8px">only exposed service</span></div>
+    <div class="n svc" style="left:330px;top:21px;width:161px;height:107px"><b>web: ASP.NET Core 10</b><ul><li>storefront in Razor Pages</li><li>seller REST API</li><li>link image and PDF (Skia)</li><li>payment webhooks</li><li>cleanup jobs</li></ul></div>
+    <div class="n svc" style="left:330px;top:161px;width:161px;height:50px"><b>app: nginx</b>Flutter compiled for web</div>
+    <div class="n db" style="left:529px;top:21px;width:134px;height:48px"><b>PostgreSQL 18</b>internal network, no port</div>
+    <div class="n db" style="left:529px;top:86px;width:134px;height:25px;flex-direction:row;gap:4px"><b>backup</b> daily, 7 + 4</div>
+    <div class="n ext" style="left:529px;top:129px;width:134px;height:23px">S3 bucket (offsite copy)</div>
+    <div class="n ext2" style="left:521px;top:158px;width:150px;height:84px"><b>External services</b>Mercado Pago (Pix, card)<br>BrasilAPI, Nominatim (postcode)<br>Transparency Portal<br>Google (login), SMTP</div>
+    <svg viewBox="0 0 680 252" preserveAspectRatio="none" aria-hidden="true">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5A4636"/></marker></defs>
+      <g stroke="#5A4636" stroke-width="1" fill="none" marker-end="url(#a)">
+        <line x1="120" y1="58" x2="177" y2="108"/><line x1="129" y1="180" x2="177" y2="140"/>
+        <line x1="282" y1="112" x2="329" y2="70"/><line x1="282" y1="134" x2="329" y2="184"/>
+        <line x1="491" y1="64" x2="528" y2="48"/><line x1="470" y1="128" x2="528" y2="168"/>
+        <line x1="596" y1="86" x2="596" y2="70"/>
+        <line x1="596" y1="111" x2="596" y2="128" stroke-dasharray="3 3"/>
+      </g>
+    </svg>
+    <p class="cap">One VPS, 6 containers in production (db, migrator, web, app, proxy, backup). Two networks: frontend and backend.</p>
+  </div>
+  <p class="note">Source: <code>compose.yaml</code>, <code>compose.prod.yaml</code>, <code>deploy/Caddyfile</code> and external addresses cited in the code of <code>src/BazarDaVila.Web</code>. The buyer never downloads Flutter: WhatsApp only reads ready-made HTML, which is why the storefront is rendered on the server.</p>
+</section>
+
+<!-- ================= 4 · FINANCIAL IMPACT, PRODUCTIVITY ================= -->
+<section class="page">
+  <h2>Financial impact</h2>
+  <table>
+    <thead><tr><th style="width:30%">Item</th><th style="width:23%">Value</th><th>Source or formula</th><th style="width:11%">Type</th></tr></thead>
+    <tbody>
+      <tr><td>Fixed infrastructure cost (VPS, domain)</td><td><b>up to R$ 50/month</b></td><td>Author. Everything runs on one VPS; no managed database, cache or queue.</td><td><span class="tag inf">Reported</span></td></tr>
+      <tr><td>Cost per active user</td><td><b>up to R$ 1.92/month</b></td><td>R$ 50 ÷ 26 active users (top of the range). Falls as the user base grows: the cost is fixed.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Plan prices</td><td><b>R$ 9.90 and R$ 18.90 per 4 months</b></td><td><code>Billing/PlanRules.cs</code>. Free: 20 listings, no time limit; Essential: 30; Complete: 100.</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td>Infrastructure break-even</td><td><b>21 Essential or 11 Complete</b></td><td>R$ 50 ÷ (R$ 9.90 ÷ 4) = 20.2; R$ 50 ÷ (R$ 18.90 ÷ 4) = 10.6; plans active at the same time, before the Mercado Pago fee.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Commission on sales through the site</td><td><b>Pix 0.8% · credit 1.8%</b></td><td><code>Billing/CommissionRules.cs</code>: Pix from R$ 0.30 to R$ 4; credit from R$ 0.50 to R$ 10; never more than 10% of the sale. A R$ 300 item paid by Pix: R$ 2.40.</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td>Potential revenue per transfer bulletin</td><td><b>~R$ 238 per cycle</b></td><td>1,193 Brazilian Air Force service members move cities in BCA no. 173 (author’s report) × 10% create a catalog × 20% buy Essential = 24 × R$ 9.90. Air Force only, no commission.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Costs avoided by architecture choices</td><td><b>not calculated in R$</b></td><td>Map with OpenStreetMap (no paid API); link image and PDF generated on the server; offsite backup on a free tier (R2, 10 GB); verification through the Transparency Portal’s public API.</td><td><span class="tag ver">Verified</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:16px">Productivity gains</h2>
+  <table>
+    <thead><tr><th style="width:23%">Task</th><th style="width:26%">Before</th><th>After</th><th style="width:11%">Type</th></tr></thead>
+    <tbody>
+      <tr><td><b>Family:</b> build the catalog (20 items)</td><td>~3 h of PDF work (assumption: 9 min/item)</td><td>~40 min in the app (assumption: 2 min/item)</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td><b>Family:</b> update after each sale</td><td>~15 min to redo and resend the PDF (assumption)</td><td>1 tap on “Sold”; the link already shows the status</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td><b>Family:</b> answer “is it still available?”</td><td>One conversation per item</td><td>Public status per item; the order arrives with a list and a code</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td><b>Operations:</b> activate a paid plan</td><td>Check the Pix and run <code>make activate</code> (~5 min, assumption)</td><td>Automatic, from the Mercado Pago notification</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td><b>Operations:</b> backup and restore</td><td>Didn’t exist before 30 Oct (git)</td><td>Daily, 7 + 4 copies, offsite copy, restore tested with one command</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td><b>Operations:</b> ship a release</td><td>No runbook before <code>50f39f8</code> (30 Oct)</td><td><code>make deploy</code> in one command (duration isn’t recorded in git)</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td><b>Operations:</b> idle accounts and disk</td><td>Manual cleanup</td><td>Warning at 150 days; deletion 30 days later, only once the warning was delivered</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td><b>Development:</b> from zero to production</td><td colspan="2">28 days, 18 with commits, 89 commits. Hours: ~108 (assumption: 6 h per day with commits).</td><td><span class="tag est">Estimate</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Rows marked <span class="tag est">Estimate</span>: the time is an assumption, not a measurement with users; the feature described under “After” is in the code. Dates and commits come from git.</p>
+</section>
+
+<!-- ================= 5 · TECHNICAL DEPTH ================= -->
+<section class="page">
+  <h2>Technical depth</h2>
+  <div class="cols">
+    <div>
+      <h3>1. Quality</h3>
+      <ul>
+        <li><b>Integration tests against a real database.</b> 694 <code>[Fact]/[Theory]</code> methods in 49 files, which start the whole API (<code>WebApplicationFactory</code>) against a real PostgreSQL (Testcontainers). App: 221 widget and unit tests.</li>
+        <li><b>Tests for the money.</b> Forged and repeated payment notifications, simultaneous buyers, refunds and chargebacks (<code>SplitPaymentTests</code>), and contract tests for the JSON sent to Mercado Pago.</li>
+        <li><b>Tests that really fail.</b> In the marketplace, each critical protection was switched off to confirm the right test broke (recorded in <code>docs/CONTEXTO-DA-CONVERSA.md</code>).</li>
+        <li><b>Typing and analysis.</b> <code>Nullable</code>, <code>TreatWarningsAsErrors</code> and style checked at build time (C#); <code>flutter analyze</code> with <code>flutter_lints</code>; generated app DTOs.</li>
+        <li><b>Accessibility.</b> Colors in a single source (<code>design/tokens.json</code>); the generator rejects contrast below WCAG AA and CI fails if the generated files are stale.</li>
+        <li><b>Visual QA.</b> 175 captures in <code>docs/qa/</code>, light and dark, from 320 to 1280 px (Playwright).</li>
+        <li><b>Security.</b> CPF (Brazilian taxpayer ID) stored only as an HMAC; seller tokens encrypted; payment notifications never trusted (the amount is re-read from the API); strict CSP; no cookies on the storefront.</li>
+        <li><b>Gaps.</b> Coverage not measured. No pull requests: commits straight to <code>main</code>, reviewed by the author together with the AI.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>2. Deploy cycle</h3>
+      <ul>
+        <li><b>CI</b> (<code>.github/workflows/ci.yml</code>), on every push and PR: design tokens, Flutter analysis and tests, .NET tests, compose file validation. Then 4 images (web, migrator, app, backup) published to GHCR, tagged with the commit.</li>
+        <li><b>Environments.</b> Dev with one command and no SDK to install (hot reload, fake inbox). Production with memory limits, log rotation and health checks. No staging.</li>
+        <li><b>Deploy.</b> <code>deploy/deploy.sh</code>, called by an SSH key that can only run that script: backup before migrations, start-up with <code>--wait</code>, proxy recreated only if the Caddyfile validates.</li>
+        <li><b>Rollback.</b> Set <code>APP_VERSION</code> to the previous <code>sha-…</code> tag and restore the backup if there was a migration.</li>
+        <li><b>Infrastructure as code.</b> Compose files and VPS scripts (firewall, swap, guided <code>.env</code>, DNS and port pre-checks). No Terraform.</li>
+        <li><b>Frequency.</b> 89 commits in 28 days. The number of deploys isn’t recorded in git.</li>
+      </ul>
+      <h3>4. AI</h3>
+      <ul>
+        <li><b>In the product: none.</b> No calls to an LLM, embeddings or RAG; the dependencies include no AI SDK. No token cost in production.</li>
+        <li><b>In development: Claude Code</b> in 87 of 89 commits (64 Sonnet, 22 Opus, 1 Haiku, from the co-author lines).</li>
+        <li><b>How the prompts are organized.</b> MVP briefing (<code>prompt-claude-code-mvp.md</code>), standing rules in <code>CLAUDE.md</code>, decisions in <code>DECISIONS.md</code> and hand-off documents between computers. Work split into 5 slices, each with an approval checkpoint.</li>
+        <li><b>How quality is checked.</b> Tests, CI and captures. Recorded example: a flaw that would have let a seller activate a plan for free was found and fixed before deploy.</li>
+        <li><b>Guardrails.</b> Push and deploy only on explicit instruction; deploy key restricted to one script; secrets never in the chat (they reach the VPS through a hidden prompt).</li>
+        <li><b>Token cost:</b> not measured.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:8px">3. Stack choices</h3>
+  <p>On the next page, as a table: each main technology, why it was chosen and what it costs. Common principle: the fewest parts that deliver the buyer experience (ready-made HTML, no login) at a low fixed cost, run by one person.</p>
+</section>
+
+<!-- ================= 6 · STACK DECISIONS, NEXT STEPS, SOURCES ================= -->
+<section class="page">
+  <h2>Stack decisions</h2>
+  <table>
+    <thead><tr><th style="width:21%">Technology</th><th style="width:43%">Why</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td><b>ASP.NET Core 10 + Razor Pages</b></td><td>LTS version. WhatsApp only reads ready-made HTML: the storefront is rendered on the server and opens fast on a phone, with no JS framework.</td><td>Two interface technologies (Razor and Flutter) to maintain.</td></tr>
+      <tr><td><b>Flutter (PWA)</b></td><td>One codebase for today’s web app and tomorrow’s native app. Sellers install it from the browser, no store.</td><td>Heavy initial bundle; that’s why the buyer never loads Flutter.</td></tr>
+      <tr><td><b>PostgreSQL 18 + EF Core</b></td><td>Transactions for holds and payments; versioned migrations; EF used directly in the services, no repository layer.</td><td>Services coupled to EF; scaling means a bigger VPS (vertical scaling).</td></tr>
+      <tr><td><b>SkiaSharp</b></td><td>Photos, link image and PDF in the same process, with no paid service or headless browser.</td><td>Native dependency in the Linux container.</td></tr>
+      <tr><td><b>Docker Compose on a VPS + Caddy 2</b></td><td>Low fixed cost and the same environment in dev, CI and production. Caddy provides automatic HTTPS and is the only exposed service. No Redis, queues or microservices.</td><td>Single point of failure; no high availability.</td></tr>
+      <tr><td><b>Mercado Pago</b></td><td>Pix and card in Brazil; OAuth so each seller gets paid into their own account, with commission.</td><td>Depends on one provider; PagBank evaluated, awaiting approval.</td></tr>
+      <tr><td><b>Leaflet + OpenStreetMap</b></td><td>A map with no key and no cost; Leaflet served by the site itself; the map only loads after a tap.</td><td>Subject to the OSM tile usage policy.</td></tr>
+      <tr><td><b>xUnit + Testcontainers</b></td><td>Tests the real database behavior (concurrency, filters), not a fake database.</td><td>Slower tests that need Docker running.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols" style="margin-top:10px">
+    <div>
+      <h2 style="font-size:19px">Next steps</h2>
+      <ul>
+        <li>Test seller payouts and automatic renewal with real money.</li>
+        <li>Measure test coverage and adopt pull requests with CI as the gate.</li>
+        <li>Create staging and monitoring with alerts (today there are only health checks).</li>
+        <li>Issue invoices and get a legal review of the Terms and Privacy policy.</li>
+        <li>Measure before and after times with real families (to validate the estimates).</li>
+        <li>Native app in the stores and Sign in with Apple.</li>
+      </ul>
+      <h2 style="font-size:19px;margin-top:12px">Data for the author to confirm</h2>
+      <ul style="font-size:9.6px">
+        <li>26 active users: check against the database (<code>docs/portfolio/consulta-metricas.sql</code>) and what “active” means.</li>
+        <li>Exact cost of the VPS and domain (the R$ 50/month ceiling was used).</li>
+        <li>Catalogs, items sold, amount transacted and plan revenue: not read from the database.</li>
+        <li>Times to build and update the PDF (3 h, 15 min) and to use the app (2 min/item).</li>
+        <li>~108 h of development (6 h per day with commits).</li>
+        <li>Conversion rates in the revenue scenario (10% and 20%) and the use of BCA no. 173.</li>
+        <li>Tests: static count; last recorded run on 16 Nov (744 + 164). Not re-run.</li>
+        <li>The two author names in git (Otavio Vidal, Otávio Castelani) are the same person.</li>
+        <li>Whether the (private) repository can be cited.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="font-size:19px">Sources appendix</h2>
+      <table class="sources">
+        <thead><tr><th>Data</th><th>Origin</th></tr></thead>
+        <tbody>
+          <tr><td>Period, commits</td><td><code>git log --reverse</code>, <code>git rev-list --count HEAD</code></td></tr>
+          <tr><td>Days with commits</td><td><code>git log --date=short | sort -u</code></td></tr>
+          <tr><td>AI co-authorship</td><td><code>git log --format=%B | grep co-authored-by</code></td></tr>
+          <tr><td>Lines of code</td><td><code>git ls-files … | xargs cat | wc -l</code> (excluding migrations and generated files)</td></tr>
+          <tr><td>Tests</td><td><code>grep [Fact|Theory]</code> in <code>tests/</code>; <code>test(</code> in <code>app/test/</code>; <code>docs/CONTINUAR-VERIFICACAO.md</code></td></tr>
+          <tr><td>Plans and commission</td><td><code>Billing/PlanRules.cs</code>, <code>Billing/CommissionRules.cs</code></td></tr>
+          <tr><td>Infra and deploy</td><td><code>compose*.yaml</code>, <code>deploy/</code>, <code>.github/workflows/ci.yml</code>, <code>README.md</code></td></tr>
+          <tr><td>Stack</td><td><code>Directory.Packages.props</code>, <code>app/pubspec.yaml</code>, <code>global.json</code></td></tr>
+          <tr><td>Decisions and state</td><td><code>docs/DECISIONS.md</code> (49 sections), <code>docs/CONTEXTO-DA-CONVERSA.md</code></td></tr>
+          <tr><td>Air Force transfers</td><td><code>docs/CONTEXTO-DA-CONVERSA.md</code> §9 (BCA no. 173)</td></tr>
+          <tr><td>Users, cost</td><td>Reported by the author on 29 Nov 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

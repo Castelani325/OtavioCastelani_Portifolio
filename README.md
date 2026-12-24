@@ -38,9 +38,11 @@ assets/fonts/           self-hosted fonts (OFL): Barlow, Barlow Condensed, IBM P
 assets/img/             favicon, Apple icon, social preview (og-image.png, 1200×630)
 assets/img/fotos/       photos as WebP (240–1600 px), stripped of metadata
 assets/img/stack/       technology icons
-assets/docs/            résumé and case studies (PDF)
+assets/docs/            résumé and case studies (PDF, EN and PT; the button opens the page's language)
+docs-fonte/             HTML sources of the English case study PDFs, with their fonts and images (not published)
 dados/                  source of truth for every number on the page (not published)
 scripts/verificar.mjs   consistency and privacy checks (see below)
+scripts/gerar-pdfs.mjs  prints docs-fonte/*.html to assets/docs/*.pdf with headless Edge or Chrome
 scripts/publicar.mjs    builds dist/ (index.html + assets/ only) and fills in __SITE_URL__
 scripts/deploy-vps.sh   ships dist/ to the server and restarts the container
 Dockerfile, docker-compose.yml, deploy/nginx.conf, .dockerignore   the container

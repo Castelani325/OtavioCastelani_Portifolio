@@ -1,0 +1,10 @@
+Fonts used only to generate the case study PDFs (not served by the site).
+All under the SIL Open Font License 1.1: https://openfontlicense.org
+
+- Fraunces: Undercase Type (Phaedra Charles, Flavia Zimbardi)
+- Nunito: Vernon Adams, Cyreal, Jacques Le Bailly
+- Cormorant Garamond: Christian Thalmann (Catharsis Fonts)
+- Inter: Rasmus Andersson
+- Epilogue: Etcetera Type Co
+
+Copied from the Bazar da Vila and Sistema Raiz repositories (variable woff2, Latin subset).

@@ -126,6 +126,10 @@ if (venttosMetrics.length) errors.push(`Métricas internas da Venttos nos JSON: 
 for (const m of html.matchAll(/(?:href|src)="((?:assets)\/[^"#?]+)"/g)) {
   if (!existsSync(resolve(root, m[1]))) errors.push(`Arquivo referenciado não existe: ${m[1]}`);
 }
+// links trocados por idioma (data-i18n-attr="href:chave"): o arquivo em português também precisa existir
+for (const [k, v] of Object.entries(PT)) {
+  if (typeof v === 'string' && v.startsWith('assets/') && !existsSync(resolve(root, v.split(/[#?]/)[0]))) errors.push(`Arquivo da versão PT não existe: ${v} (chave ${k})`);
+}
 for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
   for (const part of m[1].split(',')) {
     const file = part.trim().split(/\s+/)[0];

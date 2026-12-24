@@ -139,6 +139,8 @@ window.I18N_PT = {
   'm1.s2': 'usuários ativos',
   'lnk.live': 'Produto no ar',
   'lnk.case': 'Estudo de caso (PDF)',
+  'doc.bazar': 'assets/docs/bazar-da-vila-case-study-pt.pdf',
+  'doc.raiz': 'assets/docs/sistema-raiz-case-study-pt.pdf',
 
   'm2.status': 'Piloto',
   'm2.pitch': 'IA generativa privada para uma fábrica, nas próprias GPUs.',

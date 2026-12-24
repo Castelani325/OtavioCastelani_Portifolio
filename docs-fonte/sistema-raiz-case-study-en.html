@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sistema Raiz · Case study</title>
+<meta name="author" content="Otávio Castelani">
+<style>
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Epilogue"; src: url("fonts/epilogue.woff2") format("woff2"); font-weight: 100 900; }
+
+:root {
+  --purple: #624F8F; --purple-dark: #3E3160; --ink: #2E2640; --text2: #4A3F5E; --soft: #6B6080;
+  --cream: #F7EEE1; --card: #FBF7F1; --border: #E2D3BE; --terra: #D7A278; --terra-text: #9A5F2E;
+  --sage: #DDE3D6; --sage-text: #3B4A33; --est: #F8E2CC; --est-text: #9A5F2E; --lilac: #EDE6F4; --lilac-b: #D9CCE6;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-variant-numeric: lining-nums; font-family: "Inter", system-ui, sans-serif; font-size: 10.6px; line-height: 1.45; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 17mm 15mm 14mm; overflow: hidden; position: relative; break-after: page; background: #fff; }
+.page:last-child { break-after: auto; }
+p { margin: 0 0 7px; }
+b, strong { font-weight: 650; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.86em; background: #F3ECE2; padding: 1px 4px; border-radius: 3px; color: var(--ink); }
+
+h2 { font-family: "Cormorant Garamond", serif; font-weight: 700; color: var(--purple); font-size: 25px; line-height: 1.1;
+  margin: 0 0 11px; padding-bottom: 6px; border-bottom: 1.3px solid var(--terra); }
+h3 { font-family: "Cormorant Garamond", serif; font-weight: 700; color: var(--purple); font-size: 15.5px; margin: 13px 0 5px; }
+ul { margin: 0 0 8px; padding-left: 14px; }
+li { margin: 0 0 3px; }
+.small { font-size: 9px; color: var(--soft); line-height: 1.45; }
+
+.tag { display: inline-block; font-size: 7px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  padding: 1px 5px; border-radius: 3px; vertical-align: 1px; line-height: 1.5; }
+.ver { background: var(--sage); color: var(--sage-text); }
+.est { background: var(--est); color: var(--est-text); }
+
+/* ---------- cover ---------- */
+.cover { background: var(--cream); padding: 0; }
+.cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 9mm; background: var(--purple); }
+.cover__in { padding: 31mm 22mm 0 31.5mm; }
+.eyebrow { font-family: "Epilogue", sans-serif; font-weight: 600; font-size: 9.2px; letter-spacing: .14em; color: var(--terra-text); text-transform: uppercase; margin: 0 0 6px; }
+.cover h1 { font-family: "Cormorant Garamond", serif; font-weight: 700; color: var(--purple); font-size: 58px; line-height: 1.05; margin: 0 0 14px; }
+.cover .lede { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 23px; line-height: 1.3; color: var(--ink); margin: 0 0 19px; max-width: 132mm; }
+.cover .bar { width: 40mm; height: 3px; background: var(--terra); margin: 0 0 16px; }
+.facts { display: grid; grid-template-columns: 36mm 1fr; column-gap: 0; row-gap: 9px; font-size: 11.6px; max-width: 146mm; }
+.facts dt { font-family: "Inter", sans-serif; font-size: 8.6px; letter-spacing: .1em; font-weight: 600; color: var(--soft); text-transform: uppercase; padding-top: 2px; }
+.facts dd { margin: 0; line-height: 1.4; }
+.cover__foot { position: absolute; left: 31.5mm; right: 22mm; bottom: 20mm; border-top: 1px solid var(--border); padding-top: 9px; font-size: 9.2px; color: var(--text2); line-height: 1.5; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px 8px; min-height: 84px; }
+.stat__v { font-family: "Cormorant Garamond", serif; font-weight: 700; color: var(--purple); font-size: 27px; line-height: 1.05; margin: 0 0 3px; }
+.stat__l { font-size: 9px; color: var(--text2); line-height: 1.35; margin: 0; }
+
+/* ---------- two columns ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.cols h3:first-child { margin-top: 0; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 9.6px; margin: 0 0 7px; }
+th { text-align: left; font-size: 7.6px; letter-spacing: .07em; text-transform: uppercase; color: var(--purple); font-weight: 700;
+  padding: 4px 6px 5px 0; border-bottom: 1.3px solid var(--purple); }
+td { padding: 6px 6px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+td.r, th.r { text-align: right; }
+tr.total td { font-weight: 700; }
+.note { font-size: 8.6px; color: var(--soft); margin: 4px 0 10px; line-height: 1.45; }
+.formula { font-weight: 700; margin: 4px 0 12px; font-size: 9.6px; }
+
+/* ---------- architecture ---------- */
+.arch { position: relative; height: 172px; margin: 14px 0 6px; font-size: 8.6px; }
+.box { position: absolute; border: 1px solid var(--ink); border-radius: 7px; background: #fff; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1.35; padding: 4px; color: var(--text2); }
+.box b { color: var(--ink); font-size: 9.6px; }
+.box.lilac { background: var(--lilac); border-color: var(--purple); }
+.box.lilac b { color: var(--purple); }
+.box.peach { background: #FCEBDD; border-color: var(--terra-text); }
+.box.peach b { color: var(--terra-text); }
+.box.p b { color: var(--purple); }
+.region { position: absolute; border: 1.2px dashed var(--terra); border-radius: 8px; background: #FFFBF6; }
+.region span { position: absolute; top: 6px; left: 10px; font-size: 7.6px; font-weight: 700; letter-spacing: .06em; color: var(--terra-text); }
+.arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ext h4 { font-size: 7.6px; font-weight: 700; letter-spacing: .06em; color: var(--terra-text); text-transform: uppercase; margin: 10px 0 5px; }
+.ext ul { list-style: none; padding: 0; margin: 0 0 6px; display: flex; gap: 8px; }
+.ext li { flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 5px; padding: 5px 2px; font-size: 8.6px; color: var(--text2); margin: 0; }
+.ext li.dash { border: 1.2px dashed var(--terra); }
+.caption { font-size: 9px; color: var(--soft); margin: 10px 0 8px; }
+
+.callout { background: var(--card); border-left: 3px solid var(--terra); padding: 8px 10px; margin: 0 0 8px; }
+.cols ul li { margin-bottom: 4px; }
+.mini li { font-size: 9.6px; }
+.sources td:first-child { width: 47%; }
+</style>
+</head>
+<body>
+
+<!-- ================= 1 · COVER ================= -->
+<section class="page cover">
+  <div class="cover__in">
+    <p class="eyebrow">Portfolio project · Freelance</p>
+    <h1>Sistema Raiz</h1>
+    <p class="lede">One system to run a thrift store and a crochet studio, with an Android app, a web version and public sales catalogs</p>
+    <div class="bar"></div>
+    <dl class="facts">
+      <dt>Client</dt><dd>A small business owner with two businesses: Brechó Raiz (thrift store) and Raiz Matiz Ateliê (crochet studio)</dd>
+      <dt>Stack</dt><dd>Flutter (Android and Web) · .NET 10 (C#) · PostgreSQL 16 · Razor Pages · Docker Compose · nginx · Caddy</dd>
+      <dt>Period</dt><dd>31 Aug 2026 to 25 Nov 2026 (last commit) · 68 commits</dd>
+      <dt>Status</dt><dd>In production since 28 Sep 2026, in daily use. Public catalogs live since 21 Nov 2026. Online payment in development.</dd>
+      <dt>Author</dt><dd>Otavio Vidal — development, infrastructure and delivery, end to end</dd>
+    </dl>
+  </div>
+  <p class="cover__foot">How to read this document: every number carries a tag. <span class="tag ver">Verified</span> comes from a file in the repository or from a git command. <span class="tag est">Estimate</span> shows its formula and assumptions, and is listed under “Data for the author to confirm”. Sources in the appendix (page 6). Survey made on 29 Nov 2026, on the state of the repository on that date. No data from the client’s business is used. This is an English translation of the original Portuguese document.</p>
+</section>
+
+<!-- ================= 2 · EXECUTIVE SUMMARY ================= -->
+<section class="page">
+  <h2>Executive summary</h2>
+  <p>The client runs two businesses at once: a <b>thrift store</b> (second-hand clothes, tracked by quantity) and a <b>crochet studio</b> (handmade pieces, made to order or ready to ship). Before the system, everything was tracked by hand (notes and a spreadsheet). Her first request came as notes on her phone: a calendar with reminders, a customer list with birthdays, purchase history, coupons and a cash register.</p>
+  <p><b>Sistema Raiz</b> puts it all in one place, with the two businesses kept apart. It runs as an Android app (on the client’s tablet) and as a website, from the same code. The most specific part is the studio: a <b>timer</b> records the working hours and the <b>material used</b> for each piece, and the system works out the cost and suggests a sale price. In November the project gained two <b>public catalogs</b> (one per store) that send the buyer to WhatsApp. Online payment (Pix and card, through PagBank) is in development.</p>
+
+  <div class="stats">
+    <div class="stat"><p class="stat__v">87 days</p><p class="stat__l">from the first to the last commit <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">68</p><p class="stat__l">commits, 1 author, 21 days with commits <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">≈ 26k</p><p class="stat__l">versioned lines (C#, Dart, Razor, CSS, JS) <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">182</p><p class="stat__l">HTTP routes mapped in 26 endpoint groups <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">89</p><p class="stat__l">test cases: 59 passed, 30 integration tests skipped without Postgres, 0 failures <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">1.0.25</p><p class="stat__l">current app version (build 26), self-updating without an app store <span class="tag ver">Verified</span></p></div>
+    <div class="stat"><p class="stat__v">≈ 18 min</p><p class="stat__l">saved on each piece priced in the studio <span class="tag est">Estimate</span></p></div>
+    <div class="stat"><p class="stat__v">≈ R$ 28</p><p class="stat__l">of infrastructure per month, with the server shared by 2 projects <span class="tag est">Estimate</span></p></div>
+  </div>
+
+  <h3>What this project shows about the author</h3>
+  <ul>
+    <li><b>End-to-end delivery.</b> Requirements with the client, backend, app, database, server, domain with HTTPS, a PDF user manual and support after go-live.</li>
+    <li><b>Business rules that handle money.</b> Cost per piece, suggested price, automatic coupons, stock updates and holding an item during payment without selling it twice.</li>
+    <li><b>Fixing real bugs in production.</b> Documented examples: values multiplied by 10 in decimal fields (18 places fixed), dates in UTC instead of Brasília time, and an app update rejected after a signing-key change.</li>
+    <li><b>Recorded decisions.</b> The repository has a decision log (<code>Docs/DECISIONS.md</code>) and a continuity guide that explain the reason for each choice.</li>
+    <li><b>AI in development.</b> 48 of the 68 commits were made with Claude Code (Anthropic’s coding assistant), from specifications written in Markdown and reviewed by the author. The product itself does not use AI.</li>
+  </ul>
+
+  <h3>Current status</h3>
+  <p><b>Management:</b> in production since 28 Sep 2026, used every day by the owner of both businesses (1 user), on the web and on an Android tablet. <b>Catalogs:</b> live at <code>brecho.raizmatiz.com.br</code> and <code>atelie.raizmatiz.com.br</code>. <b>Online payment:</b> code and tests ready on the author’s machine, not yet committed (about 2.6k lines).</p>
+</section>
+
+<!-- ================= 3 · PROBLEM, SOLUTION, ARCHITECTURE ================= -->
+<section class="page">
+  <h2>Problem and solution</h2>
+  <div class="cols">
+    <div>
+      <h3>The problem</h3>
+      <ul>
+        <li>Two different businesses and one person to run both.</li>
+        <li>In the studio, the price of a piece depends on the hours of crochet and the material used. Without records, the price is a guess.</li>
+        <li>Customers, birthdays, coupons and reminders (for example, “2 months to Black Friday”) lived in memory or in notes.</li>
+        <li>To sell, she had to send photo after photo on WhatsApp.</li>
+        <li>Off-the-shelf management systems serve ordinary shops, but they don’t work out the cost of a handmade piece by hours worked.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The solution</h3>
+      <ul>
+        <li><b>Two separate spaces</b> (Thrift store and Studio), each with its own tabs and data.</li>
+        <li><b>Shared by both:</b> customers (with postcode lookup), a calendar with recurring events, orders, finances, automatic coupons, a posting schedule, notifications and a manual with GIFs.</li>
+        <li><b>Thrift store:</b> clothing stock with barcodes, minimum stock and automatic stock updates on sale.</li>
+        <li><b>Studio:</b> production with a timer, material use, photos, suggested price and a PDF quote.</li>
+        <li><b>Public catalogs</b> per store, read from the same tables as the management app, with a button to WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:16px">Architecture</h2>
+  <p>One server (VPS), three Docker containers and an edge proxy that handles HTTPS. One backend serves the management app (API) and the public pages (HTML rendered on the server). There are no microservices or queues: the size of the business doesn’t call for them.</p>
+
+  <div class="arch">
+    <div class="box lilac" style="left:7px;top:11px;width:132px;height:60px"><b>Management</b>Android app (tablet)<br>and browser · JWT login</div>
+    <div class="box peach" style="left:7px;top:88px;width:132px;height:56px"><b>Buyers</b>phone, no login<br>catalog link</div>
+    <div class="box" style="left:172px;top:34px;width:100px;height:86px"><b>Caddy</b>edge proxy<br>automatic HTTPS<br>3 subdomains</div>
+    <div class="region" style="left:292px;top:0;width:384px;height:168px"><span>DOCKER COMPOSE · VPS</span></div>
+    <div class="box p" style="left:304px;top:23px;width:113px;height:72px;border-color:var(--purple)"><b>web</b>nginx +<br>Flutter Web<br><span style="font-size:7.6px">forwards /api</span></div>
+    <div class="box p" style="left:441px;top:23px;width:225px;height:72px;border-color:var(--purple)"><b>api · .NET 10</b>Management REST API · catalog Razor Pages<br>PDFs (QuestPDF) · WebP photos (SkiaSharp)<br>background job: reminders and coupons</div>
+    <div class="box lilac" style="left:441px;top:112px;width:108px;height:43px"><b>PostgreSQL 16</b>32 migrations</div>
+    <div class="box lilac" style="left:560px;top:112px;width:106px;height:43px"><b>Uploads volume</b>photos and PDFs</div>
+    <svg viewBox="0 0 680 172" preserveAspectRatio="none" aria-hidden="true">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#555"/></marker></defs>
+      <g stroke="#555" stroke-width="1" fill="none" marker-end="url(#a)">
+        <line x1="139" y1="41" x2="171" y2="64"/><line x1="139" y1="116" x2="171" y2="92"/>
+        <line x1="272" y1="64" x2="303" y2="56"/><line x1="417" y1="59" x2="440" y2="59"/>
+        <line x1="495" y1="95" x2="495" y2="111"/><line x1="613" y1="95" x2="613" y2="111"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ext">
+    <h4>External services (called by the api)</h4>
+    <ul><li>ViaCEP (address)</li><li>UPCitemdb (barcode)</li><li>SMTP (optional)</li><li>WhatsApp (links)</li><li class="dash">PagBank *</li><li class="dash">Melhor Envio *</li></ul>
+    <p class="note" style="margin:0">* in development (Pix, card and shipping), not yet committed. The database has no port open to the internet.</p>
+  </div>
+  <p class="caption">Figure 1. Architecture in production. Source: <code>docker-compose.yml</code>, <code>interface_raiz/nginx.conf</code>, <code>Docs/DECISIONS.md</code>.</p>
+  <p class="small">Security measures in the code: passwords hashed with BCrypt, login by JWT token with no cookie, per-IP rate limiting on the WhatsApp redirect, public pages with no cookies and no third-party scripts, GPS and metadata removed from published photos, and soft deletes only (nothing is really deleted from the database).</p>
+</section>
+
+<!-- ================= 4 · FINANCIAL IMPACT, PRODUCTIVITY ================= -->
+<section class="page">
+  <h2>Financial impact</h2>
+  <p>Revenue and the project’s price are not disclosed. This section shows only operating costs and avoided costs.</p>
+  <table>
+    <thead><tr><th style="width:21%">Item</th><th>Formula and assumptions</th><th class="r" style="width:12%">Value</th><th style="width:11%">Type</th></tr></thead>
+    <tbody>
+      <tr><td>VPS (this project’s share)</td><td>Entry-level VPS plan ≈ R$ 50/month ÷ 2 projects on the same server (Raiz and Bazar da Vila, per <code>Docs/DECISIONS.md</code>)</td><td class="r">R$ 25/month</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>.com.br domain</td><td>≈ R$ 40/year ÷ 12</td><td class="r">R$ 3/month</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>HTTPS certificate and database</td><td>Let’s Encrypt (through Caddy) and PostgreSQL on the server itself; no paid service</td><td class="r">R$ 0</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr class="total"><td colspan="2">Operating cost</td><td class="r">≈ R$ 28/month</td><td><span class="tag est">Estimate</span></td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:17%">Avoided cost</th><th>Formula and assumptions</th><th class="r" style="width:16%">Value</th><th style="width:13%">Type</th></tr></thead>
+    <tbody>
+      <tr><td>Software subscriptions</td><td>Alternative: 1 management system per business (2 × ≈ R$ 100/month) + 1 online store (≈ R$ 80/month) = R$ 280/month. Minus operations (R$ 28) = R$ 252/month × 12</td><td class="r">≈ R$ 3,000/year</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Play Store publishing</td><td>The app updates itself by downloading the APK from its own server. No developer account or store review needed</td><td class="r">account fee avoided</td><td><span class="tag ver">Verified</span> (mechanism)</td></tr>
+      <tr><td>Marketplace commission</td><td>Sales go from the store’s own catalog to WhatsApp, or to direct payment (PagBank). Only the payment provider’s fee applies</td><td class="r">not quantified</td><td>qualitative</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Why a fixed server and not serverless: the system has a job that runs all the time (reminders, coupons, expiring holds) and a relational database. On a small shared server the cost is fixed and predictable. The price is having to look after backups and server updates.</p>
+
+  <h2 style="margin-top:12px">Productivity gains</h2>
+  <p>There was no time tracking before the system, and the client’s business volumes are not disclosed. So the table shows the <b>gain each time the task happens</b>, not a weekly total. The times are <b>estimates</b>; the “after” column describes what the code does.</p>
+  <table>
+    <thead><tr><th style="width:19%">Task</th><th style="width:21%">Before (manual)</th><th>After (system)</th><th class="r" style="width:19%">Gain per occurrence</th></tr></thead>
+    <tbody>
+      <tr><td>Price a studio piece</td><td>≈ 20 min: add up hours, material and margin by hand</td><td>≈ 2 min: price = cost × (1 + margin) (<code>ConfiguracaoAtelie.cs</code>)</td><td class="r">≈ 18 min per piece</td></tr>
+      <tr><td>Log working hours</td><td>≈ 1 min: write down start and end</td><td>Tap start and pause on the timer (<code>SessaoProducao.cs</code>)</td><td class="r">≈ 1 min per session</td></tr>
+      <tr><td>Check for low stock</td><td>≈ 30 min of checking per week</td><td>0: automatic alert (<code>ReminderBackgroundService.cs</code>)</td><td class="r">≈ 30 min per week</td></tr>
+      <tr><td>Update stock on a sale</td><td>≈ 2 min per sale</td><td>0: stock updated automatically when the order is entered</td><td class="r">≈ 2 min per sale</td></tr>
+      <tr><td>Birthdays and coupons</td><td>Remember and build the coupon by hand</td><td>0: coupon generated on its own, never twice (<code>CupomAutomaticoService.cs</code>)</td><td class="r">not estimated</td></tr>
+    </tbody>
+  </table>
+  <p class="formula">Weekly gain = Σ (gain per occurrence × occurrences in the week). All times: <span class="tag est">Estimate</span></p>
+
+  <h3>Shipping releases, before and after</h3>
+  <table>
+    <thead><tr><th style="width:15%">Aspect</th><th style="width:22%">Before</th><th>After</th><th style="width:18%">Source</th></tr></thead>
+    <tbody>
+      <tr><td>Environment</td><td>Local only until 27 Sep 2026</td><td>VPS with domain and HTTPS; deploy with one command (copy files + <code>docker compose up</code>); database migrations run on their own</td><td><span class="tag ver">Verified</span> STATUS, Program.cs</td></tr>
+      <tr><td>Updating the Android app</td><td>Send the APK by hand and reinstall</td><td>“Update now” prompt inside the app; 26 builds up to the current version</td><td><span class="tag ver">Verified</span> pubspec.yaml</td></tr>
+      <tr><td>Building the APK</td><td>Native build broke (accent in the folder path)</td><td>Build in Docker: ≈ 25–30 min the first time; cached after that</td><td><span class="tag ver">Verified</span> STATUS</td></tr>
+      <tr><td>Time per web deploy</td><td colspan="2">Can’t be inferred from git: the deploy doesn’t go through a pipeline or leave a record in the repository</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Delivery pace: 68 commits in 87 days, across 12 different weeks. Peak in September (48 commits), when the system was built and published. <span class="tag ver">Verified</span> <code>git log</code></p>
+</section>
+
+<!-- ================= 5 · TECHNICAL DEPTH ================= -->
+<section class="page">
+  <h2>Technical depth</h2>
+  <div class="cols">
+    <div>
+      <h3>1. Quality</h3>
+      <ul>
+        <li><b>Backend tests (xUnit):</b> 89 cases. 59 always run (pure rules: shipping, catalog, payment). 30 are integration tests: they start the whole backend against a real Postgres, in a randomly named database deleted at the end. Run on 29 Nov 2026: 59 passed, 30 skipped (no Postgres), 0 failures.</li>
+        <li><b>Tests that fail when they should:</b> the HTML-escaping and store-isolation rules were broken on purpose to confirm the test catches it (recorded in <code>DECISIONS.md</code>).</li>
+        <li><b>Flutter app:</b> 1 smoke test (the app opens on the login screen). Official <code>flutter_lints</code> enabled. Most of the interface has no automated tests.</li>
+        <li><b>Typing:</b> C# with nullable reference types on; Dart with null safety.</li>
+        <li><b>Coverage:</b> not measured (the collector is installed, but there is no report).</li>
+        <li><b>Review and CI:</b> there is no CI pipeline. 1 pull request was merged on GitHub (#2). Everything else was committed straight to the working branch, with the author reviewing the AI-generated code.</li>
+      </ul>
+      <h3>2. Deploy cycle</h3>
+      <ul>
+        <li><b>Containers:</b> two-stage Dockerfiles (build and run), with health checks and a database that only lets the others start once it’s ready.</li>
+        <li><b>Configuration as code:</b> <code>docker-compose.yml</code> describes every service. Secrets stay out of git (<code>.env</code>). No Terraform or automated server provisioning.</li>
+        <li><b>Environments:</b> development (local) and production (VPS). No staging.</li>
+        <li><b>Rollback:</b> no formal procedure. Backups of the database and photos are documented; scheduling them automatically was still pending on 28 Sep.</li>
+        <li><b>Web and Android together:</b> the project rule is to publish both versions in the same release, so they never drift apart.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>3. Stack choices</h3>
+      <p>Summary here; the trade-offs are on the next page.</p>
+      <ul>
+        <li><b>Flutter</b> for a single codebase on the Android tablet and in the browser.</li>
+        <li><b>.NET 10 + EF Core</b> for typed business rules and versioned migrations.</li>
+        <li><b>PostgreSQL</b> for transactions: holding items during payment is atomic.</li>
+        <li><b>Razor Pages</b> for the catalog as ready-made HTML, which produces the link preview on WhatsApp.</li>
+        <li><b>Docker Compose</b> for the same environment on the laptop and on the server.</li>
+      </ul>
+      <h3>4. AI</h3>
+      <div class="callout"><b>The product does not use AI.</b> There are no calls to language models, embeddings or RAG in the code (search for AI libraries in the repository: no results). AI was used as a <b>development tool</b>.</div>
+      <ul>
+        <li><b>How it was used:</b> 48 of the 68 commits are co-authored by Claude, through Claude Code. The author decides what to build, reviews and publishes.</li>
+        <li><b>How the “prompts” are organized:</b> as specifications versioned in the repository. Examples: <code>catalogo-whatsapp-referencia.md</code> (the catalog contract, with questions to ask before coding) and <code>Docs/pagamento-site-referencia.md</code> (payment rules). Decisions made are kept in <code>Docs/DECISIONS.md</code>.</li>
+        <li><b>How quality is checked:</b> automated tests, manual checks on an emulator and on the real tablet, and a health check after every deploy.</li>
+        <li><b>Guardrails:</b> written rules the assistant follows (soft deletes only, publish web and Android together, no secrets in git).</li>
+        <li><b>Token cost:</b> not recorded in the repository. See “Data for the author to confirm”.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 · STACK DECISIONS, NEXT STEPS, SOURCES ================= -->
+<section class="page">
+  <h2>Stack decisions</h2>
+  <table>
+    <thead><tr><th style="width:19%">Technology</th><th style="width:41%">Why it was chosen</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td><b>Flutter</b> (Dart)</td><td>One codebase for the client’s Android tablet and for the browser. Allows biometrics and native notifications on Android.</td><td>The web bundle is heavy. The browser cache generated by Flutter and automatic icon tree-shaking (which removed icons in use) had to be turned off.</td></tr>
+      <tr><td><b>.NET 10</b> (C#, minimal API)</td><td>Strong typing for rules that handle money, good performance on a small server, PDF generation (QuestPDF) and images (SkiaSharp) in the same process.</td><td>A very new version: the Swagger documentation package broke startup and was replaced by a smaller part of it.</td></tr>
+      <tr><td><b>PostgreSQL 16</b> + EF Core</td><td>Relational data (customer, order, stock, production). Transactions make sure the same item is never sold twice. 32 versioned migrations.</td><td>Needs its own backup routine, since it isn’t a managed database.</td></tr>
+      <tr><td><b>Razor Pages</b> (catalog)</td><td>HTML rendered on the server: opens fast on a basic phone, produces the WhatsApp link preview and doesn’t depend on JavaScript.</td><td>Two interface technologies in the project (Flutter for management, Razor for the catalog).</td></tr>
+      <tr><td><b>nginx</b> instead of Traefik</td><td>Traefik didn’t work with the server’s Docker version. The web container’s nginx took over routing: one container fewer.</td><td>Routes configured by hand, with no automatic service discovery.</td></tr>
+      <tr><td><b>Caddy</b> at the edge</td><td>Issues and renews HTTPS on its own and shares ports 80/443 between the projects on the same server.</td><td>Lives outside this repository, on the server.</td></tr>
+      <tr><td><b>APK build in Docker</b></td><td>Works around the native build failure on Windows (accent in the path). The signing key stays stable between builds.</td><td>Slow first build (≈ 25–30 min) that depends on a local cache.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols" style="margin-top:8px">
+    <div>
+      <h3>Next steps</h3>
+      <ul>
+        <li>Commit and publish online payment (Pix and card through PagBank, shipping through Melhor Envio).</li>
+        <li>CI on GitHub Actions: <code>dotnet test</code> with Postgres and <code>flutter analyze</code> on every push.</li>
+        <li>Deploy by <code>git pull</code> or a pipeline instead of copying files.</li>
+        <li>Scheduled backups of the database and photos, with a restore test.</li>
+        <li>Measure test coverage and add more app tests.</li>
+        <li>Access roles (today every account sees everything).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Data for the author to confirm</h3>
+      <ul class="mini">
+        <li>VPS price, number of projects on it and domain price (assumptions: R$ 50/month, 2 projects, R$ 40/year).</li>
+        <li>Prices of market alternatives (assumption: R$ 100/month per management system, R$ 80/month for a store).</li>
+        <li>“Before” and “after” times in the productivity table (assumptions).</li>
+        <li>Whether automatic backup has been scheduled, and how long each web deploy takes.</li>
+        <li>Token or subscription cost of Claude Code on the project.</li>
+        <li>The client’s permission to name the brands and catalog addresses.</li>
+        <li>How things were tracked before (notes and a spreadsheet) and the date daily use began.</li>
+        <li>The 30 integration tests didn’t run here (no Postgres); whether the GitHub repository is public.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:6px">Sources appendix</h3>
+  <table class="sources">
+    <thead><tr><th>Data</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Period, commits, authors, days and weeks with commits</td><td><code>git log --reverse</code>, <code>git rev-list --count HEAD</code>, <code>git shortlog -sne</code>; counts by date and ISO week</td></tr>
+      <tr><td>AI co-authorship (48 commits)</td><td><code>git log --format=%b | grep -ci "co-authored-by: claude"</code></td></tr>
+      <tr><td>Merged pull request (#2), no tags</td><td><code>git log --merges</code>, <code>git tag</code></td></tr>
+      <tr><td>Lines of code (C# 10,447; Dart 14,524; Razor/CSS/JS 1,267)</td><td><code>git ls-files</code> + <code>wc -l</code>, excluding migrations; uncommitted payment code: ≈ 2,627 lines</td></tr>
+      <tr><td>Routes (182), migrations (32), endpoints (26 files)</td><td>Search for <code>Map(Get|Post|Put|Delete|Patch)</code> in <code>Backend_Raiz/Endpoints</code>; <code>Data/Migrations</code></td></tr>
+      <tr><td>Tests (89 / 59 / 30 / 0)</td><td><code>dotnet test Backend_Raiz.Tests</code> on 29 Nov 2026, including tests not yet committed</td></tr>
+      <tr><td>App version, dependencies, architecture, deploy, bugs, APK build</td><td><code>pubspec.yaml</code>, <code>Backend_Raiz.csproj</code>, <code>docker-compose.yml</code>, <code>README_DEPLOY.md</code>, <code>STATUS_E_CONTINUIDADE.txt</code>, <code>Docs/DECISIONS.md</code></td></tr>
+      <tr><td>Daily use by 1 user</td><td>Reported by the author</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

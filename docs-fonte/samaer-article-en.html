@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAMAer - Aeronautical Material Supply System</title>
+<meta name="author" content="Otávio Vidal Da Costa Castelani; Luis Cuevas Rodriguez">
+<link rel="stylesheet" href="samaer-article.css">
+</head>
+<body>
+
+<h1>Aeronautical Material Supply System - SAMAer<br>- to reduce logistics effort and the cost of aeronautical operations at an aerodrome.</h1>
+<p class="authors">Otávio Vidal Da Costa Castelani<sup>1</sup>, Luis Cuevas Rodriguez<sup>2</sup></p>
+<p class="affil"><sup>1</sup>Fundação Centro de Análise, Pesquisa e Inovação Tecnológica (FUCAPI) – Manaus, AM – Brazil</p>
+<p class="mail">otavio.castelani@gmail.com</p>
+
+<p class="abstract"><b>Abstract.</b> This article presents the development of software aimed at reducing communication noise in the maintenance line of an airline. Using the Lean development methodology, it was possible to conduct a study in which the negative impacts on maintenance logistics were highlighted before the implementation of the software in question, comparing the results obtained after its adoption. The analysis was based on a 45-day application period, providing a sample of the positive effects of the solution on the company's operational processes, with a special descriptive focus on the application development stages.</p>
+
+<h2>1. Introduction</h2>
+<p>In an aeronautical context, a few key variables govern how operational an aerodrome is: availability is the proportion of aircraft fit to fly relative to the aerodrome’s total fleet (Perote Filho, 2014). For example, if an airline has 10 aircraft in its fleet but only 5 are fit to fly, its availability is 50%.</p>
+<p>However, one of the obstacles to ideal availability is the maintenance line. The larger the fleet, the larger the maintenance crew tends to be, and the greater the logistics challenge of keeping a line supplied with every material needed for preventive and corrective maintenance. Given that all major airlines today have international reach and great financial strength, achieving the best possible availability is not an end in itself, but a consequence of logistical and procedural success in the companies’ culture (Perote Filho, 2014).</p>
+<p>No company with even a minimal operating structure can do without technology to solve the most varied operational problems today. Aviation is no different. An example of the efficient use of technology in this sector in Brazil is <b>EMBRAER</b>. This company is the third largest in the world in this industry and recently produced one of the most modern cargo aircraft in the industry, the KC-390 “Millennium”, an aircraft with high operational capacity that has also proven relatively cheap to maintain, even after only 2 years in service (Ribeiro, 2017).</p>
+<p>However, there are less costly solutions that can benefit large and small companies in this field, costing significantly less than developing an entirely new project such as the KC-390. Simply shortening the administrative steps in purchasing the maintenance kits needed for each preventive maintenance, by means of code, would already address one of the causes of low availability: communication noise.</p>
+<p>This article discusses the design of <b>SAMAer</b> (Aeronautical Material Supply System), a system aimed at speeding up the administrative procedures for supplying aeronautical materials at an aerodrome with 4 aircraft types in operation and high operational demand. For reasons of corporate confidentiality, the airline’s name will not be disclosed.</p>
+
+<h2>2. Methodology</h2>
+<p>To develop <b><i>SAMAer</i></b>, the methodology applied was <i>Lean Software Development</i>. This methodology rests on the following pillars (Gaete, 2021):</p>
+<ul class="dash"><li>Delivering value to the customer;</li><li>Eliminating waste;</li><li>Lean thinking; and</li><li>Continuous improvement.</li></ul>
+<p>In this context, the questions raised to produce the first prototype, which led to the first solution through code, were: Where do the delays in supplying some preventive maintenance kits come from? What is needed to resolve at least 50% of the damage caused by the delays? What are the primary benefits of reducing the delays? What could the next improvements be?</p>
+<p>To support the progress of the work, based on the <i>Lean development</i> methodology, the flowchart in Figure 01 was drawn up. It shows the sequence of steps followed to develop SAMAer’s first feature, with the main steps in lilac and the sub-steps of each main step in green.</p>
+
+<figure>
+<div class="flow" style="width:567px;height:252px">
+  <div class="b yel" style="left:10px;top:6px;width:76px;height:58px">Decision on the first feature to be developed</div>
+  <div class="b main" style="left:150px;top:10px;width:62px;height:34px">Logic sketch</div>
+  <div class="b main" style="left:245px;top:10px;width:62px;height:34px">Start of coding</div>
+  <div class="b main" style="left:350px;top:10px;width:62px;height:34px">Isolated tests</div>
+  <div class="b main" style="left:432px;top:10px;width:62px;height:34px">Test in operation</div>
+  <div class="b main" style="left:506px;top:10px;width:58px;height:34px;font-size:6.6pt">Final implemen&shy;tation</div>
+  <div class="b grn circ" style="left:14px;top:100px;width:68px;height:68px">How to get more effect at less cost?</div>
+  <div class="b sub" style="left:136px;top:66px;width:84px;height:52px">What are the steps to complete the feature?</div>
+  <div class="b sub" style="left:136px;top:140px;width:84px;height:30px">Which language to use?</div>
+  <div class="b sub" style="left:136px;top:192px;width:84px;height:44px">Which libraries and APIs are needed?</div>
+  <div class="b sub" style="left:230px;top:62px;width:96px;height:58px">Create the “Main.py” file with the initial logic and the functions to be written</div>
+  <div class="b sub" style="left:230px;top:134px;width:96px;height:40px">Obtain the required API keys</div>
+  <div class="b sub" style="left:230px;top:194px;width:96px;height:44px">Write the functions needed in the “Main.py” file</div>
+  <div class="b sub" style="left:336px;top:90px;width:80px;height:40px">Are all functions working?</div>
+  <div class="b sub" style="left:336px;top:148px;width:80px;height:62px">Can the code already run in controlled practical contexts?</div>
+  <div class="b sub" style="left:424px;top:90px;width:76px;height:52px">How does the code behave under stress?</div>
+  <div class="b sub" style="left:424px;top:158px;width:76px;height:50px">Does the code already solve the problem?</div>
+  <div class="lbl" style="left:12px;top:200px;width:118px;display:flex;gap:4px"><span style="font-size:14pt;line-height:.8">✳</span><span>This flowchart does not yet cover building the <i>user interface</i></span></div>
+  <svg viewBox="0 0 567 252" preserveAspectRatio="none" aria-hidden="true">
+    <defs><marker id="f1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b39ad6"/></marker></defs>
+    <g stroke="#b39ad6" stroke-width="1" fill="none" marker-end="url(#f1)">
+      <line x1="86" y1="27" x2="149" y2="27"/><line x1="212" y1="27" x2="244" y2="27"/><line x1="307" y1="27" x2="349" y2="27"/><line x1="412" y1="27" x2="431" y2="27"/><line x1="494" y1="27" x2="505" y2="27"/>
+      <line x1="48" y1="64" x2="48" y2="99"/>
+      <line x1="178" y1="44" x2="178" y2="65"/><line x1="178" y1="118" x2="178" y2="139"/><line x1="178" y1="170" x2="178" y2="191"/>
+      <line x1="278" y1="44" x2="278" y2="65"/><line x1="278" y1="116" x2="278" y2="133"/><line x1="278" y1="174" x2="278" y2="193"/>
+      <line x1="381" y1="44" x2="376" y2="89"/><line x1="376" y1="130" x2="376" y2="149"/>
+      <line x1="463" y1="44" x2="462" y2="89"/><line x1="462" y1="142" x2="462" y2="157"/>
+    </g>
+  </svg>
+</div>
+<figcaption>Figure 01. Flowchart of the development steps</figcaption></figure>
+
+<h2>3. Development</h2>
+<p>With development under way, the following subsections discuss the steps highlighted in Figure 01.</p>
+<h3>3.1. Chosen feature</h3>
+<p>By observing the logistics structure already in place at the aerodrome studied, it was possible to learn the procedures a maintainer must go through to obtain the necessary materials, shown in Figure 02 below.</p>
+
+<figure>
+<div class="flow" style="width:386px;height:278px;font-size:7.6pt">
+  <div class="b lil circ" style="left:150px;top:8px;width:112px;height:62px;font-size:10pt">New material demand</div>
+  <div class="b grn circ" style="left:146px;top:94px;width:120px;height:54px">Material order is generated in the company’s internal system</div>
+  <div class="dia" style="--c:#b5ebc3;left:122px;top:168px;width:168px;height:96px"><span>Administrative sector evaluates the request (São Paulo)</span></div>
+  <div class="b redc" style="left:6px;top:196px;width:92px;height:40px">Order is cancelled</div>
+  <div class="b grn circ" style="left:296px;top:196px;width:86px;height:40px">Purchase procedure starts</div>
+  <div class="b grn circ" style="left:296px;top:100px;width:86px;height:40px">Material is sent to maintenance</div>
+  <div class="lbl" style="left:96px;top:200px">If not viable</div>
+  <div class="lbl" style="left:290px;top:184px">If viable</div>
+  <div class="lbl" style="left:24px;top:-4px;font-size:40pt;font-weight:bold;line-height:1">X</div>
+  <div class="lbl" style="left:66px;top:42px;width:82px;font-size:6.8pt">THERE IS NO NOTICE OF THE CANCELLATION</div>
+  <svg viewBox="0 0 386 278" preserveAspectRatio="none" aria-hidden="true">
+    <defs><marker id="f2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#999"/></marker></defs>
+    <g stroke="#999" stroke-width="1" fill="none">
+      <line x1="46" y1="196" x2="46" y2="58"/>
+      <g marker-end="url(#f2)"><line x1="64" y1="38" x2="149" y2="38"/><line x1="206" y1="70" x2="206" y2="93"/><line x1="206" y1="148" x2="206" y2="167"/>
+      <line x1="126" y1="216" x2="99" y2="216"/><line x1="286" y1="216" x2="295" y2="216"/><line x1="339" y1="196" x2="339" y2="141"/></g>
+    </g>
+  </svg>
+</div>
+<figcaption>Figure 02. Flowchart of the material request steps</figcaption></figure>
+
+<p>As every step of this chain became clear, a dilemma stood out: as the flowchart above shows, when an order is cancelled, the maintainer who placed it receives no notice or reason for the cancellation. This lack of communication causes significant delays in maintenance work (Dias, 2004): the false sense of having an order in progress lets the maintainer turn their attention to problems closer to their daily routine. But once an order is cancelled, nothing is being done. Over time the need becomes more and more pressing and, when the missing material is finally felt, the mechanic discovers the cancellation. This creates stress in the workplace in several ways (Dias, 2004), especially through delays in completing inspections and, as a result, lost operational capacity.</p>
+<p>As these episodes repeat, the rhythm of preventive inspections is thrown off and aircraft availability tends to fall (Perote Filho, 2014). Since this problem strikes at the core of operations, SAMAer’s first feature is the semi-automatic sending of notifications about the progress of material orders, which is the focus of this article. Figure 03 shows the availability of two other similar airlines in September and October of 2022, 2023 and 2024, compared with the company that adopted SAMAer. The chart shows the positive effects the software had on the company shown in blue.</p>
+<figure><img src="img/samaer-fig03.png" alt="Availability chart of 3 companies in September and October of 2022, 2023 and 2024" style="width:70%"><figcaption>Figure 03. Availability comparison of 3 similar airlines<span class="note">Chart labels in Portuguese: Disponibilidade = availability; Empresa com SAMAer = company with SAMAer; Set = Sep; Out = Oct; Disp. = availability.</span></figcaption></figure>
+<h3>3.2. Logic and coding</h3>
+<p>In pursuit of effectiveness, as advocated by the <i>Lean</i> methodology (Che Esquerre, 2022), the way the code was designed is shown in Figure 04.</p>
+<p>Figure 04 describes the flow for sending notifications to maintainers after material requests are made.</p>
+
+<figure>
+<div class="flow" style="width:567px;height:296px">
+  <div class="b blue circ" style="left:22px;top:8px;width:64px;height:64px">Software starts</div>
+  <div class="b lil circ" style="left:18px;top:100px;width:72px;height:72px">Google login via API</div>
+  <div class="b lil" style="left:140px;top:116px;width:104px;height:40px;justify-content:center;text-align:center"><span>Scan of the <b>Database</b> values</span></div>
+  <div class="b lil" style="left:312px;top:110px;width:112px;height:50px;justify-content:center;text-align:center"><span>A copy of the <i><b>Database</b></i> is made at the start of the day</span></div>
+  <div class="dia" style="--c:#e1c8fb;left:296px;top:180px;width:144px;height:108px"><span>The current <i><b>Database</b></i> is compared with the previous day’s</span></div>
+  <div class="b red" style="left:140px;top:214px;width:104px;height:44px;border-radius:8px;justify-content:center;text-align:center">Notification-sending function is called</div>
+  <div class="b grn" style="left:462px;top:212px;width:96px;height:48px;border-radius:8px;justify-content:center;text-align:center">Script ends without making changes</div>
+  <div class="lbl" style="left:252px;top:206px;width:56px">If any value changed:</div>
+  <div class="lbl" style="left:446px;top:184px;width:80px">If the values did not change</div>
+  <svg viewBox="0 0 567 296" preserveAspectRatio="none" aria-hidden="true">
+    <defs><marker id="f4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#999"/></marker></defs>
+    <g stroke="#999" stroke-width="1" fill="none" marker-end="url(#f4)">
+      <line x1="54" y1="100" x2="54" y2="73"/><line x1="90" y1="136" x2="139" y2="136"/><line x1="244" y1="136" x2="311" y2="136"/>
+      <line x1="368" y1="160" x2="368" y2="179"/><line x1="296" y1="234" x2="245" y2="234"/><line x1="192" y1="214" x2="192" y2="157"/><line x1="440" y1="234" x2="461" y2="234"/>
+    </g>
+  </svg>
+</div>
+<figcaption>Figure 04. Flowchart of how the software works</figcaption></figure>
+
+<h3>3.2.1. Database</h3>
+<p>Because of the low number of material orders generated each month, about 50, from November 2022 to October 2024, Google Sheets proved sufficient to receive the primary requests from the aircraft maintainers. A Google Form was then built with the data needed to start acquiring the materials, as shown in Figures 05 and 06; the spreadsheet serves as the <i>database</i> for the software.</p>
+<figure><img src="img/samaer-fig05.png" alt="Material request form, in Portuguese" style="width:45%"><figcaption>Figure 05. Sample of the form used to collect material requests<span class="note">In Portuguese: “Material request form”; fields “Requested by” and “Aircraft to be served”.</span></figcaption></figure>
+<figure><img src="img/samaer-fig06.png" alt="Spreadsheet that receives the material requests, in Portuguese" style="width:84%"><figcaption>Figure 06. Sample of the spreadsheet that receives the material requests<span class="note">Columns: order reviewed, order placed, timestamp, requested by, aircraft, work order, part number, nomenclature, quantity.</span></figcaption></figure>
+<h3>3.2.2. Applied logic</h3>
+<p>The software was written in <i>Python</i>. When it starts, the following steps run:</p>
+<p>1- It logs in to the Google account that manages the form and the spreadsheet receiving the orders, through the Google Drive and Google Sheets APIs;</p>
+<p>2- It creates the parameter variables needed to read the spreadsheet’s data. The strings these variables hold use the syntax of Google Sheets formulas and, where it reads “xxxxxx”, the spreadsheet’s ID goes in, as found in the document’s address bar.</p>
+<figure>
+<pre class="code">SAMPLE_SPREADSHEET_ID <span class="w">=</span> <span class="s">"xxxxxxxxxxxxxxxxxxxxxx"</span>
+SAMPLE_RANGE_NAME <span class="w">=</span> <span class="s">"2024!R:V"</span>
+SAMPLE_RANGE_NAME_01 <span class="w">=</span> <span class="s">"2024!C:H"</span>
+SAMPLE_RANGE_NAME_02 <span class="w">=</span> <span class="s">"Efetivo Empresa!A:D"</span></pre>
+<figcaption>Code 01. Variables with the spreadsheet reading parameters</figcaption></figure>
+<ol class="alpha"><li>The variables hold the ranges used in the spreadsheet as <i>strings</i>, in the same syntax as the formula language of <i>Google Sheets</i>;</li></ol>
+<p>3- Next, the “Main” function starts, where the logic runs;</p>
+<p>4- Using the “OS” library, the “token.json” file is read with functions from the <i>gspread</i> library. Both the “token.json” file and the gspread library are provided when registering on the <i>Google Cloud</i> platform. When “token.json” is created, access to the Google Sheets and Google Drive APIs is requested. Reading the <i>.json</i> file is required by the API documentation on <i>Google Cloud</i>;</p>
+<p>5- Once all the data selected by the variables above has been read, the variables in Code 02 are created. They store the lists result_pedidos[‘values’] and result_nome_e_pn[‘values’], which give the row and column coordinates within the Google spreadsheet.</p>
+<figure>
+<pre class="code">    valores <span class="w">=</span> result_pedidos[<span class="s">'values'</span>]
+    nome_e_pn <span class="w">=</span> result_nome_e_pn[<span class="s">'values'</span>]</pre>
+<figcaption>Code 02. Variables that hold the spreadsheet’s rows and columns</figcaption></figure>
+<ol class="alpha" start="2"><li>Each of these variables holds a list of lists. Each index of the inner lists holds a column of the spreadsheet, while the outer list holds one row per index. For example, if a table has 3 columns, “Name”, “Size” and “Value”, the list of lists is built like this: Table = [[Name_row_1, Size_row_1, Value_row_1], [Name_row_2, Size_row_2, Value_row_2], ...]</li></ol>
+<p>6- Once the lists are created, the software’s own functions take over, with no external libraries imported. The most relevant functions are:</p>
+<ol class="alpha">
+<li><b>comparar_todas_celulas_com_arquivo_e_manda_email</b> (compare all cells with the file and send e-mail): compares the <i>status</i> of each order in the <i>Google</i> spreadsheet with a .csv file holding the statuses of the same spreadsheet from the previous day;</li>
+<li><b>cria_ou_seleciona_pasta</b> (create or select folder): creates a folder, or points to the existing one, to store the status records of the last 31 days as .csv files;</li>
+<li><b>retorna_o_status_do_csv</b> (return the status from the csv): a helper that scans the .csv files and returns each order’s <i>status</i>;</li>
+<li><b>criar_arquivo_csv</b> (create csv file): creates the day’s status record, with a limit of 31 records. Past 31, the newest record overwrites the oldest;</li>
+<li><b>enviar_email_pedido_gerado</b> (send e-mail for a new order): holds the triggers to send an e-mail whenever a new order is created;</li>
+<li><b>enviar_email_status</b> (send status e-mail): holds the triggers to send an e-mail when the <i>status</i> of an existing order changes;</li>
+</ol>
+<p class="noind">In short, the logic is:</p>
+<ol class="alpha tight">
+<li>The software starts;</li>
+<li>It logs in to the Google account through an <u>API key</u>;</li>
+<li>It reads the database to capture the status of the material orders;</li>
+<li>A status comparison function is called: it compares the orders in the Google spreadsheet with the record of the previous day’s orders, checking for changes;</li>
+<li>If anything changed, the e-mail functions run to send the user the notification;</li>
+<li>If nothing changed, nothing happens;</li>
+<li>Finally, a record of the current <i>statuses</i> is written to a “.csv” file and stored, to be compared on the next run.</li>
+</ol>
+<h3>3.3. Isolated tests</h3>
+<p>To test SAMAer in isolation, a few forms were filled in with every field set to the text “Testes” (tests), creating an order number outside any maintenance context. Starting from that order, some changes were made to the code so that only the order’s <i>status</i> change could be tested. Figure 07 shows the e-mail template sent to the requester when the mechanic’s order moves forward. The figure starts with the declaration of the “enviar_email_status” function, which sends a notification when the status of a material order changes. Next, the message body is built with the indexes of the lists received as the function’s parameters. Finally, the variables and functions needed to send the formatted e-mail are declared.</p>
+<figure><img src="img/samaer-fig07.png" alt="Code that formats the notification e-mail, in Portuguese" style="width:100%"><figcaption>Figure 07. Code that formats the e-mail sent<span class="note">E-mail text in Portuguese: “Hello, {name}. Your order number {…} has been updated and its status is now {…}”, followed by PN, nomenclature, quantity and previous status. Redacted: links and the sender address.</span></figcaption></figure>
+<h3>3.4. Tests in operation</h3>
+<p>Once the isolated tests passed, the next step was to put the software to the test with real orders received day by day. Between 01 Sep 2024 and 01 Oct 2024, 62 orders came in through the form. Every order was tracked by the software as the only means of status control, with no human intervention.</p>
+<p>Even with 248% more orders than the same period of the previous year (2023), the error rate in this first month of testing was only 3%: 2 orders. Both had one thing in common that caused the software to fail: upper- and lower-case differences in their text fields. Fixing it took only some data handling when comparing statuses, in this case Python’s built-in “.lower()” and “.upper()” methods.</p>
+<p>After this small adjustment to how data is read, still in September, the success rate rose to 100%. It is worth noting that the code’s output had to be debugged as it was developed: small samples of the results had to be collected at each part of the script to locate errors and successes (Binotto, Rosane, 2023). The debug output printed the following data: order number in the spreadsheet and in the .csv file, the maintainer’s name, the order’s technical details, the status in the spreadsheet and in the .csv file, and a counter, as shown in Figure 08.</p>
+<figure><img src="img/samaer-fig08.png" alt="Debug output, in Portuguese" style="width:76%"><figcaption>Figure 08. Debug output printed to catch possible bugs<span class="note">In Portuguese: CONCLUÍDO = completed; SOLICITADO = requested; AUTORIZADO = authorized; STATUS IGUAIS = same status; DIFERENTE = different; “Email enviado com sucesso” = e-mail sent successfully.</span></figcaption></figure>
+<h3>3.5. Final deployment</h3>
+<p>After the whole development stage, based on <i>Lean Software Development</i> (Gaete, 2021), with isolated tests and tests in production, the software was evaluated by the aircraft maintenance line managers and received unanimous approval from the 3 most senior managers in operations.</p>
+<p>Now, after 2 months in use, the software has lived up to expectations, raising questions about the next features to implement to build on these results.</p>
+<h3>3.6. Future work</h3>
+<p class="noind" style="padding-left:1.27cm">Some requests have already been reviewed by management and are queued for development:</p>
+<ul class="dash">
+<li>An executable file, so that <b>SAMAer</b> can run on any machine;</li>
+<li>A user interface;</li>
+<li>Cloud deployment of the application;</li>
+<li>Migrating the <i>database</i> to a platform such as <i>MySQL</i>;</li>
+<li>Surveying frequent material requests so that recurring orders can be generated in code; and</li>
+<li>A custom form, so that <i>Google Forms</i> is no longer needed. This aims to protect some data that is sensitive to the maintenance line.</li>
+</ul>
+<h3>3.7. Results</h3>
+<p>From the start of the isolated tests, a significant gain was seen in how quickly maintainers responded to setbacks in the supply of aeronautical materials. Two high-contrast examples illustrate the change:</p>
+<p>Figure 09 shows a material order for an aircraft’s intercom. It was first placed on 11 January 2024 but, because the request was cancelled without notice, the maintainer did not receive the part in time and had to resort to cannibalization (removing parts from other aircraft to complete a priority task). On 17 July a new request was filed to deal with the consequences of that cannibalization; and</p>
+<p>Figure 10 shows a material order for an aircraft’s landing gear. It was first placed on 30 September 2024 and, thanks to the prompt cancellation notice sent to the maintainer by <b><i>SAMAer</i></b>, the request was re-filed the same day.</p>
+<figure><img src="img/samaer-fig09.png" alt="Supply system records for the late response, in Portuguese" style="width:98%"><figcaption>Figure 09. Example of a late response by the maintainer<span class="note">Columns: material (PN, supplier code, nomenclature), date, requester, supplier, destination, supply order (number, status), quantities. SOLICITADO = requested; CANCELADO = cancelled. Dates: 11/01/2024 and 17/07/2024.</span></figcaption></figure>
+<figure><img src="img/samaer-fig10.png" alt="Supply system records for the timely response, in Portuguese" style="width:98%"><figcaption>Figure 10. Example of a timely response<span class="note">Both rows dated 30/09/2024: the cancelled order and its replacement, filed the same day.</span></figcaption></figure>
+<p>Although these two cases are ideal examples of the negative and positive effects SAMAer can have, the average response time to orders cancelled without notice fell to just 2 business days. Before, the time spent correcting a cancelled order was long and could range from a few days to a few months, as the figures above show.</p>
+<p>The benefits of using Lean Software Development were clear: the first 3 pillars of the methodology could be followed without major setbacks (Gaete, 2021). The software delivered value to the customer, in this case the maintenance management and the airline’s maintainers, by easing the flow of information (Viana, Júlia, 2019); it eliminated the time wasted on repeated, decentralized checks of order statuses and reduced human error; and it was developed in a lean, focused way, targeting the negative effect that plagued the maintenance line.</p>
+<p>On the downside, after the first version was released, maintenance is still complex and requires editing the code directly. There is no user-friendly way to operate the system or fix a <i>bug</i> without specific programming knowledge. Another drawback of the current version is that the program must be started by the user every day: it does not run automatically, only semi-automatically.</p>
+<p>Finally, the direct effect on aircraft availability could be seen in less than 2 months of use, with an increase in the number of aircraft available in the company’s daily operations (Figure 03). A close reading of Figure 03 shows that the company had seen availability fall in September and October of previous years, as a result of parts cannibalization, but after the software was introduced it regained percentage points between September 2024 and October 2024. This recovery kept the company, shown by the blue bars, as the one with the highest average availability over the last 3 years, preserving its lead. Average availability across 2022, 2023 and 2024 is 42.76% for the first company, 30.06% for company B and 32.79% for company C.</p>
+
+<h2>4. Conclusion</h2>
+<p>This article set out to explain the creation of software meant to remove logistics obstacles in an airline while spending as few resources as possible. Along the way, it showed the use of the Lean methodology in developing the software and its benefits (Gaete, 2021); it gathered data and cases on the harm caused by communication failures between maintainers and the central aeronautical purchasing body; and it presented the core logic used to build the application.</p>
+<p>The remaining caveats concern clear usability limitations in the user experience and the basic stage of usability: the application can only be run from the command line.</p>
+<p>Even so, after 45 continuous days of use and despite these limitations, the communication gap narrowed, yielding gains of thousands of percentage points in the estimated time maintainers take to respond to orders cancelled without notice. The financial gain cannot yet be estimated, given the short period of use, but the effects on aircraft availability can already be seen in the short-term maintenance carried out in September and October 2024.</p>
+
+<div class="refs">
+<h2>References</h2>
+<p>BINOTTO, Rosane Rossato; MALTEMPI, Marcus Vinicius; DA SILVA, Rogério Aparecido Batista. Potencialidades da programação em python para o desenvolvimento do pensamento criativo em matemática. <b>Zetetike</b>, v. 31, p. e023015-e023015, 2023.</p>
+<p>CHE ESQUERRE, Alfredo Arturo; CLAVIJO COLONA, Jordi Edilberto. Desarrollo de software basado en Lean Software Development y Scrum para la gestión de empleabilidad de personal en el sector minero, 2020.</p>
+<p>DIAS, CBPA et al. Ruídos na comunicação entre a contabilidade e os seus usuários. In: Congresso USP de Controladoria e Contabilidade. 2004.</p>
+<p>GAETE, José et al. Enfoque de aplicación ágil con Scrum, Lean y Kanban. Ingeniare. Revista chilena de ingeniería, v. 29, n. 1, p. 141-157, 2021.</p>
+<p>PEROTE FILHO, José Albery. Proposta de modelo de previsão de custos de reparo em um serviço de disponibilidade de componentes de aeronaves. 2014.</p>
+<p>RIBEIRO, Cássio Garcia. Desenvolvimento tecnológico nacional: o caso KC-390. 2017.</p>
+<p>VIANA, Julia Dagostin. Gestão de estoques e políticas de compras: um estudo aplicado em uma loja de calçados.</p>
+</div>
+
+<p class="edit-note">English translation of the original Portuguese article. Screenshots are kept as in the original, with their Portuguese labels explained in the captions; Figures 01, 02 and 04 were redrawn in English.</p>
+
+</body>
+</html>

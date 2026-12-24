@@ -1,0 +1,54 @@
+/* Artigo SAMAer: layout acadêmico (modelo SBC), igual ao PDF original. Usado pelas versões PT e EN. */
+@page { size: A4; margin: 30mm 30mm 25mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.22; color: #000;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0 0 6pt; text-align: justify; text-indent: 1.27cm; hyphens: auto; }
+h1 { font-size: 16pt; text-align: center; margin: 0 0 9pt; line-height: 1.2; }
+h2 { font-size: 13pt; margin: 14pt 0 6pt; break-after: avoid; }
+h3 { font-size: 12pt; margin: 10pt 0 5pt; break-after: avoid; }
+.authors { text-align: center; font-weight: bold; text-indent: 0; margin: 0 0 9pt; }
+.affil { text-align: center; text-indent: 0; margin: 0 0 9pt; }
+.mail { text-align: center; text-indent: 0; font-family: "Courier New", monospace; font-size: 10pt; margin: 0 0 12pt; }
+.abstract { margin: 0 1cm 9pt; font-style: italic; text-indent: 0; line-height: 1.12; }
+.abstract b { font-style: italic; }
+.noind { text-indent: 0; }
+ul.dash { list-style: none; padding-left: 1.9cm; margin: 0 0 6pt; }
+ul.dash li { margin: 0 0 5pt; position: relative; padding-left: 0.6cm; break-inside: avoid; }
+ul.dash li::before { content: "-"; position: absolute; left: 0; }
+ol.alpha { list-style: lower-alpha; padding-left: 2.6cm; margin: 0 0 8pt; }
+ol.alpha li { margin: 0 0 5pt; text-align: justify; break-inside: avoid; }
+ol.alpha.tight li { margin: 0 0 1pt; }
+.steps p { text-indent: 1.27cm; }
+figure { margin: 10pt 0 10pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; display: block; margin: 0 auto; }
+figcaption { font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 10pt; margin-top: 6pt; text-align: center; }
+figcaption .note { display: block; font-weight: normal; font-size: 9pt; color: #333; margin-top: 2pt; }
+pre.code { background: #1e1e1e; color: #9cdcfe; font-family: "Courier New", monospace; font-size: 11.5pt; line-height: 1.55;
+  margin: 10pt 0 0; padding: 4pt 0; white-space: pre; text-align: left; break-inside: avoid; }
+pre.code .s { color: #ce9178; }
+pre.code .w { color: #d4d4d4; }
+.refs p { text-indent: -0.5cm; padding-left: 0.5cm; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.25; text-align: left; margin-bottom: 8pt; }
+.refs h2 { padding-left: 1.27cm; }
+.pagebreak { break-before: page; }
+.edit-note { font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #444; text-indent: 0; border-top: 0.5pt solid #999; padding-top: 4pt; margin-top: 14pt; text-align: left; }
+
+/* fluxogramas redesenhados (versão EN) */
+.flow { position: relative; margin: 0 auto; background: #f9f9f9; border: 1px solid #e3e3e3; border-radius: 6px;
+  font-family: Arial, Helvetica, sans-serif; font-size: 7.4pt; line-height: 1.25; text-align: left; color: #111; }
+.flow .b { position: absolute; display: flex; align-items: center; padding: 3px 6px; }
+.flow .main { background: #e1c8fb; border: 1px solid #b07ce8; }
+.flow .sub { background: #cdf3d6; }
+.flow .yel { background: #ffcd2e; }
+.flow .circ { border-radius: 50%; justify-content: center; text-align: center; }
+.flow .grn { background: #b5ebc3; border: 1px solid #8fd9a3; }
+.flow .lil { background: #e1c8fb; }
+.flow .blue { background: #1a8cff; color: #fff; font-weight: bold; }
+.flow .red { background: #f04b23; color: #fff; }
+.flow .redc { background: #f04b23; color: #fff; border-radius: 50%; justify-content: center; text-align: center; font-weight: bold; }
+.flow .lbl { position: absolute; font-size: 7pt; }
+.flow .dia { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; }
+.flow .dia::before { content: ""; position: absolute; inset: 0; background: var(--c, #e1c8fb); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); z-index: 0; }
+.flow .dia span { position: relative; z-index: 1; max-width: 58%; }
+.flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SAMAer - Sistema de Abastecimento de Material Aeronáutico</title>
+<meta name="author" content="Otávio Vidal Da Costa Castelani; Luis Cuevas Rodriguez">
+<link rel="stylesheet" href="samaer-article.css">
+</head>
+<body>
+
+<h1>Sistema de Abastecimento de Material Aeronáutico - SAMAer<br>- para redução do esforço logístico e custo de operação aeronáutica em um aeródromo.</h1>
+<p class="authors">Otávio Vidal Da Costa Castelani<sup>1</sup>, Luis Cuevas Rodriguez<sup>2</sup></p>
+<p class="affil"><sup>1</sup>Fundação Centro de Análise, Pesquisa e Inovação Tecnológica (FUCAPI) – Manaus, AM – Brasil</p>
+<p class="mail">otavio.castelani@gmail.com</p>
+
+<p class="abstract"><b>Abstract.</b> This article presents the development of software aimed at reducing communication noise in the maintenance line of an airline. Using the Lean development methodology, it was possible to conduct a study in which the negative impacts on maintenance logistics were highlighted before the implementation of the software in question, comparing the results obtained after its adoption. The analysis was based on a 45-day application period, providing a sample of the positive effects of the solution on the company's operational processes, with a special descriptive focus on the application development stages.</p>
+<p class="abstract"><b>Resumo.</b> Este artigo apresenta o desenvolvimento de um software voltado a reduzir os ruídos de comunicação na linha de manutenção de uma companhia aérea. Utilizando-se da metodologia Lean de desenvolvimento, foi possível fazer um estudo no qual destacaram-se os impactos negativos na logística de manutenção antes da implementação do software em questão, comparando os resultados obtidos após a sua adoção. A análise se baseou em um período de aplicação de 45 dias, fornecendo uma amostra dos efeitos positivos da solução nos processos operacionais da companhia, havendo foco descritivo especial nas etapas de desenvolvimento da aplicação.</p>
+
+<h2>1. Introdução</h2>
+<p>Dentro de um contexto aeronáutico, há algumas variáveis relevantes que regem a operacionalidade de um aeródromo : a disponibilidade é a proporção de aeronaves disponíveis ao voo, em relação ao total daquele aeródromo (Perote Filho, 2014) . Por exemplo, se uma companhia aérea tem 10 aeronaves em sua frota, mas apenas 5 estão em condições de voar, isso quer dizer que a disponibilidade é de 50%.</p>
+<p>No entanto, um dos problemas na busca pela disponibilidade ideal são as linhas de manutenção. Quanto maior a frota, maior tende a ser o corpo de mantenedores e maiores tendem a ser os desafios logísticos de se manter uma linha abastecida com todos os materiais necessários às manutenções preventivas e corretivas. Levando em conta que todas as grandes empresas aéreas, atualmente, têm alcance internacional e grande poderio financeiro, obter a melhor disponibilidade aérea possível é, não um fim, mas uma consequência do sucesso logístico e procedural na cultura das empresas (Perote Filho, 2014).</p>
+<p>Toda empresa, com estrutura mínima de operação, hoje em dia, não pode mais se privar dos usos tecnológicos na solução dos mais diversos problemas de operação. O meio aeronáutico não se diferencia nesse aspecto. A exemplo do uso eficiente dos meios tecnológicos neste setor no território brasileiro, tem-se a <b>EMBRAER</b>. Esta empresa é a terceira maior do mundo nessa indústria e produziu, recentemente, umas das aeronaves cargueiras mais modernas da indústria, o KC-390 “Millennium” , sendo uma aeronave de alta capacidade operacional, além de ter se mostrado relativamente barata em sua manutenção, mesmo com apenas 2 anos de atividade (Ribeiro, 2017).</p>
+<p>No entanto, há soluções menos custosas que podem ser benéficas às grandes e pequenas empresas nesse ramo, custando significativamente menos que a produção de um projeto totalmente novo, como exemplificado pelo KC-390. O simples fato de se poder diminuir o tempo das etapas administrativas na compra dos kits de manutenção necessários em cada manutenção preventiva, por meio de códigos de programação, já solucionaria uma das causas de baixa disponibilidade : os ruídos de comunicação.</p>
+<p>Neste artigo, será discutido a idealização do <b>SAMAer</b> - Sistema de Abastecimento de Material Aeronáutico, sistema voltado a agilizar procedimentos administrativos relacionados ao abastecimento dos suprimentos aeronáuticos no contexto de aeródromo com 4 projetos em funcionamento e alta demanda operacional. Por motivos de sigilo empresarial, a empresa aérea não terá seu nome revelado.</p>
+
+<h2>2. Metodologia</h2>
+<p>Para o desenvolvimento do <b><i>SAMAer</i></b>, a metodologia aplicada foi a <i>Lean Software Development.</i> A referida metodologia tem como pilares os seguintes aspectos (Gaete, 2021) :</p>
+<ul class="dash"><li>Entrega de valor ao cliente ;</li><li>Eliminação de desperdícios ;</li><li>Pensamento enxuto ; e</li><li>Melhoria contínua.</li></ul>
+<p>Para o contexto em questão, os questionamentos levantados para se produzir o primeiro protótipo, que levou à primeira solução por meio da programação, foram os seguintes : Qual a origem dos atrasos no abastecimentos de alguns kits de manutenção preventiva ? O que é necessário para solucionar, ao menos, 50% dos danos causados pelos atrasos ? Quais os benefícios primários de se amenizar os atrasos ? Quais podem ser as próximas melhorias ?</p>
+<p>Para complementar o andamento da produção, baseado na metodologia <i>Lean de desenvolvimento,</i> foi confeccionado o seguinte fluxograma da Figura 01. O fluxograma da Figura 01 demonstra a trilha de etapas que foi seguida para o desenvolvimento da primeira funcionalidade do SAMAer, estando em lilás as etapas principais e em verde as sub etapas de cada etapa principal.</p>
+
+<figure><img src="img/samaer-fig01.png" alt="Fluxograma das etapas de desenvolvimento" style="width:100%"><figcaption>Figura 01. Fluxograma das etapas de desenvolvimento</figcaption></figure>
+
+<h2>3. Desenvolvimento</h2>
+<p>Tendo em vista o início dos trabalhos de desenvolvimento, os próximos subtópicos discorreram sobre as etapas destacadas na Figura 01.</p>
+<h3>3.1. Funcionalidade Escolhida</h3>
+<p>Observando a estrutura logística já existente no aeródromo estudado, foi possível aprender como são os procedimentos que um mantenedor precisa se submeter para que haja a aquisição dos materiais necessários, demonstrado na Figura 2 a seguir.</p>
+<figure><img src="img/samaer-fig02.png" alt="Fluxograma das etapas de solicitação de material" style="width:68%"><figcaption>Figura 02. Fluxograma das etapas de solicitação de material</figcaption></figure>
+<p>À medida que foi sendo possível aprender todos os passos dessa cadeia, um dilema se fez notório: assim como demonstrado no fluxograma anterior, após um eventual cancelamento de pedido, o mantenedor que fez a solicitação não recebe notificação ou justificativa do cancelamento. Esta falta de comunicação gera atrasos significativos no andamento das manutenções (Dias, 2004) : a falsa sensação de ter um pedido encaminhado faz com que a atenção do mantenedor possa ser destinada a problemas mais próximos de seu cotidiano. No entanto, com um eventual cancelamento, nada estará sendo feito. Com o passar do tempo, a demanda em questão vai se tornando cada vez mais latente e, quando a falta do material é sentida, o mecânico nota que houve um cancelamento, criando-se um estresse no ambiente de trabalho por diversos aspectos (Dias, 2004), especialmente pelo atraso na conclusão das inspeções e, consequentemente, perda de capacidade operacional.</p>
+<p>Com a repetição frequente desses episódios, a cadência de inspeções preventivas se embaralha e a disponibilidade das aeronaves tende a diminuir (Perote Filho, 2014). Visto que esse problema causa grande efeito ao cerne das operações, a primeira funcionalidade do SAMAer será o disparo semi-automático de notificações de tramitação de pedidos de material, sendo esse o foco do corrente artigo. A Figura 03 mostra a disponibilidade de duas outras empresas aéreas semelhantes e suas disponibilidades nos meses de Setembro e Outubro de 2022, 2023 e 2024, em comparação com a empresa que recebeu o SAMAer. Esse gráfico demonstra os efeitos positivos que o software pôde causar na empresa em azul no gráfico.</p>
+<figure><img src="img/samaer-fig03.png" alt="Gráfico de disponibilidade de 3 companhias em setembro e outubro de 2022, 2023 e 2024" style="width:70%"><figcaption>Figura 03. Comparação de Disponibilidade de 3 Companhias aéreas semelhantes</figcaption></figure>
+<h3>3.2. Lógica e Codificação</h3>
+<p>Visando a busca por efetividade, assim como preconizado pela metodologia <i>Lean</i>(Che Esquerre, 2022)<i>,</i> a forma como o código foi idealizado está demonstrada na Figura 4.</p>
+<p>A Figura 04 discorre sobre o fluxo de funcionamento dos envios de notificações aos mantenedores após a realização das solicitações de material.</p>
+<figure><img src="img/samaer-fig04.png" alt="Fluxograma de funcionamento do software" style="width:100%"><figcaption>Figura 04. Fluxograma de funcionamento do software</figcaption></figure>
+<h3>3.2.1. Banco de dados</h3>
+<p>Devido ao baixo número de pedidos de materiais gerados mensalmente, cerca de 50, de Novembro de 2022 a Outubro de 2024, o uso da ferramenta google de planilhas se mostrou suficiente para receber as demandas primárias vindas dos mantenedores das aeronaves. Foi confeccionado, então, um formulário google com os dados necessários para se iniciar a aquisição objetiva dos materiais, como demonstrado na figura 05 e 06; a planilha serve como <i>database</i> para o software desenvolvido.</p>
+<figure><img src="img/samaer-fig05.png" alt="Formulário de solicitação de material" style="width:45%"><figcaption>Figura 05. Amostra do formulário utilizado para aquisição das demandas de material</figcaption></figure>
+<figure><img src="img/samaer-fig06.png" alt="Planilha que recebe as solicitações de material" style="width:84%"><figcaption>Figura 06. Amostra da planilha que recebe as solicitações de matéria</figcaption></figure>
+<h3>3.2.2. Lógica aplicada</h3>
+<p>A linguagem utilizada para o desenvolvimento do software foi <i>Python</i>. Ao se iniciar o software, os seguintes passos são executados :</p>
+<p>1-É feito login Google na conta Gmail responsável pela gestão do formulário e planilha que recebe os pedidos, via API do Google Drive e Google Sheets ;</p>
+<p>2-Cria-se as variáveis de parâmetro para que seja possível ler os dados da planilha, notando-se que os textos que as variáveis recebem estão na sintaxe da linguagem utilizada nas fórmulas de uma planilha Google e, onde se lê “xxxxxx”, preenche-se com a identidade da planilha, encontrada na barra de endereço do documento.</p>
+<figure>
+<pre class="code">SAMPLE_SPREADSHEET_ID <span class="w">=</span> <span class="s">"xxxxxxxxxxxxxxxxxxxxxx"</span>
+SAMPLE_RANGE_NAME <span class="w">=</span> <span class="s">"2024!R:V"</span>
+SAMPLE_RANGE_NAME_01 <span class="w">=</span> <span class="s">"2024!C:H"</span>
+SAMPLE_RANGE_NAME_02 <span class="w">=</span> <span class="s">"Efetivo Empresa!A:D"</span></pre>
+<figcaption>Código 01. Variáveis com os parâmetros de leitura da planilha</figcaption></figure>
+<ol class="alpha"><li>As variáveis recebem os intervalos utilizados na planilha, descritos em formato <i>String,</i> descritos na mesma sintaxe da pseudo linguagem utilizada na plataforma do <i>Google Sheets;</i></li></ol>
+<p>3-Em seguida, é iniciada a função “Main”, onde a lógica acontecerá;</p>
+<p>4-Através da biblioteca “OS”, o arquivo “token.json” será lido por meio de funções próprias da biblioteca <i>gspread</i>. Vale ressaltar que, tanto o arquivo “token.json” quanto a biblioteca gspread são fornecidos ao se cadastrar na plataforma <i>Google Cloud</i>. No momento que documento “token.json” é criado são solicitados os acessos às API’s do Google Sheets e Google Drive. A leitura do arquivo <i>.json</i> é necessária, de acordo com a documentação da API na plataforma <i>Google Cloud;</i></p>
+<p>5-Ao se ler todos os dados selecionados nas variáveis apresentadas anteriormente, cria-se as variáveis do Código 02, essas armazenam as listas “result_pedidos[‘values’] e result_nome_e_pn[‘values’]. Essas duas variáveis dão as coordenadas de linhas e colunas dentro da planilha Google.</p>
+<figure>
+<pre class="code">    valores <span class="w">=</span> result_pedidos[<span class="s">'values'</span>]
+    nome_e_pn <span class="w">=</span> result_nome_e_pn[<span class="s">'values'</span>]</pre>
+<figcaption>Código 02. Variáveis que carregam as linhas e colunas da planilha.</figcaption></figure>
+<ol class="alpha" start="2"><li>Essas variáveis recebem uma lista de listas cada uma. Cada índice das listas internas carrega uma coluna da planilha, já a lista principal recebe uma linha a cada índice. Por exemplo : se uma tabela tem 3 colunas , “Nome”, “Tamanho” e “Valor”, a lista de listas é construída da seguinte forma : Tabela = [[Nome_linha_1,Tamanho_linha_1, Valor_linha_1], [Nome_linha_2,Tamanho_linha_2, Valor_linha_2], ...]</li></ol>
+<p>6-Após a criação das listas, inicia-se o uso das funções nativas do software, sem importação de bibliotecas externas. As funções mais relevantes são as seguintes :</p>
+<ol class="alpha">
+<li><b>comparar_todas_celulas_com_arquivo_e_manda_email :</b> Essa função compara os <i>Status de cada pedido na</i> planilha <i>Google</i> com um arquivo .csv gerado com os Status dessa mesma planilha, mas do dia anterior;</li>
+<li><b>cria_ou_seleciona_pasta :</b> Essa função cria uma pasta ou apenas indica o endereço da pasta já existente, para armazenar os registros de status dos últimos 31 dias em arquivos .csv</li>
+<li><b>retorna_o_status_do_csv :</b> Essa função é uma função auxiliar para fazer a varredura nos arquivos .csv e retornar cada <i>Status</i> de pedido ;</li>
+<li><b>criar_arquivo_csv :</b> Essa função é responsável por criar o registro de Status do dia, havendo um limite de 31 registros. Caso ultrapasse 31 registros, o último registro vai sobrescrever o mais antigo;</li>
+<li><b>enviar_email_pedido_gerado :</b> Essa função tem os gatilhos necessários para disparar um e-mail cada um novo pedido seja gerado ;</li>
+<li><b>enviar_email_status :</b> Essa função tem os gatilhos necessários para disparar uma e-mail quando o <i>Status</i> de um pedido já existente for alterado ;</li>
+</ol>
+<p class="noind">Desta forma, o resumo final da lógica é a seguinte :</p>
+<ol class="alpha tight">
+<li>Início da execução do software;</li>
+<li>Login da conta Google via <u>API Key</u> ;</li>
+<li>Uma leitura do banco de dados é feita para se captar os Status dos pedidos de material solicitados ;</li>
+<li>Uma função de comparação de Status é chamada : essa função compara os pedidos da Planilha Google com os pedidos de um registro dos pedidos do dia anterior, verificando se houve mudança ;</li>
+<li>Caso tenha havido mudança, função de envio de e-mail são executadas para gerar a notificação necessária ao usuário</li>
+<li>Caso não tenha havido mudança, nada acontece</li>
+<li>Por fim, um registro dos <i>Status</i> atuais são gerados em arquivo “.csv” e armazenados, para poderem ser usados como comparativos da próxima execução.</li>
+</ol>
+<h3>3.3. Testes isolado</h3>
+<p>Para que fosse possível testar o SAMAer de forma isolada, foram preenchidos alguns formulários com todos os campos usando o texto “Testes”, sendo gerado um número de pedido fora de qualquer contexto de manutenção. A partir desse pedido, foram feitas algumas adaptações nos códigos para que fosse possível testar apenas a mudança de <i>status</i> do pedido. A seguir, na Figura 07, foi demonstrado o modelo de e-mail formulado para ser enviado ao requerente quando houver a tramitação do pedido realizado pelo mecânico. A figura 07 se inicia com a declaração da função “enviar_email_status”, que envia uma notificação quando o status de um pedido de material se altera. Em seguida, é construído o corpo do texto com os índices das listas recebidas nos parâmetros da função. Por fim, declaram-se as variáveis e funções necessárias para o disparo do email já formatado.</p>
+<figure><img src="img/samaer-fig07.png" alt="Código que formata o e-mail enviado" style="width:100%"><figcaption>Figura 07. Código que formata o e-mail enviado</figcaption></figure>
+<h3>3.4.Testes em Operação</h3>
+<p>Após a aprovação dos testes isolados, o passo seguinte foi colocar o software à prova com pedidos reais recebidos no decorrer dos dias. Durante o período de 01/09/2024 e 01/10/2024, foram recebidos 62 pedidos via formulário. Todos os pedidos foram submetidos ao uso do software como forma exclusiva de controle de <i>Status</i>, sem interferência humana.</p>
+<p>Mesmo com um número de pedidos 248% maior que o mesmo período do ano anterior (2023), o índice de erros nesse primeiro mês de teste foi de apenas 3%, 2 pedidos. Esses 2 pedidos apresentaram uma característica em comum, que ocasionou a falha do software : diferenciação de caracteres maiúsculos e minúsculos em seus campos de texto. Para que fosse resolvido esse problema, foi necessário apenas um tratamento de dados no momento das comparações entre Status, neste caso, o uso das funções nativas de Python : “.lower()” e “.upper()”.</p>
+<p>Após esse pequeno ajuste de leitura de dados, ainda no mês de Setembro, o índice de acertos saltou para 100%. Importante salientar que foi necessário depurar os resultados do código à medida que esse foi sendo desenvolvido, ou seja, pequenas amostras dos resultados precisavam ser coletadas em cada fração do Script para se ter noção de erros e acerto de forma localizada (Binotto, Rosane, 2023). A depuração do código contou com os seguintes dados nas impressões : número de pedido na planilha e no arquivo .csv, nome do mantenedor, informações técnicas do pedido, status da planilha e status do arquivo .csv e um contator; tudo isso está descrito na Figura 08 a seguir.</p>
+<figure><img src="img/samaer-fig08.png" alt="Saída impressa para depuração" style="width:76%"><figcaption>Figura 08. Output impresso para depuração de eventuais Bugs</figcaption></figure>
+<h3>3.5. Aplicação final</h3>
+<p>Após toda a etapa de desenvolvimento, baseado na metodologia <i>Lean de Software Development (</i>Gaete, 2021<i>),</i> testes em situação isolada e testes em produção, o software passou por uma avaliação dos gestores da linha de manutenção aeronáutica e recebeu aprovação unânime dos 3 gestores com maiores cargos do setor operacional.</p>
+<p>Atualamente, já com 2 meses de aplicação no SAMAer, o software tem correspondido à altura, deixando alguns questionamentos sobre as futuras funcionalidades que devem ser implementadas para aplicação dos bons resultados.</p>
+<h3>3.6. Trabalhos futuros</h3>
+<p class="noind" style="padding-left:1.27cm">Algumas demandas já foram analisadas pela chefia e entraram em fila de desenvolvimento:</p>
+<ul class="dash">
+<li>Criação de um arquivo executável, para que o <b>SAMAer</b> possa ser utilizado de qualquer máquina ;</li>
+<li>Criação de uma interface de usuário ;</li>
+<li>Implementação em nuvem da aplicação ;</li>
+<li>Migração do <i>Data Base</i> para alguma plataforma como a <i>MYSQL</i></li>
+<li>Levantamento de demandas freqûentes de materiais para que se possa gerar pedidos frequentes por meio de linhas de código; e</li>
+<li>Criação de formulário próprio, visando não ser mais necessário o <i>Google Forms</i>. Essa medida busca resguardar alguns dados sensíveis à linha de manutenção.</li>
+</ul>
+<h3>3.7. Resultados</h3>
+<p>Levando em consideração o início dos testes isolados, foi possível verificar um ganho expressivo no tempo de resposta do mantenedor frente aos reveses relacionados ao abastecimento de materiais aeronáuticos. A exemplo da mudança positiva de contexto, há duas imagens de alto contraste :</p>
+<p>Na Figura 09, trata-se de um pedido material relacionado à fonia de uma aeronave; esse pedido foi realizado, inicialmente no dia 11 de Janeiro de 2024, mas, devido ao cancelamento inadvertido da solicitação, o mantenedor não recebeu o produto em tempo e necessitou realizar um procedimento de canibalização (prática de retirar materiais de outras aeronaves para a conclusão de alguma prioridade). No dia 17 de Julho, foi gerada uma nova solicitação, visando solucionar a consequência dessa canibalização; e</p>
+<p>Na Figura 10, trata-se de um pedido material relacionado ao trem de pouso de uma aeronave; esse pedido foi realizado, inicialmente no dia 30 de Setembro de 2024 e, devido à pronta notificação do cancelamento enviada ao mantenedor via <b><i>SAMAer,</i></b> a reformulação da solicitação foi feita no mesmo dia.</p>
+<figure><img src="img/samaer-fig09.png" alt="Exemplo de resposta tardia do mantenedor" style="width:98%"><figcaption>Figura 09. Exemplo de resposta tardia do mantenedor.</figcaption></figure>
+<figure><img src="img/samaer-fig10.png" alt="Exemplo de resposta em tempo hábil" style="width:98%"><figcaption>Figura 10. Exemplo de resposta em tempo hábil.</figcaption></figure>
+<p>Por mais que os dois casos apresentados sejam exemplos ideais dos efeitos negativos e positivos da influência do SAMAer pode desempenhar, a média de tempo de resposta aos cancelamentos inadvertidos das solicitações passou a tomar, em média, apenas 2 dias úteis. Anteriormente, a margem de tempo que se despendia para corrigir um pedido cancelado era dilatada, podendo levar de alguns dias a alguns meses, como demonstrado nas imagens anteriores.</p>
+<p>Foram notórios os benefícios gerados pela utilização da metodologia Lean de Desenvolvimento de Software : Os 3 primeiros pilares da metodologia puderam ser seguidos sem grandes reveses (Gaete, 2021). O software pôde entregar valor ao cliente que, nesse caso, é a chefia da manutenção e os mantenedores da empresa aérea, facilitando o trânsito de informações (Viana, Júlia, 2019); foi possível eliminar o desperdício de tempo gerado nas repetidas verificações descentralizadas dos <i>Status</i> dos pedidos, além de amenizar os erros humanos; por fim, foi possível desenvolver o software de forma enxuta e objetiva, focando no efeito negativo que assolava a linha de manutenção.</p>
+<p>Como ponto negativo do desenvolvimento do SAMAer, após o lançamento da primeira versão, há a manutenção ainda complexa, sendo necessárias edições diretas nas linhas de código. Para que seja possível manusear o sistema ou consertar qualquer <i>Bug,</i> não havendo formas amigáveis ao usuário sem conhecimento específico de programação. Outro ponto negativo da versão atual é que a execução do programa necessita de iniciativa diária do usuário, não sendo executado automaticamente, e sim de forma semi automática.</p>
+<p>Finalmente, o resultado direto na disponibilidade das aeronaves pôde ser expressado em menos de 2 meses de aplicação, demonstrando crescimento na quantidade de aeronaves disponíveis na rotina operacional da companhia (Figura 03). Fazendo uma leitura atenciosa ao gráfico da Figura 03, nota-se que a empresa vinha tendo uma diminuição de disponibilidade nos meses de Setembro e Outubro dos anos anteriores, fruto da canibalização de peças, mas, após a aplicação do software em questão, houve a recuperação de pontos percentuais entre o mês de Setembro de 2024 e Outubro de 2024. Essa recuperação manteve a empresa, descrita nas barras azuis do gráfico, como a de maior disponibilidade média nos últimos 3 anos, evitando a perda do destaque. A disponibilidade média da primeira empresa está em 42.76%, a empresa B tem 30,06% e a empresa C tem 32,79% de disponibilidade média nos anos de 2022, 2023 e 2024.</p>
+
+<h2>4. Conclusão</h2>
+<p>Inicialmente, esse artigo se propôs a explicar a criação de um software destinado a sanar óbices logísticos em uma empresa aérea, despendendo o mínimo de recursos possíveis. No decorrer dos estudos e produção textual, foi demonstrado o uso da Metodologia Lean no desenvolvimento do software e seus benefícios(Gaete, 2021); concomitantemente, foram levantados dados e casos dos malefícios das falhas de comunicação entre os mantenedores e o órgão central de compra de material aeronáutico; assim como foi demonstrado o cerne da lógica utilizada no desenvolvimento da aplicação.</p>
+<p>As ressalvas que se mantiveram foram relacionadas às limitações claras de usabilidade, frente à experiência do usuário, e ao estágio básico de usabilidade, sendo possível executar a aplicação apenas via linha de código.</p>
+<p>No entanto, ao final de 45 dias contínuos de aplicação, mesmo com limitações, a defasagem de comunicação diminuiu, gerando ganhos que ultrapassam milhares de pontos percentuais no tempo estimado de resposta dos mantenedores aos cancelamentos inadvertidos dos pedidos. O ganho financeiro ainda não pode ser estimado, devido ao curto período de aplicação, mas os efeitos relacionados à disponibilidade das aeronaves já podem ser verificados nas manutenções de curto prazo, que ocorreram nos meses de Setembro e Outubro de 2024.</p>
+
+<div class="refs">
+<h2>Referências</h2>
+<p>BINOTTO, Rosane Rossato; MALTEMPI, Marcus Vinicius; DA SILVA, Rogério Aparecido Batista. Potencialidades da programação em python para o desenvolvimento do pensamento criativo em matemática. <b>Zetetike</b>, v. 31, p. e023015-e023015, 2023.</p>
+<p>CHE ESQUERRE, Alfredo Arturo; CLAVIJO COLONA, Jordi Edilberto. Desarrollo de software basado en Lean Software Development y Scrum para la gestión de empleabilidad de personal en el sector minero, 2020.</p>
+<p>DIAS, CBPA et al. Ruídos na comunicação entre a contabilidade e os seus usuários. In: Congresso USP de Controladoria e Contabilidade. 2004.</p>
+<p>GAETE, José et al. Enfoque de aplicación ágil con Scrum, Lean y Kanban. Ingeniare. Revista chilena de ingeniería, v. 29, n. 1, p. 141-157, 2021.</p>
+<p>PEROTE FILHO, José Albery. Proposta de modelo de previsão de custos de reparo em um serviço de disponibilidade de componentes de aeronaves. 2014.</p>
+<p>RIBEIRO, Cássio Garcia. Desenvolvimento tecnológico nacional: o caso KC-390. 2017.</p>
+<p>VIANA, Julia Dagostin. Gestão de estoques e políticas de compras: um estudo aplicado em uma loja de calçados.</p>
+</div>
+
+</body>
+</html>

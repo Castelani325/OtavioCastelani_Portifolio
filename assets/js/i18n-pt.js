@@ -141,6 +141,8 @@ window.I18N_PT = {
   'lnk.case': 'Estudo de caso (PDF)',
   'doc.bazar': 'assets/docs/bazar-da-vila-case-study-pt.pdf',
   'doc.raiz': 'assets/docs/sistema-raiz-case-study-pt.pdf',
+  'doc.samaer': 'assets/docs/samaer-article-pt.pdf',
+  'lnk.article': 'Ler o artigo (PDF)',
 
   'm2.status': 'Piloto',
   'm2.pitch': 'IA generativa privada para uma fábrica, nas próprias GPUs.',

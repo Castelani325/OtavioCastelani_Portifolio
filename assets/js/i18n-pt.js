@@ -142,6 +142,7 @@ window.I18N_PT = {
   'doc.bazar': 'assets/docs/bazar-da-vila-case-study-pt.pdf',
   'doc.raiz': 'assets/docs/sistema-raiz-case-study-pt.pdf',
   'doc.samaer': 'assets/docs/samaer-article-pt.pdf',
+  'doc.resume': 'assets/docs/Otavio_Castelani_Curriculo_PT.pdf',
   'lnk.article': 'Ler o artigo (PDF)',
 
   'm2.status': 'Piloto',
@@ -223,7 +224,7 @@ window.I18N_PT = {
   'c.connect': 'Conectar',
   'c.code': 'Ver o código',
   'c.cvk': 'Currículo',
-  'c.cvv': 'Inglês · PDF',
+  'c.cvv': 'Uma página · PDF',
   'c.cv': 'Baixar',
   'f.built': 'sem rastreadores, sem cookies',
 

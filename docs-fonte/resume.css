@@ -1,0 +1,45 @@
+/* Currículo de uma página (EN e PT). Coluna única, texto real: leitores de ATS leem na ordem. */
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+
+:root { --ink: #1C2430; --text: #2F3946; --soft: #5B6573; --acc: #1F4E79; --rule: #C9D3DE; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Inter", Arial, sans-serif; font-size: 8.6pt; line-height: 1.33; color: var(--text);
+  font-variant-ligatures: none; font-variant-numeric: lining-nums;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 11.5mm 14mm 10mm; overflow: hidden; background: #fff; }
+
+header { border-bottom: 1.6pt solid var(--acc); padding-bottom: 2.6mm; margin-bottom: 2.4mm; }
+h1 { margin: 0; font-size: 21pt; line-height: 1.05; font-weight: 750; letter-spacing: 0.06em; color: var(--ink); }
+.role { margin: 1.1mm 0 1.3mm; font-size: 10.2pt; font-weight: 600; color: var(--acc); }
+.contact { margin: 0; font-size: 8.3pt; color: var(--soft); }
+.contact span { white-space: nowrap; }
+.contact span + span::before { content: "·"; margin: 0 0.55em; color: var(--rule); }
+a { color: inherit; text-decoration: none; }
+
+h2 { margin: 3.1mm 0 1.4mm; padding-bottom: 0.7mm; border-bottom: 0.6pt solid var(--rule);
+  font-size: 8.6pt; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc); }
+p { margin: 0; }
+b, strong { font-weight: 650; color: var(--ink); }
+
+.skills { display: grid; grid-template-columns: 33mm 1fr; column-gap: 3mm; row-gap: 0.55mm; }
+.skills dt { font-weight: 650; color: var(--ink); }
+.skills dd { margin: 0; }
+
+.job { margin-top: 1.9mm; }
+.job:first-of-type { margin-top: 0; }
+.job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.job__title { font-weight: 700; color: var(--ink); font-size: 9.2pt; }
+.job__title em { font-style: normal; font-weight: 500; color: var(--text); }
+.job__when { flex: none; font-size: 8.3pt; color: var(--soft); }
+.job__org { font-size: 8.4pt; color: var(--soft); margin-top: 0.2mm; }
+.role-sub { margin-top: 1.2mm; }
+
+ul { margin: 0.8mm 0 0; padding: 0 0 0 3.6mm; }
+li { margin: 0 0 0.55mm; padding-left: 0.4mm; }
+li::marker { color: var(--acc); font-size: 0.9em; }
+.stack { display: block; margin-top: 0.35mm; font-size: 8.1pt; color: var(--soft); }
+
+.row { display: flex; justify-content: space-between; gap: 4mm; }
+.inline-list span + span::before { content: "·"; margin: 0 0.5em; color: var(--soft); }

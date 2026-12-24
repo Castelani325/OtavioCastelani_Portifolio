@@ -68,7 +68,8 @@
     "linkedin": "https://www.linkedin.com/in/otaviocastelani",
     "github": "https://github.com/Castelani325",
     "curriculo_en_publico": "assets/docs/Otavio_Castelani_Resume_EN.pdf",
-    "observacao_curriculo": "Cópia do currículo EN sem o telefone (removido de verdade do PDF). E-mail, LinkedIn e GitHub mantidos."
+    "curriculo_pt_publico": "assets/docs/Otavio_Castelani_Curriculo_PT.pdf",
+    "observacao_curriculo": "Currículo de uma página em EN e PT, gerado de docs-fonte/ (24/12/2026). Sem telefone; e-mail, site, LinkedIn e GitHub. O botão do site abre o idioma da página."
   },
   "trajetoria": [
     {

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og-image (1200×630)</title>
+<!-- Fonte da imagem de prévia do link (assets/img/og-image.png). Gerar: node scripts/gerar-imagem-og.mjs -->
+<style>
+@font-face { font-family: "Barlow"; src: url("../../assets/fonts/barlow-400-latin.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Barlow Condensed"; src: url("../../assets/fonts/barlow-condensed-800-latin.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Caveat Brush"; src: url("../../assets/fonts/caveat-brush-400-latin.woff2") format("woff2"); font-weight: 400; }
+:root { --navy: #0b2b4c; --navy-3: #061a30; --yellow: #ffc61a; --orange: #ff6b1a; --white: #eef4f9; --soft: #a9c1d9; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { position: relative; background-color: var(--navy); color: var(--white); font-family: "Barlow", sans-serif;
+  background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 80px 80px; background-position: -1px -1px; }
+.crop { position: absolute; width: 40px; height: 40px; border: 0 solid var(--yellow); }
+.crop.tl { top: 24px; left: 24px; border-top-width: 3px; border-left-width: 3px; }
+.crop.tr { top: 24px; right: 24px; border-top-width: 3px; border-right-width: 3px; }
+.crop.bl { bottom: 24px; left: 24px; border-bottom-width: 3px; border-left-width: 3px; }
+.crop.br { bottom: 24px; right: 24px; border-bottom-width: 3px; border-right-width: 3px; }
+.kicker { position: absolute; top: 66px; left: 70px; font: 600 18px/1 "IBM Plex Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
+.kicker span { color: var(--soft); text-transform: none; letter-spacing: 0.06em; }
+h1 { position: absolute; top: 104px; left: 68px; width: 620px; font: 800 60px/0.95 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.005em; color: var(--white); }
+.hand { position: absolute; top: 356px; left: 70px; font: 30px/1 "Caveat Brush", cursive; color: var(--yellow); transform: rotate(-1.5deg); transform-origin: left center; }
+.polaroid { position: absolute; top: 66px; left: 724px; width: 420px; background: #f4f7f9; padding: 9px 9px 4px; box-shadow: 8px 8px 0 var(--navy-3); transform: rotate(1.5deg); }
+.polaroid svg { display: block; width: 100%; height: auto; aspect-ratio: 480 / 300; background: #0f3a63; }
+.polaroid p { font: 26px/1.1 "Caveat Brush", cursive; color: var(--navy); text-align: center; margin: 4px 0 2px; }
+.hud__grid path { stroke: rgba(255,255,255,0.08); stroke-width: 1; fill: none; }
+.hud__hline { stroke: rgba(255,255,255,0.35); stroke-width: 1.5; }
+.hud__runway { fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 1.5; }
+.hud__status { display: none; }
+.hud__traces2 path { fill: none; stroke: rgba(255,198,26,0.35); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.hud__via { fill: #0f3a63; stroke: rgba(255,198,26,0.6); stroke-width: 2.5; }
+.hud__flight { fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; }
+.hud__trace { fill: none; stroke: var(--yellow); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.wp path, .wp circle { fill: var(--yellow); stroke: var(--yellow); stroke-width: 2.5; }
+.wp text { font: 600 16px "IBM Plex Mono", monospace; fill: #fff; }
+.hud__chip rect { fill: var(--navy); stroke: var(--yellow); stroke-width: 2.5; }
+.hud__pins { stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; }
+.hud__chip-k { font: 600 13px "IBM Plex Mono", monospace; fill: var(--soft); letter-spacing: 0.12em; }
+.hud__chip-v { font: 800 26px "Barlow Condensed", sans-serif; fill: #fff; letter-spacing: 0.04em; }
+.hud__led { fill: var(--orange); }
+.hud__plane { fill: #fff; }
+.stats { position: absolute; left: 70px; right: 70px; top: 446px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.stat { border-top: 4px solid var(--yellow); padding-top: 18px; }
+.stat b { font: 800 60px/0.9 "Barlow Condensed", sans-serif; color: var(--white); }
+.stat b small { font-size: 28px; color: var(--soft); text-transform: uppercase; margin-left: 8px; letter-spacing: 0.01em; }
+.stat p { margin-top: 10px; font: 400 20px/1.25 "Barlow", sans-serif; color: var(--soft); }
+</style>
+</head>
+<body>
+<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+<p class="kicker">Otávio Castelani · <span>otaviocastelani.com.br</span></p>
+<h1>Full-stack engineer, trained where a loose bolt grounds the aircraft.</h1>
+<p class="hand">from Black Hawk rotors to production code</p>
+<div class="polaroid">
+<svg class="hud__svg" viewBox="0 0 480 300" >
+            <g class="hud__grid" aria-hidden="true"><path d="M0 60H480M0 120H480M0 180H480M0 240H480M80 0V300M160 0V300M240 0V300M320 0V300M400 0V300"/></g>
+            <g class="hud__horizon" aria-hidden="true">
+              <path class="hud__hline" d="M0 210H480"/>
+              <path class="hud__runway" d="M12 268L60 232M60 268L76 232M108 268L92 232"/>
+            </g>
+            <text x="20" y="32" class="hud__status" id="hud-status">STATUS · LIVE IN PRODUCTION</text>
+            <g class="hud__traces2" aria-hidden="true">
+              <path id="hud-trace2" d="M250 118L274 142H340L352 130H372"/>
+              <path id="hud-trace3" d="M414 58V36H446"/>
+              <circle class="hud__via" cx="446" cy="36" r="4"/>
+              <circle class="hud__via" cx="274" cy="142" r="3.5"/>
+            </g>
+            <path id="hud-flight" class="hud__flight" d="M36 250C90 250 112 226 140 196C168 166 200 124 250 118"/>
+            <path id="hud-trace" class="hud__trace" d="M250 118H292L316 94H372"/>
+            <g class="hud__wps">
+              <g class="wp is-on"><path d="M36 243l7 7-7 7-7-7z"/><text x="36" y="284" text-anchor="middle">IDEA</text></g>
+              <g class="wp is-on"><circle cx="140" cy="196" r="5"/><text x="152" y="216">PLAN</text></g>
+              <g class="wp is-on"><circle cx="250" cy="118" r="5"/><text x="250" y="100" text-anchor="middle">BUILD</text></g>
+              <g class="wp is-on"><circle cx="334" cy="94" r="5"/><text x="334" y="78" text-anchor="middle">SHIP</text></g>
+            </g>
+            <g class="hud__chip is-on" id="hud-chip">
+              <path class="hud__pins" d="M364 72h8M364 94h8M364 116h8M364 138h8M456 72h8M456 94h8M456 116h8M456 138h8M390 50v8M414 50v8M438 50v8M390 158v8M414 158v8M438 158v8"/>
+              <rect x="372" y="58" width="84" height="100" rx="8"/>
+              <text x="414" y="88" text-anchor="middle" class="hud__chip-k">PROD</text>
+              <text x="414" y="114" text-anchor="middle" class="hud__chip-v">LIVE</text>
+              <circle class="hud__led" cx="414" cy="134" r="5"/>
+            </g>
+            <g id="hud-plane" class="hud__plane" transform="translate(250 118) rotate(-7)">
+              <path d="M11 0L-2-2.4-5-10h-3.4l1.6 7.6-6 .8-2.6-3.6h-2.4l1.2 5.2-1.2 5.2h2.4l2.6-3.6 6 .8L-8.4 10H-5l3-7.6z"/>
+            </g></animateMotion></circle></animateMotion></circle>
+          </svg>
+<p>flight path → circuit → live</p>
+</div>
+<div class="stats">
+  <div class="stat"><b>7<small>years</small></b><p>in the Brazilian Air Force, five of them on Black Hawks</p></div>
+  <div class="stat"><b>2<small>business days</small></b><p>to fix a cancelled parts order, down from months</p></div>
+  <div class="stat"><b>2<small>products</small></b><p>of my own, live in production</p></div>
+</div>
+</body>
+</html>

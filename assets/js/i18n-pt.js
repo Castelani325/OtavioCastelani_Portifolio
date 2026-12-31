@@ -2,8 +2,8 @@
    Cada chave corresponde a um atributo data-i18n ou data-i18n-attr do index.html.
    scripts/verificar.mjs avisa se faltar alguma chave. */
 window.I18N_PT = {
-  'meta.title': 'Otávio Castelani — Sou um solucionador de problemas',
-  'meta.desc': 'Engenheiro de software full stack. Sete anos na Força Aérea Brasileira, cinco deles no esquadrão de Black Hawk, depois software para o chão de fábrica e produtos próprios.',
+  'meta.title': 'Otávio Castelani — Engenheiro de Software Full Stack',
+  'meta.desc': 'Construo e opero software de ponta a ponta: C#/.NET, Flutter, PostgreSQL, Docker. Dois produtos no ar, feitos sozinho. Antes, sete anos na Força Aérea Brasileira, cinco com Black Hawks.',
 
   'a11y.skip': 'Pular para o conteúdo',
   'a11y.home': 'Otávio Castelani — voltar ao topo',
@@ -18,7 +18,7 @@ window.I18N_PT = {
   'cta.long': 'Minha porta está sempre aberta',
 
   'hero.role': 'Engenheiro de software full stack',
-  'hero.title': 'Sou um solucionador de problemas.',
+  'hero.title': 'Engenheiro full stack, formado onde um parafuso solto deixa a aeronave no chão.',
   'hero.hand': 'dos rotores do Black Hawk ao código em produção',
   'hero.cta2': 'Ver o trabalho',
   'hud.title': 'Da ideia à produção',
@@ -221,7 +221,13 @@ window.I18N_PT = {
   'c.title': 'Minha porta está sempre aberta.',
   'c.hand': 'uma vaga, um projeto ou só para trocar ideias',
   'c.mailto': 'mailto:otavio.castelani@gmail.com?subject=Oi%20Ot%C3%A1vio',
-  'c.write': 'Escrever',
+  'c.write': 'Enviar e-mail',
+  'c.b1.k': 'O que busco',
+  'c.b1.v': 'Vagas de engenheiro de software full stack. Remoto para qualquer país; híbrido ou presencial na União Europeia.',
+  'c.b2.k': 'Fuso horário',
+  'c.b2.v': 'Canoas, Brasil · UTC−3. Coincide com o horário comercial dos EUA, e ajusto meu dia para coincidir com times europeus.',
+  'c.b3.k': 'Como me contratar',
+  'c.b3.v': 'CLT, PJ/contractor ou por plataforma de contratação. Cidadão europeu, com autorização para trabalhar na UE.',
   'c.copy': 'Copiar',
   'c.copied': 'Copiado!',
   'c.copyaria': 'Copiar o endereço de e-mail',

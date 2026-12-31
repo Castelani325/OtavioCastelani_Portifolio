@@ -40,10 +40,12 @@ assets/img/             favicon, Apple icon, social preview (og-image.png, 1200�
 assets/img/fotos/       photos as WebP (240–1600 px), stripped of metadata
 assets/img/stack/       technology icons
 assets/docs/            résumé and case studies (PDF, EN and PT; the button opens the page's language)
-docs-fonte/             HTML sources of the PDFs (case studies in English, SAMAer article in EN and PT), with fonts and images (not published)
+docs-fonte/             HTML sources of the PDFs (case studies in English, SAMAer article in EN and PT, résumé in EN and PT), with fonts and images (not published)
+docs-fonte/og/          HTML source of the link-preview image (og-image.png)
 dados/                  source of truth for every number on the page (not published)
 scripts/verificar.mjs   consistency and privacy checks (see below)
 scripts/gerar-pdfs.mjs  prints docs-fonte/*.html to assets/docs/*.pdf with headless Edge or Chrome
+scripts/gerar-imagem-og.mjs  renders docs-fonte/og/og-image.html to assets/img/og-image.png (1200×630)
 scripts/publicar.mjs    builds dist/ (index.html, robots.txt, sitemap.xml and assets/ only) and fills in __SITE_URL__
 scripts/deploy-vps.sh   ships dist/ to the server and restarts the container
 Dockerfile, docker-compose.yml, deploy/nginx.conf, .dockerignore   the container

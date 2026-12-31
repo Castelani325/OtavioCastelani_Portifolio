@@ -273,34 +273,6 @@
     new IntersectionObserver(function (e) { contactOn = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(contact);
   })();
 
-  /* ------------------------- popover: alternativa para navegadores antigos */
-  var nativePopover = typeof HTMLElement !== 'undefined' && Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
-  if (!nativePopover) {
-    html.classList.add('no-popover');
-    var openEl = null, lastTrigger = null;
-    var close = function (p) {
-      p.classList.remove('is-open');
-      if (openEl === p) openEl = null;
-      if (lastTrigger) lastTrigger.focus();
-    };
-    document.addEventListener('click', function (e) {
-      var trg = e.target.closest ? e.target.closest('[popovertarget]') : null;
-      if (trg) {
-        var p = document.getElementById(trg.getAttribute('popovertarget'));
-        if (!p) return;
-        e.preventDefault();
-        var hide = trg.getAttribute('popovertargetaction') === 'hide' || p.classList.contains('is-open');
-        if (openEl && openEl !== p) close(openEl);
-        if (hide) { close(p); return; }
-        lastTrigger = trg; p.classList.add('is-open'); openEl = p;
-        p.setAttribute('tabindex', '-1'); p.focus();
-        return;
-      }
-      if (openEl && !openEl.contains(e.target)) close(openEl);
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openEl) close(openEl); });
-  }
-
   /* ------------------------------- copiar e-mail (com alternativa em HTTP) */
   var copyStatus = $('#copy-status');
   $$('[data-copy]').forEach(function (btn) {

@@ -41,14 +41,111 @@
       "metricas": [
         {
           "id": "bazar.dias_ate_producao",
-          "valor": 28,
+          "valor": 4,
           "casas_decimais": 0,
           "rotulo": {
             "en": "days from first commit to production, solo",
             "pt": "dias do primeiro commit à produção, sozinho"
           },
+          "tipo": "informado",
+          "fonte": "Primeiro commit em 29/10/2026 (git log --reverse); primeiro uso em produção em 02/11/2026, pelo próprio autor, com usuários orgânicos já na primeira semana (informado pelo autor em 31/12/2026). Antes a página exibia 28, que é o intervalo do 1º ao último commit documentado (bazar.dias_desenvolvimento)."
+        },
+        {
+          "id": "bazar.dias_desenvolvimento",
+          "valor": 28,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "days from first to last commit in the documented period",
+            "pt": "dias do primeiro ao último commit no período documentado"
+          },
           "tipo": "verificado",
           "fonte": "git log --reverse (29/10 a 25/11/2026)"
+        },
+        {
+          "id": "bazar.vendido_mil_reais",
+          "valor": 23,
+          "casas_decimais": 0,
+          "prefixo": "R$",
+          "unidade": "mil (exibido como R$ 23k+ / R$ 23 mil+)",
+          "rotulo": {
+            "en": "sold by families through the platform since launch",
+            "pt": "vendidos pelas famílias na plataforma desde o lançamento"
+          },
+          "contexto": "Valor das vendas entre famílias e compradores; não é receita do autor. A receita vem de planos opcionais e de participação nas transações.",
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.itens_vendidos",
+          "valor": 287,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "items sold since launch",
+            "pt": "itens vendidos desde o lançamento"
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.crescimento_vendas",
+          "valor": 3.5,
+          "casas_decimais": 1,
+          "unidade": "×",
+          "rotulo": {
+            "en": "more sales in week 4 than in week 1",
+            "pt": "mais vendas na 4ª semana que na 1ª"
+          },
+          "formula": {
+            "en": "96 ÷ 27 = 3.56, shown as 3.5× (rounded down, as in the author’s post).",
+            "pt": "96 ÷ 27 = 3,56, exibido como 3,5× (arredondado para baixo, como no post do autor)."
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.vendas_semana1",
+          "valor": 27,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "sales in the first week",
+            "pt": "vendas na primeira semana"
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.vendas_semana4",
+          "valor": 96,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "sales in the fourth week",
+            "pt": "vendas na quarta semana"
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.bazares",
+          "valor": 21,
+          "casas_decimais": 0,
+          "rotulo": {
+            "en": "family bazaars since launch",
+            "pt": "bazares de famílias desde o lançamento"
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
+        },
+        {
+          "id": "bazar.pageviews_mil",
+          "valor": 24,
+          "casas_decimais": 0,
+          "unidade": "mil (exibido como 24k+ / 24 mil+)",
+          "rotulo": {
+            "en": "thousand catalog page views since launch",
+            "pt": "mil visualizações dos catálogos desde o lançamento"
+          },
+          "tipo": "informado",
+          "fonte": "Banco de produção (consulta do autor); post \"1 mês no ar\" (02/11 a 02/12/2026). Informado pelo autor em 31/12/2026. O valor atual é maior, por isso aparece com \"+\"."
         },
         {
           "id": "bazar.commits",

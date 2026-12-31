@@ -663,24 +663,34 @@
             </header>
             <div class="mission__stats">
               <div class="stat">
-                <p class="stat__v"><span class="num" data-metric="bazar.dias_ate_producao" data-value="28" data-tipo="verificado" data-count>28</span></p>
+                <p class="stat__v">R$&nbsp;<span class="num" data-metric="bazar.vendido_mil_reais" data-value="23" data-tipo="informado" data-count>23</span><span data-i18n="u.kplus">k+</span></p>
+                <p class="stat__l"><span data-i18n="m1.s5">sold by families through the platform since launch</span></p>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.itens_vendidos" data-value="287" data-tipo="informado" data-count>287</span>+</p>
+                <p class="stat__l"><span data-i18n="m1.s6">items sold since launch</span></p>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.crescimento_vendas" data-value="3.5" data-decimals="1" data-tipo="informado" data-count>3.5</span>×</p>
+                <p class="stat__l"><span data-i18n="m1.s7">more sales in week 4 than in week 1</span> (<span class="num" data-metric="bazar.vendas_semana1" data-value="27" data-tipo="informado">27</span> → <span class="num" data-metric="bazar.vendas_semana4" data-value="96" data-tipo="informado">96</span>)</p>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.bazares" data-value="21" data-tipo="informado" data-count>21</span>+</p>
+                <p class="stat__l"><span data-i18n="m1.s8a">family bazaars, and</span> <span class="num" data-metric="bazar.pageviews_mil" data-value="24" data-tipo="informado">24</span><span data-i18n="u.kplus">k+</span> <span data-i18n="m1.s8b">catalog page views</span></p>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.dias_ate_producao" data-value="4" data-tipo="informado" data-count>4</span></p>
                 <p class="stat__l"><span data-i18n="m1.s1">days from first commit to production, solo</span></p>
-                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
               </div>
               <div class="stat">
                 <p class="stat__v"><span class="num" data-metric="bazar.testes_servidor" data-value="694" data-tipo="verificado" data-count>694</span></p>
                 <p class="stat__l"><span data-i18n="m1.s3a">server tests on real PostgreSQL, plus</span> <span class="num" data-metric="bazar.testes_app" data-value="221" data-tipo="verificado">221</span> <span data-i18n="m1.s3b">in the app</span></p>
                 <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
-              </div>
-              <div class="stat">
-                <p class="stat__v"><span class="num" data-metric="bazar.servicos_expostos" data-value="1" data-tipo="verificado">1</span><span class="stat__u">/ <span class="num" data-metric="bazar.containers" data-value="6" data-tipo="verificado">6</span></span></p>
-                <p class="stat__l"><span data-i18n="m1.s4">containers exposed to the internet</span></p>
-                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
-              </div>
-              <div class="stat">
-                <p class="stat__v"><span class="num" data-metric="bazar.usuarios_ativos" data-value="30" data-tipo="informado" data-count>30</span>+</p>
-                <p class="stat__l" data-i18n="m1.s2">active users</p>
-                <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
               </div>
             </div>
             <ul class="stack" aria-label="Stack"><li><img src="assets/img/stack/dotnet.svg" width="16" height="16" alt="">ASP.NET Core 10</li><li>Razor Pages</li><li><img src="assets/img/stack/postgresql.svg" width="16" height="16" alt="">PostgreSQL 18</li><li><img src="assets/img/stack/flutter.svg" width="16" height="16" alt="">Flutter PWA</li><li><img src="assets/img/stack/docker.svg" width="16" height="16" alt="">Docker Compose</li><li>Caddy</li><li><img src="assets/img/stack/githubactions.svg" width="16" height="16" alt="">GitHub Actions</li><li>Mercado Pago</li></ul>

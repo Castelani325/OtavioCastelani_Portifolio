@@ -112,7 +112,7 @@ tr.total td { font-weight: 700; }
       <dt>Author</dt><dd>Otavio Vidal — development, infrastructure and delivery, end to end</dd>
     </dl>
   </div>
-  <p class="cover__foot">How to read this document: every number carries a tag. <span class="tag ver">Verified</span> comes from a file in the repository or from a git command. <span class="tag est">Estimate</span> shows its formula and assumptions, and is listed under “Data for the author to confirm”. Sources in the appendix (page 6). Survey made on 29 Nov 2026, on the state of the repository on that date. No data from the client’s business is used. This is an English translation of the original Portuguese document.</p>
+  <p class="cover__foot">How to read this document: every number carries a tag. <span class="tag ver">Verified</span> comes from a file in the repository or from a git command. <span class="tag est">Estimate</span> shows its formula and assumptions, and is listed under “Data for the author to confirm”. Sources in the appendix (page 6). Survey made on 29 Nov 2026, on the state of the repository on that date. No data from the client’s business is used. This is an English translation of the original Portuguese document. Amounts in US$ are converted from R$ at the Central Bank of Brazil’s PTAX rate of 31 Dec 2026 (R$&nbsp;5.6768 per US$); prices are charged in R$, shown in parentheses.</p>
 </section>
 
 <!-- ================= 2 · EXECUTIVE SUMMARY ================= -->
@@ -129,7 +129,7 @@ tr.total td { font-weight: 700; }
     <div class="stat"><p class="stat__v">89</p><p class="stat__l">test cases: 59 passed, 30 integration tests skipped without Postgres, 0 failures <span class="tag ver">Verified</span></p></div>
     <div class="stat"><p class="stat__v">1.0.25</p><p class="stat__l">current app version (build 26), self-updating without an app store <span class="tag ver">Verified</span></p></div>
     <div class="stat"><p class="stat__v">≈ 18 min</p><p class="stat__l">saved on each piece priced in the studio <span class="tag est">Estimate</span></p></div>
-    <div class="stat"><p class="stat__v">≈ R$ 28</p><p class="stat__l">of infrastructure per month, with the server shared by 2 projects <span class="tag est">Estimate</span></p></div>
+    <div class="stat"><p class="stat__v">≈ US$&nbsp;4.93</p><p class="stat__l">of infrastructure per month (R$&nbsp;28), with the server shared by 2 projects <span class="tag est">Estimate</span></p></div>
   </div>
 
   <h3>What this project shows about the author</h3>
@@ -206,18 +206,18 @@ tr.total td { font-weight: 700; }
   <h2>Financial impact</h2>
   <p>Revenue and the project’s price are not disclosed. This section shows only operating costs and avoided costs.</p>
   <table>
-    <thead><tr><th style="width:21%">Item</th><th>Formula and assumptions</th><th class="r" style="width:12%">Value</th><th style="width:11%">Type</th></tr></thead>
+    <thead><tr><th style="width:21%">Item</th><th>Formula and assumptions</th><th class="r" style="width:17%">Value per month</th><th style="width:11%">Type</th></tr></thead>
     <tbody>
-      <tr><td>VPS (this project’s share)</td><td>Entry-level VPS plan ≈ R$ 50/month ÷ 2 projects on the same server (Raiz and Bazar da Vila, per <code>Docs/DECISIONS.md</code>)</td><td class="r">R$ 25/month</td><td><span class="tag est">Estimate</span></td></tr>
-      <tr><td>.com.br domain</td><td>≈ R$ 40/year ÷ 12</td><td class="r">R$ 3/month</td><td><span class="tag est">Estimate</span></td></tr>
-      <tr><td>HTTPS certificate and database</td><td>Let’s Encrypt (through Caddy) and PostgreSQL on the server itself; no paid service</td><td class="r">R$ 0</td><td><span class="tag ver">Verified</span></td></tr>
-      <tr class="total"><td colspan="2">Operating cost</td><td class="r">≈ R$ 28/month</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>VPS (this project’s share)</td><td>Entry-level VPS plan ≈ US$&nbsp;8.81 (R$&nbsp;50) per month ÷ 2 projects on the same server (Raiz and Bazar da Vila, per <code>Docs/DECISIONS.md</code>)</td><td class="r">≈ US$&nbsp;4.40 (R$&nbsp;25)</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>.com.br domain</td><td>≈ US$&nbsp;7.05/year (R$&nbsp;40) ÷ 12</td><td class="r">≈ US$&nbsp;0.53 (R$&nbsp;3)</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>HTTPS certificate and database</td><td>Let’s Encrypt (through Caddy) and PostgreSQL on the server itself; no paid service</td><td class="r">US$&nbsp;0</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr class="total"><td colspan="2">Operating cost</td><td class="r">≈ US$&nbsp;4.93 (R$&nbsp;28)</td><td><span class="tag est">Estimate</span></td></tr>
     </tbody>
   </table>
   <table>
     <thead><tr><th style="width:17%">Avoided cost</th><th>Formula and assumptions</th><th class="r" style="width:16%">Value</th><th style="width:13%">Type</th></tr></thead>
     <tbody>
-      <tr><td>Software subscriptions</td><td>Alternative: 1 management system per business (2 × ≈ R$ 100/month) + 1 online store (≈ R$ 80/month) = R$ 280/month. Minus operations (R$ 28) = R$ 252/month × 12</td><td class="r">≈ R$ 3,000/year</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Software subscriptions</td><td>Alternative: 1 management system per business (2 × ≈ US$&nbsp;17.62, R$&nbsp;100) + 1 online store (≈ US$&nbsp;14.09, R$&nbsp;80) = US$&nbsp;49.32 (R$&nbsp;280) per month. Minus operations (US$&nbsp;4.93) = US$&nbsp;44.39 × 12</td><td class="r">≈ US$&nbsp;530/year (R$&nbsp;3,000)</td><td><span class="tag est">Estimate</span></td></tr>
       <tr><td>Play Store publishing</td><td>The app updates itself by downloading the APK from its own server. No developer account or store review needed</td><td class="r">account fee avoided</td><td><span class="tag ver">Verified</span> (mechanism)</td></tr>
       <tr><td>Marketplace commission</td><td>Sales go from the store’s own catalog to WhatsApp, or to direct payment (PagBank). Only the payment provider’s fee applies</td><td class="r">not quantified</td><td>qualitative</td></tr>
     </tbody>
@@ -328,8 +328,8 @@ tr.total td { font-weight: 700; }
     <div>
       <h3>Data for the author to confirm</h3>
       <ul class="mini">
-        <li>VPS price, number of projects on it and domain price (assumptions: R$ 50/month, 2 projects, R$ 40/year).</li>
-        <li>Prices of market alternatives (assumption: R$ 100/month per management system, R$ 80/month for a store).</li>
+        <li>VPS price, number of projects on it and domain price (assumed: R$&nbsp;50 ≈ US$&nbsp;8.81/month, 2 projects, R$&nbsp;40 ≈ US$&nbsp;7.05/year).</li>
+        <li>Market alternatives (assumed: R$&nbsp;100 ≈ US$&nbsp;17.62/month per management system, R$&nbsp;80 ≈ US$&nbsp;14.09 for a store).</li>
         <li>“Before” and “after” times in the productivity table (assumptions).</li>
         <li>Whether automatic backup has been scheduled, and how long each web deploy takes.</li>
         <li>Token or subscription cost of Claude Code on the project.</li>

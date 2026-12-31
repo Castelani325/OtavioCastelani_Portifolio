@@ -62,11 +62,13 @@
           "fonte": "git log --reverse (29/10 a 25/11/2026)"
         },
         {
-          "id": "bazar.vendido_mil_reais",
-          "valor": 23,
+          "id": "bazar.vendido_mil_dolares",
+          "valor": 4,
           "casas_decimais": 0,
-          "prefixo": "R$",
-          "unidade": "mil (exibido como R$ 23k+ / R$ 23 mil+)",
+          "prefixo": "US$",
+          "unidade": "mil (exibido como US$ 4k+ / US$ 4 mil+)",
+          "formula": "R$ 23 mil (banco de produção) ÷ R$ 5,6768 por dólar (PTAX de venda do Banco Central, 31/12/2026) = US$ 4,05 mil, arredondado para baixo",
+          "valor_original": "R$ 23 mil",
           "rotulo": {
             "en": "sold by families through the platform since launch",
             "pt": "vendidos pelas famílias na plataforma desde o lançamento"

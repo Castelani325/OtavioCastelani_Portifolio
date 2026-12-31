@@ -111,9 +111,9 @@ td b { font-weight: 800; }
     <div class="stat"><p class="stat__v">26</p><p class="stat__l">active users<br><span class="tag inf">Reported</span></p></div>
     <div class="stat"><p class="stat__v">28 days</p><p class="stat__l">from the 1st commit to the last<br><span class="tag ver">Verified</span></p></div>
     <div class="stat"><p class="stat__v">694 + 221</p><p class="stat__l">test methods on the server + tests in the app<br><span class="tag ver">Verified</span></p></div>
-    <div class="stat"><p class="stat__v">≤ R$ 50</p><p class="stat__l">per month of infrastructure<br><span class="tag inf">Reported</span></p></div>
+    <div class="stat"><p class="stat__v">≤ US$&nbsp;9</p><p class="stat__l">per month of infrastructure (R$&nbsp;50)<br><span class="tag inf">Reported</span></p></div>
   </div>
-  <p class="cover__foot"><b style="color:var(--soft)">How to read the numbers.</b> <span class="tag ver">Verified</span> has a source in the repository or in a git command (appendix). <span class="tag inf">Reported</span> was given by the author and could not be checked against the database in this analysis. <span class="tag est">Estimate</span> shows its formula and assumptions next to it. Document generated on 29 Nov 2026 from commit <code>6d12941</code>. This is an English translation of the original Portuguese document.</p>
+  <p class="cover__foot"><b style="color:var(--soft)">How to read the numbers.</b> <span class="tag ver">Verified</span> has a source in the repository or in a git command (appendix). <span class="tag inf">Reported</span> was given by the author and could not be checked against the database in this analysis. <span class="tag est">Estimate</span> shows its formula and assumptions next to it. Document generated on 29 Nov 2026 from commit <code>6d12941</code>. This is an English translation of the original Portuguese document. Amounts in US$ are converted from R$ at the Central Bank of Brazil’s PTAX rate of 31 Dec 2026 (R$&nbsp;5.6768 per US$); prices are charged in R$, shown in parentheses.</p>
 </section>
 
 <!-- ================= 2 · EXECUTIVE SUMMARY ================= -->
@@ -153,8 +153,8 @@ td b { font-weight: 800; }
   <table>
     <thead><tr><th style="width:40%">Indicator</th><th style="width:24%">Value</th><th>Type</th></tr></thead>
     <tbody>
-      <tr><td>Fixed infrastructure cost</td><td><b>up to R$ 50/month</b></td><td><span class="tag inf">Reported</span></td></tr>
-      <tr><td>Cost per active user</td><td><b>up to R$ 1.92/month</b></td><td><span class="tag est">Estimate</span> R$ 50 ÷ 26</td></tr>
+      <tr><td>Fixed infrastructure cost</td><td><b>up to ≈ US$&nbsp;8.81/month</b> (R$&nbsp;50)</td><td><span class="tag inf">Reported</span></td></tr>
+      <tr><td>Cost per active user</td><td><b>up to ≈ US$&nbsp;0.34/month</b> (R$&nbsp;1.92)</td><td><span class="tag est">Estimate</span> US$&nbsp;8.81 ÷ 26</td></tr>
       <tr><td>Paid plans that cover the infrastructure</td><td><b>21 Essential or 11 Complete</b></td><td><span class="tag est">Estimate</span> before the Mercado Pago fee (p. 4)</td></tr>
       <tr><td>Time to build a 20-item catalog</td><td><b>~3 h → ~40 min</b></td><td><span class="tag est">Estimate</span> assumptions on p. 4</td></tr>
       <tr><td>Updating the listing after a sale</td><td><b>~15 min → 1 tap</b></td><td><span class="tag est">Estimate</span> the link updates itself</td></tr>
@@ -214,13 +214,13 @@ td b { font-weight: 800; }
   <table>
     <thead><tr><th style="width:30%">Item</th><th style="width:23%">Value</th><th>Source or formula</th><th style="width:11%">Type</th></tr></thead>
     <tbody>
-      <tr><td>Fixed infrastructure cost (VPS, domain)</td><td><b>up to R$ 50/month</b></td><td>Author. Everything runs on one VPS; no managed database, cache or queue.</td><td><span class="tag inf">Reported</span></td></tr>
-      <tr><td>Cost per active user</td><td><b>up to R$ 1.92/month</b></td><td>R$ 50 ÷ 26 active users (top of the range). Falls as the user base grows: the cost is fixed.</td><td><span class="tag est">Estimate</span></td></tr>
-      <tr><td>Plan prices</td><td><b>R$ 9.90 and R$ 18.90 per 4 months</b></td><td><code>Billing/PlanRules.cs</code>. Free: 20 listings, no time limit; Essential: 30; Complete: 100.</td><td><span class="tag ver">Verified</span></td></tr>
-      <tr><td>Infrastructure break-even</td><td><b>21 Essential or 11 Complete</b></td><td>R$ 50 ÷ (R$ 9.90 ÷ 4) = 20.2; R$ 50 ÷ (R$ 18.90 ÷ 4) = 10.6; plans active at the same time, before the Mercado Pago fee.</td><td><span class="tag est">Estimate</span></td></tr>
-      <tr><td>Commission on sales through the site</td><td><b>Pix 0.8% · credit 1.8%</b></td><td><code>Billing/CommissionRules.cs</code>: Pix from R$ 0.30 to R$ 4; credit from R$ 0.50 to R$ 10; never more than 10% of the sale. A R$ 300 item paid by Pix: R$ 2.40.</td><td><span class="tag ver">Verified</span></td></tr>
-      <tr><td>Potential revenue per transfer bulletin</td><td><b>~R$ 238 per cycle</b></td><td>1,193 Brazilian Air Force service members move cities in BCA no. 173 (author’s report) × 10% create a catalog × 20% buy Essential = 24 × R$ 9.90. Air Force only, no commission.</td><td><span class="tag est">Estimate</span></td></tr>
-      <tr><td>Costs avoided by architecture choices</td><td><b>not calculated in R$</b></td><td>Map with OpenStreetMap (no paid API); link image and PDF generated on the server; offsite backup on a free tier (R2, 10 GB); verification through the Transparency Portal’s public API.</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td>Fixed infrastructure cost (VPS, domain)</td><td><b>up to ≈ US$&nbsp;8.81/month</b> (R$&nbsp;50)</td><td>Author. Everything runs on one VPS; no managed database, cache or queue.</td><td><span class="tag inf">Reported</span></td></tr>
+      <tr><td>Cost per active user</td><td><b>up to ≈ US$&nbsp;0.34/month</b> (R$&nbsp;1.92)</td><td>US$&nbsp;8.81 ÷ 26 active users (top of the range). Falls as the user base grows: the cost is fixed.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Plan prices</td><td><b>≈ US$&nbsp;1.74 and US$&nbsp;3.33 per 4 months</b> (R$&nbsp;9.90 and R$&nbsp;18.90)</td><td><code>Billing/PlanRules.cs</code>. Free: 20 listings, no time limit; Essential: 30; Complete: 100.</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td>Infrastructure break-even</td><td><b>21 Essential or 11 Complete</b></td><td>US$&nbsp;8.81 ÷ (US$&nbsp;1.74 ÷ 4) = 20.2; US$&nbsp;8.81 ÷ (US$&nbsp;3.33 ÷ 4) = 10.6; plans active at the same time, before the Mercado Pago fee.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Commission on sales through the site</td><td><b>Pix 0.8% · credit 1.8%</b></td><td><code>Billing/CommissionRules.cs</code>: Pix from ≈ US$&nbsp;0.05 to US$&nbsp;0.70 (R$&nbsp;0.30 to R$&nbsp;4); credit from ≈ US$&nbsp;0.09 to US$&nbsp;1.76 (R$&nbsp;0.50 to R$&nbsp;10); never more than 10% of the sale. A ≈ US$&nbsp;52.85 (R$&nbsp;300) item paid by Pix: ≈ US$&nbsp;0.42 (R$&nbsp;2.40).</td><td><span class="tag ver">Verified</span></td></tr>
+      <tr><td>Potential revenue per transfer bulletin</td><td><b>~US$&nbsp;42 per cycle</b> (R$&nbsp;238)</td><td>1,193 Brazilian Air Force service members move cities in BCA no. 173 (author’s report) × 10% create a catalog × 20% buy Essential = 24 × US$&nbsp;1.74 (R$&nbsp;9.90). Air Force only, no commission.</td><td><span class="tag est">Estimate</span></td></tr>
+      <tr><td>Costs avoided by architecture choices</td><td><b>not calculated in money</b></td><td>Map with OpenStreetMap (no paid API); link image and PDF generated on the server; offsite backup on a free tier (R2, 10 GB); verification through the Transparency Portal’s public API.</td><td><span class="tag ver">Verified</span></td></tr>
     </tbody>
   </table>
 
@@ -314,7 +314,7 @@ td b { font-weight: 800; }
       <h2 style="font-size:19px;margin-top:12px">Data for the author to confirm</h2>
       <ul style="font-size:9.6px">
         <li>26 active users: check against the database (<code>docs/portfolio/consulta-metricas.sql</code>) and what “active” means.</li>
-        <li>Exact cost of the VPS and domain (the R$ 50/month ceiling was used).</li>
+        <li>Exact cost of the VPS and domain (the ceiling of ≈ US$&nbsp;8.81/month, R$&nbsp;50, was used).</li>
         <li>Catalogs, items sold, amount transacted and plan revenue: not read from the database.</li>
         <li>Times to build and update the PDF (3 h, 15 min) and to use the app (2 min/item).</li>
         <li>~108 h of development (6 h per day with commits).</li>

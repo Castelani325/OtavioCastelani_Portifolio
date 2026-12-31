@@ -3,7 +3,7 @@
    scripts/verificar.mjs avisa se faltar alguma chave. */
 window.I18N_PT = {
   'meta.title': 'Otávio Castelani — Sou um solucionador de problemas',
-  'meta.desc': 'Engenheiro de software full stack. Sete anos mantendo Black Hawks no ar na Força Aérea Brasileira, depois software para o chão de fábrica e produtos próprios.',
+  'meta.desc': 'Engenheiro de software full stack. Sete anos na Força Aérea Brasileira, cinco deles no esquadrão de Black Hawk, depois software para o chão de fábrica e produtos próprios.',
 
   'a11y.skip': 'Pular para o conteúdo',
   'a11y.home': 'Otávio Castelani — voltar ao topo',
@@ -44,7 +44,7 @@ window.I18N_PT = {
   'traj.a1.link': 'Ver o hangar',
   'traj.a3.link': 'Ver os produtos',
   'av.eyebrow': 'Aviação · o hangar',
-  'av.title': 'Sete anos mantendo Black Hawks no ar.',
+  'av.title': 'Cinco anos mantendo Black Hawks no ar.',
   'av.hand': 'Força Aérea Brasileira · 7º/8º GAv · 2019–2025',
   'log.7': 'A frota que eu mantinha',
   'log.7.a': 'Uma fila de helicópteros Black Hawk na pista sob céu nublado',
@@ -236,7 +236,7 @@ window.I18N_PT = {
 
   'u.years': 'anos',
   'u.bdays': 'dias úteis',
-  'tel.5': 'mantendo Black Hawks na Força Aérea Brasileira',
+  'tel.5': 'na Força Aérea Brasileira, cinco deles com Black Hawks',
   'tel.6': 'para corrigir um pedido de peça cancelado com o meu software; antes, meses',
   'av.lead': 'Mecânico de UH-60L: rotores, transmissão e célula, com assinatura conforme os manuais do US Army. Depois chefiei o suprimento de peças do esquadrão e escrevi o software dele.',
   'av.p1.k': 'Serviço',
@@ -311,7 +311,7 @@ window.I18N_PT = {
   'sam.f2': 'A planilha é o banco de dados',
   'sam.f3': 'Python compara com ontem',
   'sam.f4': 'Mudou o status? E-mail na hora',
-  'sam.s1': 'em média para corrigir um pedido cancelado; antes, semanas ou meses',
+  'sam.s1': 'em média para corrigir um pedido cancelado; antes, meses',
   'sam.s3': 'pedidos a mais que no mesmo mês do ano anterior',
   'sam.s5': 'gestores da manutenção, os de maior cargo, aprovaram',
   'sam.desk.t': 'Também no balcão de peças',
@@ -334,7 +334,7 @@ window.I18N_PT = {
   'about.eyebrow': 'Sobre mim',
   'about.title': 'Primeiro mecânico. Agora engenheiro.',
   'about.hand': 'o mesmo hábito: consertar direito',
-  'about.p1': 'Sou o Otávio, engenheiro de computação. Passei sete anos mantendo Black Hawks no ar na Força Aérea Brasileira, e foi lá que comecei a escrever software.',
+  'about.p1': 'Sou o Otávio, engenheiro de computação. Passei sete anos na Força Aérea Brasileira, cinco deles no esquadrão de Black Hawk, e foi lá que comecei a escrever software.',
   'about.p2': 'O que mais gosto é pegar um problema bagunçado, entender como ele acontece na prática e construir algo que realmente resolva.',
   'about.f1': 'Brasileiro e europeu: dupla cidadania',
   'about.f2': 'Fluente em português e inglês, um pouco de alemão',

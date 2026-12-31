@@ -143,6 +143,19 @@
       "fonte": "Informado pelo autor: 2019, 2020, 2021, 2022, 2023, 2024 e 2025."
     },
     {
+      "id": "fab.anos_blackhawk",
+      "valor": 5,
+      "casas_decimais": 0,
+      "unidade": "anos",
+      "rotulo": {
+        "en": "years in the Black Hawk squadron (7º/8º GAv)",
+        "pt": "anos no esquadrão de Black Hawk (7º/8º GAv)"
+      },
+      "contexto": "3 anos como mecânico de aeronaves e 2 como sargento de operações e processos logísticos (Provedoria), dentro dos 7 anos de FAB. No texto do site aparece por extenso (five / cinco).",
+      "tipo": "informado",
+      "fonte": "Informado pelo autor em 31/12/2026."
+    },
+    {
       "id": "fab.eear_posicao",
       "valor": 26,
       "casas_decimais": 0,

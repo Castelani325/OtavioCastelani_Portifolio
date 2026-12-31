@@ -31,6 +31,7 @@ node scripts/verificar.mjs      # run before every commit
 
 ```
 index.html              the page (English text; every number is a <span class="num" data-metric>)
+robots.txt, sitemap.xml for search engines (__SITE_URL__ is filled in by the build)
 assets/css/styles.css   mobile-first styles and sheet themes: dark, paper, hull, manual, orange
 assets/js/main.js       language toggle, counters, scroll animations, copy-e-mail button
 assets/js/i18n-pt.js    Portuguese strings, keyed by data-i18n
@@ -43,9 +44,10 @@ docs-fonte/             HTML sources of the PDFs (case studies in English, SAMAe
 dados/                  source of truth for every number on the page (not published)
 scripts/verificar.mjs   consistency and privacy checks (see below)
 scripts/gerar-pdfs.mjs  prints docs-fonte/*.html to assets/docs/*.pdf with headless Edge or Chrome
-scripts/publicar.mjs    builds dist/ (index.html + assets/ only) and fills in __SITE_URL__
+scripts/publicar.mjs    builds dist/ (index.html, robots.txt, sitemap.xml and assets/ only) and fills in __SITE_URL__
 scripts/deploy-vps.sh   ships dist/ to the server and restarts the container
 Dockerfile, docker-compose.yml, deploy/nginx.conf, .dockerignore   the container
+.github/workflows/ci.yml   runs verificar.mjs and the build on every pull request and push to main
 ```
 
 Code comments and script output are in Portuguese.
@@ -58,7 +60,7 @@ Code comments and script output are in Portuguese.
 
 ## Checks: `scripts/verificar.mjs`
 
-Run it before every commit. It exits with an error if any of these fail:
+Run it before every commit. GitHub Actions also runs it, together with the build, on every pull request and every push to `main` (the `verify` check). It exits with an error if any of these fail:
 
 - every number on the page matches its JSON entry (value, decimals, type and tag);
 - every `data-i18n` key has a Portuguese translation;

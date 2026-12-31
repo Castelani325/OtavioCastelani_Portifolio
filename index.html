@@ -710,11 +710,27 @@
             </header>
             <div class="mission__stats">
               <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.dias_ate_producao" data-value="28" data-tipo="verificado" data-count>28</span></p>
+                <p class="stat__l"><span data-i18n="m1.s1">days from first commit to production, solo</span></p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.testes_servidor" data-value="694" data-tipo="verificado" data-count>694</span></p>
+                <p class="stat__l"><span data-i18n="m1.s3a">server tests on real PostgreSQL, plus</span> <span class="num" data-metric="bazar.testes_app" data-value="221" data-tipo="verificado">221</span> <span data-i18n="m1.s3b">in the app</span></p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="bazar.servicos_expostos" data-value="1" data-tipo="verificado">1</span><span class="stat__u">/ <span class="num" data-metric="bazar.containers" data-value="6" data-tipo="verificado">6</span></span></p>
+                <p class="stat__l"><span data-i18n="m1.s4">containers exposed to the internet</span></p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+              <div class="stat">
                 <p class="stat__v"><span class="num" data-metric="bazar.usuarios_ativos" data-value="30" data-tipo="informado" data-count>30</span>+</p>
                 <p class="stat__l" data-i18n="m1.s2">active users</p>
                 <span class="tag tag--informado"><svg class="ico" aria-hidden="true"><use href="#p-info"/></svg><span data-i18n="tag.informado">Reported</span></span>
               </div>
             </div>
+            <ul class="stack" aria-label="Stack"><li><img src="assets/img/stack/dotnet.svg" width="16" height="16" alt="">ASP.NET Core 10</li><li>Razor Pages</li><li><img src="assets/img/stack/postgresql.svg" width="16" height="16" alt="">PostgreSQL 18</li><li><img src="assets/img/stack/flutter.svg" width="16" height="16" alt="">Flutter PWA</li><li><img src="assets/img/stack/docker.svg" width="16" height="16" alt="">Docker Compose</li><li>Caddy</li><li><img src="assets/img/stack/githubactions.svg" width="16" height="16" alt="">GitHub Actions</li><li>Mercado Pago</li></ul>
             <div class="links">
               <a class="link-btn" href="https://bazardavila.app.br" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-ext"/></svg><span data-i18n="lnk.live">Live product</span></a>
               <a class="link-btn" href="assets/docs/bazar-da-vila-case-study-en.pdf" data-i18n-attr="href:doc.bazar" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-doc"/></svg><span data-i18n="lnk.case">Case study (PDF)</span></a>
@@ -742,6 +758,19 @@
               <h3 class="mission__name" id="m3-name">Sistema Raiz</h3>
               <p class="mission__pitch" data-i18n="m3.pitch">One app for a thrift store and a crochet studio.</p>
             </header>
+            <div class="mission__stats">
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="raiz.testes_total" data-value="89" data-tipo="verificado" data-count>89</span></p>
+                <p class="stat__l"><span data-i18n="m3.s1">backend test cases</span></p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+              <div class="stat">
+                <p class="stat__v"><span class="num" data-metric="raiz.commits" data-value="68" data-tipo="verificado" data-count>68</span></p>
+                <p class="stat__l"><span data-i18n="m3.s2a">commits in</span> <span class="num" data-metric="raiz.dias" data-value="87" data-tipo="verificado">87</span> <span data-i18n="u.days">days</span></p>
+                <span class="tag tag--verificado"><svg class="ico" aria-hidden="true"><use href="#p-check"/></svg><span data-i18n="tag.verificado">Verified</span></span>
+              </div>
+            </div>
+            <ul class="stack" aria-label="Stack"><li><img src="assets/img/stack/flutter.svg" width="16" height="16" alt="">Flutter (Android, Web)</li><li><img src="assets/img/stack/dotnet.svg" width="16" height="16" alt="">.NET 10</li><li><img src="assets/img/stack/postgresql.svg" width="16" height="16" alt="">PostgreSQL 16</li><li><img src="assets/img/stack/docker.svg" width="16" height="16" alt="">Docker</li></ul>
             <div class="links">
               <a class="link-btn" href="https://brecho.raizmatiz.com.br/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-store"/></svg><span data-i18n="lnk.brecho">Thrift-store catalog</span></a>
               <a class="link-btn" href="https://atelie.raizmatiz.com.br/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#p-yarn"/></svg><span data-i18n="lnk.atelie">Crochet-studio catalog</span></a>
